@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-
-namespace Datalayer
+﻿namespace Datalayer
 {
+    public interface IRepository<T> where T : class
+    {
+        /// <summary>
+    }
     /// <summary>
     ///  Generic repository class.
     /// </summary>
@@ -69,7 +68,8 @@ namespace Datalayer
 
         internal Repository()
         {
-            if (table == null) {
+            if (table == null)
+            {
                 table = new List<T>();
             }
         }

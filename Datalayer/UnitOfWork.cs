@@ -1,51 +1,44 @@
-﻿using System;
-using System.Collections.Generic;
-using Entities;
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
 
-//namespace DataLayer
-//{
-//    /// <summary>
-//    ///  This class is used to access the storage in the application.
-//    /// </summary>
-//    public class UnitOfWork
-//    {
-//        public Repository<Foo> FooRepository {
-//            get; private set;
-//        }
+namespace Datalayer
+{
+    public interface IUnitOfWork : IDisposable
+    {
+        IRepository<Coach> Coaches { get; }
+        IRepository<TrainingPass> TrainingPasses { get; }
+        IRepository<Session> Sessions { get; }
+        void Save(); // saves the changes to the database.
+    }
+    /// <summary>
+    ///  This class is used to access the storage in the application.
+    /// </summary>
+    public class UnitOfWork : IUnitOfWork
+    {
+        private readonly DbContext _context; // DbContext instance used for database interactions
 
-//        public Repository<Bar> BarRepository {
-//            get; private set;
-//        }
+        /// <summary>
+        ///  Create a new instance.
+        /// </summary>
+        public UnitOfWork(DbContext context) //Constructor initializing the UnitOfWork with the specified DbContext
 
-//        /// <summary>
-//        ///  Create a new instance.
-//        /// </summary>
-//        public UnitOfWork()
-//        {
-//            FooRepository = new Repository<Foo>();
-//            BarRepository = new Repository<Bar>();
+        {
+            _context = context;
+            Coaches = new Repository<Coach>(_context);
+            TrainingPasses = new Repository<TrainingPass>(_context);
+            Sessions = new Repository<Session>(_context);
+        }
 
-//            // Initialize the tables if this is the first UnitOfWork.
-//            if (FooRepository.IsEmpty()) {
-//                Fill();
-//            }
-//        }
+        public IRepository<Coach> Coaches { get; private set; }
+        public IRepository<TrainingPass> TrainingPasses { get; private set; }
+        public IRepository<Session> Sessions { get; private set; }
 
-//        /// <summary>
-//        ///  Save the changes made. Does nothing in this case.
-//        /// </summary>
-//        public void Save()
-//        { }
-
-//        private void Fill()
-//        {
-//            FooRepository.Add(new Foo(/* ... */);
-//            FooRepository.Add(new Foo(/* ... */);
-//            FooRepository.Add(new Foo(/* ... */);
-//            FooRepository.Add(new Foo(/* ... */);
-
-//            BarRepository.Add(new Bar(/* ... */));
-//            BarRepository.Add(new Bar(/* ... */));
-//        }
-//    }
-//}
+        /// <summary>
+        ///  Save the changes made. Does nothing in this case.
+        /// </summary>
+        public void Save()
+        {
+            return _context.SaveChanges();
+        }
+    }
+}
