@@ -1,15 +1,22 @@
-﻿namespace EntityFramework
+﻿using Datalayer;
+using Microsoft.EntityFrameworkCore;
+
+namespace EntityFramework
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Save changes <Enter>");
+            using (var unitOfWork = new UnitOfWork(new SportsystemContext()))
+            {
+                // Example 1 Get all trainingpasses with id 1
+                var course = unitOfWork.TrainingPasses.Get(1);
 
-            SportsystemContext sportsystemContext = new SportsystemContext();
-            sportsystemContext.Database.EnsureDeleted();
-            sportsystemContext.Database.EnsureCreated();
-            sportsystemContext.Coaches
+                // Example 2 Get all coaches
+                var coach = unitOfWork.Coaches.GetAll();
+
+                unitOfWork.Save();
+            }
         }
     }
 }

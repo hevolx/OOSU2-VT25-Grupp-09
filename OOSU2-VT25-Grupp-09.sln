@@ -5,13 +5,13 @@ VisualStudioVersion = 17.8.34408.163
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentationlayer", "Presentationlayer\Presentationlayer.csproj", "{B813249C-24CA-46C0-9A12-DC4847B61432}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datalayer", "Datalayer\Datalayer.csproj", "{23F169F2-565B-4749-94D9-6829B272EA6A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Datalayer", "Datalayer\Datalayer.csproj", "{23F169F2-565B-4749-94D9-6829B272EA6A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Businesslayer", "Businesslayer\Businesslayer.csproj", "{7B705046-6B08-47A5-B005-563124613AE3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Businesslayer", "Businesslayer\Businesslayer.csproj", "{7B705046-6B08-47A5-B005-563124613AE3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "Entities\Entities.csproj", "{87B7B4EB-871D-4231-A437-895CA8FB3012}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Entities", "Entities\Entities.csproj", "{87B7B4EB-871D-4231-A437-895CA8FB3012}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntityFramework", "EntityFramework\EntityFramework.csproj", "{8D5C8962-5BE4-41C5-9FA3-92788DDFAF5C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EntityFramework", "EntityFramework\EntityFramework.csproj", "{8D5C8962-5BE4-41C5-9FA3-92788DDFAF5C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

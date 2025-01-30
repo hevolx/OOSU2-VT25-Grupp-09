@@ -7,7 +7,7 @@
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public string Location { get; set; }
-        public ICollection<Session> Sessions { get; set; }
+        public ICollection<Session> Sessions { get; set; } // Join property
 
     }
 }

@@ -1,31 +1,36 @@
-﻿namespace Datalayer
+﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+
+namespace Datalayer
 {
-    public interface IRepository<T> where T : class
-    {
-        /// <summary>
-    }
     /// <summary>
     ///  Generic repository class.
     /// </summary>
-    public class Repository<T> where T : class
+    public class Repository<T> : IRepository<T> where T : class
     {
-        /// <summary>
-        ///  Add a new entity to the Table.
-        /// </summary>
-        /// <param name="entity"></param>
-        public void Add(T entity)
+        protected readonly DbContext _context;
+        public Repository(DbContext context)
         {
-            table.Add(entity);
+            _context = context;
+        }
+        
+        /// <summary>
+        /// Get the specific ID of a entity
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public T Get(int id)
+        {
+            return _context.Set<T>().Find(id);
         }
 
         /// <summary>
-        ///  Remove an entity from the Table.
+        /// Call ToList to retrive all entities in a table
         /// </summary>
-        /// <param name="entity"></param>
-        /// <returns>true if removed and false otherwise.</returns>
-        public bool Remove(T entity)
+        /// <returns></returns>
+        public IEnumerable<T> GetAll()
         {
-            return table.Remove(entity);
+            return _context.Set<T>().ToList();
         }
 
         /// <summary>
@@ -33,11 +38,44 @@
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public IEnumerable<T> Find(Func<T, bool> predicate)
+        public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
         {
-            return table.Where(predicate);
+            return _context.Set<T>().Where(predicate);
         }
 
+        /// <summary>
+        ///  Add a new entity to the Table.
+        /// </summary>
+        /// <param name="entity"></param>
+        public void Add(T entity)
+        {
+            _context.Set<T>().Add(entity);
+        }
+
+        /// <summary>
+        /// GLÖM INTE ATT KOMMENTERA
+        /// </summary>
+        /// <param name="entities"></param>
+        public void AddRange(IEnumerable<T> entities)
+        {
+            _context.Set<T>().AddRange(entities);
+        }
+
+        /// <summary>
+        ///  Remove an entity from the Table.
+        /// </summary>
+        /// <param name="entity"></param>
+        public void Remove(T entity)
+        {
+            _context.Set<T>().Remove(entity);
+        }
+
+        public void RemoveRange(IEnumerable<T> entities)
+        {
+            _context.Set<T>().RemoveRange(entities);
+        }
+
+        #region "Dessa kom från Repository.cs filen"
         /// <summary>
         ///  Find the first entity that match a predicate.
         /// </summary>
@@ -73,6 +111,7 @@
                 table = new List<T>();
             }
         }
+        #endregion 
 
         // This is a bit strange but I don't want multiple lists of the class T.
         // NOTE: This is very bad if you use multiple threads.

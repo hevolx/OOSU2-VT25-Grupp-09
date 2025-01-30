@@ -3,24 +3,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Datalayer
 {
-    public interface IUnitOfWork : IDisposable
-    {
-        IRepository<Coach> Coaches { get; }
-        IRepository<TrainingPass> TrainingPasses { get; }
-        IRepository<Session> Sessions { get; }
-        void Save(); // saves the changes to the database.
-    }
     /// <summary>
     ///  This class is used to access the storage in the application.
     /// </summary>
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly DbContext _context; // DbContext instance used for database interactions
+        private readonly SportsystemContext _context; // DbContext instance used for database interactions
 
         /// <summary>
         ///  Create a new instance.
         /// </summary>
-        public UnitOfWork(DbContext context) //Constructor initializing the UnitOfWork with the specified DbContext
+        public UnitOfWork(SportsystemContext context) //Constructor initializing the UnitOfWork with the specified DbContext
 
         {
             _context = context;
@@ -36,9 +29,14 @@ namespace Datalayer
         /// <summary>
         ///  Save the changes made. Does nothing in this case.
         /// </summary>
-        public void Save()
+        public int Save()
         {
             return _context.SaveChanges();
+        }
+
+        public void Dispose()
+        {
+            _context.Dispose();
         }
     }
 }
