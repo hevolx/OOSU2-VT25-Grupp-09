@@ -15,8 +15,23 @@ namespace Datalayer
         }
 
         public DbSet<Coach> Coaches { get; set; }
-        
 
-        
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Coach>().HasData(
+                new Coach
+                {
+                    CoachId = 1,  // Se till att detta matchar din ID-konfiguration
+                    FirstName = "Admin",
+                    LastName = "Coach",
+                    Specialization = "Fotboll",
+                    Username = "Testuser1",
+                    Password = "TestPassword1" // OBS! Lösenord bör hashas i en riktig applikation
+                }
+            );
+        }
+
     }
 }
