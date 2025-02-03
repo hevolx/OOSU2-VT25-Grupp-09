@@ -13,7 +13,7 @@ namespace Entities
         public DateTime EndTime { get; set; }
 
         public int EquipmentId { get; set; }
-        public EquipmentLoan Equipment { get; set; }
+        public Equipment Equipment { get; set; }
 
         public int MemberId {  get; set; }
         public Member Member { get; set; }
