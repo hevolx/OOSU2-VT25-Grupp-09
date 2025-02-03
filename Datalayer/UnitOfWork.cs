@@ -18,12 +18,12 @@ namespace Datalayer
         {
             _context = context;
             Coaches = new Repository<Coach>(_context);
-            TrainingPasses = new Repository<TrainingPass>(_context);
+            TrainingPasses = new Repository<TrainingSession>(_context);
             Sessions = new Repository<Session>(_context);
         }
 
         public IRepository<Coach> Coaches { get; private set; }
-        public IRepository<TrainingPass> TrainingPasses { get; private set; }
+        public IRepository<TrainingSession> TrainingPasses { get; private set; }
         public IRepository<Session> Sessions { get; private set; }
 
         /// <summary>

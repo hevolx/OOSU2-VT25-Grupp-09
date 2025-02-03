@@ -19,7 +19,7 @@ namespace Datalayer
 
         public DbSet<Coach> Coaches { get; set; }
         public DbSet<Session> Sessions { get; set; }
-        public DbSet<TrainingPass> TraningPasses { get; set; }
+        public DbSet<TrainingSession> TraningPasses { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -27,7 +27,7 @@ namespace Datalayer
 
             modelBuilder.Entity<Coach>().ToTable("Coach");
             modelBuilder.Entity<Session>().ToTable("Session");
-            modelBuilder.Entity<TrainingPass>().ToTable("TrainingPass");
+            modelBuilder.Entity<TrainingSession>().ToTable("TrainingPass");
             //Test data for the database
 
             modelBuilder.Entity<Coach>().HasData(
@@ -48,8 +48,8 @@ namespace Datalayer
                     Specialization = "Trainer"
                 });
 
-            modelBuilder.Entity<TrainingPass>().HasData(
-                new TrainingPass
+            modelBuilder.Entity<TrainingSession>().HasData(
+                new TrainingSession
                 {
                     TrainingPassId = 1,
                     ActivityName = "Football",
