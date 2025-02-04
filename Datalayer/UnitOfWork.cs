@@ -8,35 +8,30 @@ namespace Datalayer
     /// </summary>
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly SportsystemContext _context; // DbContext instance used for database interactions
+        private readonly SportsystemContext _context;
 
-        /// <summary>
-        ///  Create a new instance.
-        /// </summary>
-        public UnitOfWork(SportsystemContext context) //Constructor initializing the UnitOfWork with the specified DbContext
-
+        public UnitOfWork(SportsystemContext context)
         {
             _context = context;
-            Coaches = new Repository<Coach>(_context);
-            TrainingPasses = new Repository<TrainingPass>(_context);
-            Sessions = new Repository<Session>(_context);
+            Coaches = new CoachRepository(_context);
         }
 
-        public IRepository<Coach> Coaches { get; private set; }
-        public IRepository<TrainingPass> TrainingPasses { get; private set; }
-        public IRepository<Session> Sessions { get; private set; }
+        public ICoachRepository Coaches { get; private set; }
 
-        /// <summary>
-        ///  Save the changes made. Does nothing in this case.
-        /// </summary>
-        public int Save()
+        IRepository<Coach> IUnitOfWork.Coaches => throw new NotImplementedException();
+
+        public int Complete()
         {
             return _context.SaveChanges();
         }
-
         public void Dispose()
         {
             _context.Dispose();
+        }
+
+        public int Save()
+        {
+            throw new NotImplementedException();
         }
     }
 }

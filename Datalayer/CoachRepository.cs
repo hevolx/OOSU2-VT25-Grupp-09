@@ -10,7 +10,7 @@ namespace Datalayer
         }
         public SportsystemContext SportsystemContext
         {
-            get { return _context as SportsystemContext; }
+            get { return Context as SportsystemContext; }
         }
-    }
+    }//k
 }
