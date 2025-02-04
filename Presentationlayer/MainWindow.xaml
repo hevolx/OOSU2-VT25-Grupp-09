@@ -6,7 +6,53 @@
         xmlns:local="clr-namespace:Presentationlayer"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
 
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Name="Nav" Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menu bar -->
+        <Rectangle Grid.Row="0" Fill="DarkOliveGreen"/>
+        <Label Grid.Row="0" Content="Sportmanaging System" Foreground="LightGray" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Loginpage content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid Grid.Row="1" Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="90"/>
+                </Grid.RowDefinitions>
+
+                <!--Textbox and Passwordbox-->
+                <Grid Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <TextBox Grid.Row="0" TextWrapping="Wrap" Height="40" Width="240" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0, 0, 0, 10"/>
+                    <PasswordBox Grid.Row="1" Height="40" Width="240" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+                </Grid>
+                
+                <!--Login / Register button-->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="Login" Grid.Column="0" Width="100" Height="40"/>
+                    <Button Content="Register" Grid.Column="1" Width="100" Height="40"/>
+                </Grid>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>
+<!--<Rectangle Grid.Column="1"/>
+<Button Grid.Column="1" Width="70" Height="40"/>-->
