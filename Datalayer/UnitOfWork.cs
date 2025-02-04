@@ -9,29 +9,29 @@ namespace Datalayer
     public class UnitOfWork : IUnitOfWork
     {
         private readonly SportsystemContext _context;
+        
 
         public UnitOfWork(SportsystemContext context)
         {
             _context = context;
             Coaches = new CoachRepository(_context);
+            
         }
 
         public ICoachRepository Coaches { get; private set; }
 
         IRepository<Coach> IUnitOfWork.Coaches => throw new NotImplementedException();
 
-        public int Complete()
-        {
-            return _context.SaveChanges();
-        }
+        
         public void Dispose()
         {
             _context.Dispose();
         }
 
+        //Ser till att databasen faktiskt uppdateras när "Save()" anropas.
         public int Save()
         {
-            throw new NotImplementedException();
+            return _context.SaveChanges();
         }
     }
 }

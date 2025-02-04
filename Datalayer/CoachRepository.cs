@@ -12,5 +12,5 @@ namespace Datalayer
         {
             get { return Context as SportsystemContext; }
         }
-    }//k
+    }
 }
