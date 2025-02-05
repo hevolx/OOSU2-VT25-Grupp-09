@@ -1,12 +1,13 @@
-﻿using Entities;
+﻿using Datalayer.Repositories.Interfaces;
+using Entities;
 
-namespace Datalayer
+namespace Datalayer.Repositories
 {
     public class CoachRepository : Repository<Coach>, ICoachRepository
     {
-        public CoachRepository(SportsystemContext context) 
-            : base(context) 
-        { 
+        public CoachRepository(SportsystemContext context)
+            : base(context)
+        {
         }
         public SportsystemContext SportsystemContext
         {
