@@ -1,11 +1,9 @@
-﻿using Entities;
-
-namespace Datalayer
+﻿namespace Datalayer
 {
     public interface IUnitOfWork : IDisposable
     {
-        IRepository<Coach> Coaches { get; }
-        
+        ICoachRepository Coaches { get; }
+
         int Save(); // saves the changes to the database.
     }
 }

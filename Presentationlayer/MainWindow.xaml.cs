@@ -1,16 +1,6 @@
-﻿using Datalayer;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Businesslayer;
+﻿using Businesslayer;
 using Entities;
+using System.Windows;
 
 namespace Presentationlayer
 {
@@ -24,8 +14,8 @@ namespace Presentationlayer
         public MainWindow()
         {
             InitializeComponent();
-            var unitOfWork = new UnitOfWork(new SportsystemContext());
-            _coachController = new CoachController(unitOfWork);
+            //var unitOfWork = new UnitOfWork(new SportsystemContext());
+            _coachController = new CoachController();
             LoadData();
         }
 
