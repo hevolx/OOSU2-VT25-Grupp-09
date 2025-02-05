@@ -12,7 +12,7 @@ namespace Datalayer
         public DbSet<Participation> Participations { get; set; }
         public DbSet<Session> Sessions { get; set; }
         public DbSet<TrainingSession> TrainingSessions { get; set; }
-        public DbSet<User> Users { get; set; }
+        //public DbSet<User> Users { get; set; }
 
         // Override connection to the SQL database
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
