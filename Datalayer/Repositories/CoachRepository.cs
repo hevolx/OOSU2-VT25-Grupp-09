@@ -13,5 +13,5 @@ namespace Datalayer.Repositories
         {
             get { return Context as SportsystemContext; }
         }
-    }//k
+    }
 }

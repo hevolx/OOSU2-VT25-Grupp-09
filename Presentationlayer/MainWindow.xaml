@@ -5,8 +5,33 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer"
         mc:Ignorable="d"
-        Title="LoginPage" Height="450" Width="800">
+        Title="Coach mManagement" Height="400" Width="600">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DataGrid x:Name="CoachDataGrid" AutoGenerateColumns="True"
+                 Height="200" Margin="10" VerticalAlignment="Top" Grid.Row="0"/>
+
+        <StackPanel Orientation="Vertical" Margin="5" Grid.Row="1" HorizontalAlignment="Center">
+            <TextBox Name="FirstNameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="First Name" />
+            <TextBox Name="LastNameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Last Name"/>
+            <TextBox Name="UsernameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Username"/>
+            <TextBox Name="PasswordTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Password"/>
+            <TextBox Name="SpecializationTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Specialization"/>
+        </StackPanel>
         
+        <StackPanel Orientation="Horizontal" Margin="10" VerticalAlignment="Bottom" 
+                    HorizontalAlignment="Center" Grid.Row="2">
+            <Button Name="AddCoach" Content="Add" Click="AddCoach_Click" Margin="5"/>
+            <Button Name="DeleteCoach" Content="Del" Click="DeleteCoach_Click" Margin="5"/>
+            <Button Name="UpdateCoach" Content="Upd" Click="UpdateCoach_Click" Margin="5"/>
+            <Button Name="LoadCoach" Content="Load" Click="LoadCoach_Click" Margin="5"/>
+
+        </StackPanel>
+
+
     </Grid>
 </Window>

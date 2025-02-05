@@ -13,6 +13,11 @@ namespace Businesslayer
             _unitOfWork = unitOfWork;
         }
 
+        public IEnumerable<Coach> GetAllCoaches()
+        {
+            return _unitOfWork.Coaches.GetAll();
+        }
+
         public void AddCoach(Coach coach)
         {
             _unitOfWork.Coaches.Add(coach);
