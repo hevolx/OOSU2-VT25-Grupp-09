@@ -1,7 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Datalayer.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace Datalayer
+namespace Datalayer.Repositories
 {
     /// <summary>
     /// Generic repository class.

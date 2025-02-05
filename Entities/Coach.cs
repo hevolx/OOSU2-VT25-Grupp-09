@@ -1,6 +1,6 @@
 ﻿namespace Entities
 {
-    public class Coach : Person
+    public class Coach : User
     {
         public int CoachId { get; set; }     
         public string Specialization { get; set; }

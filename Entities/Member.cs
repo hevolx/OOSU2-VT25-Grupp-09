@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Entities
 {
-    public class Member : Person
+    public class Member : User
     {
         public int MemberId {  get; set; }
         public DateTime DateofBirth { get; set; }
