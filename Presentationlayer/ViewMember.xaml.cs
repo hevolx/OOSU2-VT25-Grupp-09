@@ -35,7 +35,7 @@ namespace Presentationlayer
         {
             try
             {
-                var coaches = _memberController.GetAllMembers();
+                var members = _memberController.GetAllMembers();
                 MemberDataGrid.ItemsSource = members.ToList();
             }
             catch (Exception ex)
@@ -80,7 +80,6 @@ namespace Presentationlayer
             PhoneNumberTextBox.Clear();
 
         }
-    }
 
         private void DeleteMember_Click(object sender, RoutedEventArgs e)
         {
