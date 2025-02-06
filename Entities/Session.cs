@@ -5,8 +5,10 @@ namespace Entities
 {
     public class Session
     {
-        public int SessionId { get; set; }
+
         [Key]
+        public int SessionId { get; set; }
+       
 
 
         public int CoachId {  get; set; }

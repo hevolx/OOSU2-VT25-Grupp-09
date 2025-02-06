@@ -4,8 +4,9 @@ namespace Entities
 {
     public class Member : User
     {
-        public int MemberId { get; set; }
         [Key]
+        public int MemberId { get; set; }
+    
         public DateOnly DateofBirth { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
