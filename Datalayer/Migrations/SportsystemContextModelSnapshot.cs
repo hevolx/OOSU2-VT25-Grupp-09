@@ -131,8 +131,8 @@ namespace Datalayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
 
-                    b.Property<DateTime>("DateofBirth")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("DateofBirth")
+                        .HasColumnType("date");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -163,7 +163,7 @@ namespace Datalayer.Migrations
 
                     b.HasKey("MemberId");
 
-                    b.ToTable("Member");
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("Entities.Participation", b =>
