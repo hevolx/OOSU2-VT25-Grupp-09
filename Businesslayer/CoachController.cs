@@ -5,12 +5,12 @@ namespace Businesslayer
 {
     public class CoachController
     {
-        private readonly UnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
 
         // Constructor to accept UnitOfWork via dependency injection
-        public CoachController(UnitOfWork unitOfWork)
+        public CoachController()
         {
-            _unitOfWork = unitOfWork;
+            _unitOfWork = new UnitOfWork();
         }
 
         public IEnumerable<Coach> GetAllCoaches()
