@@ -1,8 +1,12 @@
-﻿namespace Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Entities
 {
     public class Member : User
     {
+        [Key]
         public int MemberId { get; set; }
+    
         public DateOnly DateofBirth { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
