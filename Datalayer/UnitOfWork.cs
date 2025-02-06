@@ -1,5 +1,6 @@
 ﻿using Datalayer.Repositories;
 using Datalayer.Repositories.Interfaces;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Datalayer
 {
@@ -11,13 +12,14 @@ namespace Datalayer
         // Properties
         protected SportsystemContext _context { get; }
         public ICoachRepository Coaches { get; private set; }
+        public IMemberRepository Members { get; private set; }
 
-        // Constructpr
+        // Tom konstructpr
         public UnitOfWork()
             : this(new SportsystemContext())
         {
             Coaches = new CoachRepository(_context);
-
+            Members = new MemberRepository(_context);
         }
 
         public UnitOfWork(SportsystemContext context)
