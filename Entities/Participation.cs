@@ -10,10 +10,8 @@ namespace Entities
 {
     public class Participation
     {
-
         [Key]
         public int ParticipationId {  get; set; }
-
 
         [ForeignKey(nameof(MemberId))]
         public int MemberId {  get; set; }

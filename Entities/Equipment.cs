@@ -11,7 +11,6 @@ namespace Entities
     {
         [Key]
         public int EquipmentID { get; set; }
-      
         public string EquipmentName { get; set; }
         public string Category {  get; set; }
         public string EquipmentCondition {  get; set; }

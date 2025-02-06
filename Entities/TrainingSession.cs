@@ -8,7 +8,6 @@ namespace Entities
         [Key]
         public int TrainingSessionId { get; set; }
 
-
         public string ActivityName { get; set; }
         public DateTime StartDate { get; set; }
         public string Location { get; set; }
