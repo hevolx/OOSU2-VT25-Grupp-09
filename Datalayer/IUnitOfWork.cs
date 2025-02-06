@@ -1,4 +1,6 @@
-﻿namespace Datalayer
+﻿using Datalayer.Repositories.Interfaces;
+
+namespace Datalayer
 {
     public interface IUnitOfWork : IDisposable
     {

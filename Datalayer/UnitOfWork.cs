@@ -1,4 +1,7 @@
-﻿namespace Datalayer
+﻿using Datalayer.Repositories;
+using Datalayer.Repositories.Interfaces;
+
+namespace Datalayer
 {
     /// <summary>
     ///  This class is used to access the storage in the application.
