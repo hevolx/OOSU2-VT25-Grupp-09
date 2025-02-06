@@ -8,9 +8,11 @@ namespace Datalayer
     /// </summary>
     public class UnitOfWork : IUnitOfWork
     {
+        // Properties
         protected SportsystemContext _context { get; }
         public ICoachRepository Coaches { get; private set; }
 
+        // Constructpr
         public UnitOfWork()
             : this(new SportsystemContext())
         {
@@ -23,6 +25,7 @@ namespace Datalayer
             _context = context;
         }
 
+        // Methods
         public void Dispose()
         {
             _context.Dispose();
