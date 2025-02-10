@@ -5,8 +5,8 @@ using System.Linq.Expressions;
 namespace Datalayer.Repositories
 {
     /// <summary>
-    /// Generic repository class.
-    /// Fungerar som ett lager mellan applikationen och datalagret
+    /// Detta är en generisk repository klass och som bygger på CRUD operationer.
+    /// Repository-klasser ärver från denna generiska repository och därmed ärver dess funktionalitet.
     /// </summary>
     public class Repository<T> : IRepository<T> where T : class
     {

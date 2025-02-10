@@ -9,6 +9,7 @@ namespace Datalayer.Repositories
             : base(context)
         {
         }
+        
         public SportsystemContext SportsystemContext
         {
             get { return Context as SportsystemContext; }
