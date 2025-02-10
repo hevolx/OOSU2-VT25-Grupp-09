@@ -23,6 +23,10 @@ namespace Presentationlayer
     {
         private MemberController _memberController;
 
+        /// <summary>
+        /// Skapar ett nytt fönster för att visa medlemmar.
+        /// Skapar en instans av MemberController och laddar in data
+        /// </summary>
         public ViewMember()
         {
             InitializeComponent();
@@ -31,6 +35,9 @@ namespace Presentationlayer
             LoadData();
         }
 
+        /// <summary>
+        /// Operation för att ladda in data i datagriden
+        /// </summary>
         private void LoadData()
         {
             try
@@ -45,7 +52,13 @@ namespace Presentationlayer
         }
 
 
-
+        /// <summary>
+        /// Lägger till en medlem i databasen.
+        /// Det som användar skriver in i textfälten sparas i variabler som 
+        /// sedan används för att skapa en ny medlem genom _memberController.AddMember(member)
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void AddMember_Click(object sender, RoutedEventArgs e)
         {
             string firstName = FirstNameTextBox.Text;
