@@ -6,8 +6,7 @@ namespace Businesslayer
     public class CoachController
     {
         private readonly IUnitOfWork _unitOfWork;
-
-        // Constructor to accept UnitOfWork via dependency injection
+        
         public CoachController()
         {
             _unitOfWork = new UnitOfWork();

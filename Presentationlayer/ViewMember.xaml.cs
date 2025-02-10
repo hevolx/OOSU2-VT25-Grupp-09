@@ -80,17 +80,25 @@ namespace Presentationlayer
                 PhoneNumber = phoneNumber
             };
 
-            _memberController.AddMember(member);
+            if (member != null)
+            {
+                _memberController.AddMember(member);
+            }
+            else
+            {
+                MessageBox.Show("All inputfields are required");
+            }
 
             LoadData();
 
-            FirstNameTextBox.Clear();
-            LastNameTextBox.Clear();
-            UsernameTextBox.Clear();
-            PasswordTextBox.Clear();
-            //DateOfBirthDatePicker.Clear(); går ju inte
-            EmailTextBox.Clear();
-            PhoneNumberTextBox.Clear();
+            // Tycker att detta inte behövs.
+            //FirstNameTextBox.Clear();
+            //LastNameTextBox.Clear();
+            //UsernameTextBox.Clear();
+            //PasswordTextBox.Clear();
+            ////DateOfBirthDatePicker.Clear(); går ju inte
+            //EmailTextBox.Clear();
+            //PhoneNumberTextBox.Clear();
 
         }
 
