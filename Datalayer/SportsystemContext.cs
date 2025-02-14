@@ -35,7 +35,7 @@ namespace Datalayer
                     FirstName = "Admin",
                     LastName = "Coach",
                     Specialization = "Fotboll",
-                    Username = "Testuser1",
+                    UserName = "Testuser1",
                     Password = "TestPassword1" // OBS! Lösenord bör hashas i en riktig applikation
                 }
             );
