@@ -1,5 +1,6 @@
 ﻿using Datalayer.Repositories.Interfaces;
 using Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Datalayer.Repositories
 {
@@ -13,6 +14,10 @@ namespace Datalayer.Repositories
         public SportsystemContext SportsystemContext
         {
             get { return Context as SportsystemContext; }
+        }
+        public void Update(Equipment equipment)
+        {
+            SportsystemContext.Equipments.Update(equipment);
         }
     }
 }

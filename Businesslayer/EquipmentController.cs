@@ -1,0 +1,38 @@
+﻿using Datalayer;
+using Entities;
+namespace Businesslayer
+{
+    public class EquipmentController
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public EquipmentController()
+        {
+            _unitOfWork = new UnitOfWork();
+        }
+
+        public IEnumerable<Equipment> GetAllEquipment()
+        {
+            return _unitOfWork.Equipment.GetAll();
+        }
+
+        public void AddEquipment(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Add(equipment);
+            _unitOfWork.Save();
+        }
+        public Equipment GetEquipmentByNameAndCategory(string name, string category, string condition)
+        {
+            return _unitOfWork.Equipment.GetAll()
+                .FirstOrDefault(e => e.EquipmentName == name
+                                  && e.Category == category
+                                  && e.EquipmentCondition == condition);
+        }
+        public void UpdateEquipment(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Update(equipment);
+            _unitOfWork.Save();
+        }
+
+    }
+}
