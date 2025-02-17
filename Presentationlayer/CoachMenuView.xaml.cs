@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace Presentationlayer
 {
     /// <summary>
-    /// Interaction logic for LoginPage.xaml
+    /// Interaction logic for CoachMenuView.xaml
     /// </summary>
-    public partial class LoginPage : Window
+    public partial class CoachMenuView : Window
     {
-        public LoginPage()
+        public CoachMenuView()
         {
             InitializeComponent();
         }
