@@ -34,5 +34,10 @@ namespace Businesslayer
             _unitOfWork.Members.Add(member);
             _unitOfWork.Save();
         }
+
+        public void UpdateEquipment(Equipment equipment)
+        {
+            
+        }
     }
 }

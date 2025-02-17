@@ -28,7 +28,7 @@
         <StackPanel Orientation="Horizontal" Margin="10" VerticalAlignment="Bottom" 
      HorizontalAlignment="Center" Grid.Row="2">
             <Button Name="AddEquipment" Content="Add" Click="AddEquipment_Click"  Margin="5"/>
-            <Button Name="DeleteEquipment" Content="Del" Click="DeleteEquipment_Click"  Margin="5"/>
+            <Button Name="RemoveEquipment" Content="Del" Click="RemoveEquipment_Click"  Margin="5"/>
             <Button Name="UpdateEquipment" Content="Upd" Click="UpdateEquipment_Click"  Margin="5"/>
 
 

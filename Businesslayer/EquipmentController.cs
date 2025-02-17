@@ -28,9 +28,19 @@ namespace Businesslayer
                                   && e.Category == category
                                   && e.EquipmentCondition == condition);
         }
-        public void UpdateEquipment(Equipment equipment)
+        public void UpdateEquipmentWhenAdding(Equipment equipment)
         {
             _unitOfWork.Equipment.Update(equipment);
+            _unitOfWork.Save();
+        }
+        public void UpdateEquipment(Equipment updateEquipment)
+        {         
+            _unitOfWork.Members.Get(updateEquipment.EquipmentID);
+            _unitOfWork.Save();
+        }
+        public void RemoveEquipment(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Remove(equipment);
             _unitOfWork.Save();
         }
 

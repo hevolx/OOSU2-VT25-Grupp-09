@@ -62,7 +62,7 @@ namespace Presentationlayer
             if (existingEquipment != null)
             {
                 existingEquipment.Quantity += quantity;
-                _equipmentController.UpdateEquipment(existingEquipment);
+                _equipmentController.UpdateEquipmentWhenAdding(existingEquipment);
             }
             else
             {
@@ -82,15 +82,48 @@ namespace Presentationlayer
 
             LoadData();
         }
-
-        private void DeleteEquipment_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void UpdateEquipment_Click(object sender, RoutedEventArgs e)
         {
+            Equipment selectedEquipment = EquipmentDataGrid.SelectedItem as Equipment;
+            if (selectedEquipment != null)
+            {
+                selectedEquipment.EquipmentName = EquipmentNameTextBox.Text;
+                selectedEquipment.Category = CategoryTextBox.Text;
+                selectedEquipment.EquipmentCondition = EquipmentConditionTextBox.Text;
+                if (int.TryParse(QuantityTextBox.Text, out int quantity))
+                {
+                    selectedEquipment.Quantity = quantity;
+                }
+                else
+                {
+                    MessageBox.Show("Quantity must be a valid number.");
+                    return; // Avbryt uppdateringen om konverteringen misslyckas
+                }
 
+
+                _equipmentController.UpdateEquipment(selectedEquipment);
+                LoadData();
+            }
+            else
+            {
+                MessageBox.Show("Please select a member to update.");
+            }
+        }
+
+        private void RemoveEquipment_Click(object sender, RoutedEventArgs e)
+        {
+            if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
+            {
+                _equipmentController.RemoveEquipment(selectedEquipment);
+                MessageBox.Show($"Equipment: {selectedEquipment.EquipmentID} has been removed");
+                LoadData();
+
+                
+            }
+            else
+            {
+                MessageBox.Show("Please select an equipment to remove.");
+            }
         }
     }
 }
