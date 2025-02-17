@@ -41,8 +41,8 @@ namespace Presentationlayer
 
         /// <summary>
         /// Lägger till en medlem i databasen.
-        /// Det som användar skriver in i textfälten sparas i variabler som 
-        /// sedan används för att skapa en ny medlem genom _memberController.AddMember(member)
+        /// Användare skriver in i textfälten som lagras i lokala variabler som 
+        /// sedan används för att skapa en ny instans av medlem genom _memberController.AddMember(member)
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -69,13 +69,22 @@ namespace Presentationlayer
                     PhoneNumber = phoneNumber
                 };
 
-                if (member != null)
+                // Kontrollerar att alla fält är ifyllda genom att kolla så att de 'inte' är tomma eller null
+                if (!string.IsNullOrWhiteSpace(member.FirstName) &&
+                    !string.IsNullOrWhiteSpace(member.LastName) &&
+                    !string.IsNullOrWhiteSpace(member.UserName) &&
+                    !string.IsNullOrWhiteSpace(member.Password) &&
+                    !string.IsNullOrWhiteSpace(member.Email) &&
+                    !string.IsNullOrWhiteSpace(member.PhoneNumber))
                 {
                     _memberController.AddMember(member);
+                    MessageBox.Show($"Member: {member.MemberId} has been added");
+                    LoadData();
                 }
                 else
                 {
-                    MessageBox.Show("All inputfields are required");
+                    MessageBox.Show("All input fields are required");
+                    return;
                 }
             }
             else
@@ -83,20 +92,19 @@ namespace Presentationlayer
                 MessageBox.Show("Please select a date of birth");
                 return;
             }
-            LoadData();
         }
 
-        private void DeleteMember_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
-
+        /// <summary>
+        /// Uppdaterar vald medlem med ny information från textfältenw
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void UpdateMember_Click(object sender, RoutedEventArgs e)
         {
-            // This code row will take the selectedItem and convert it to a Member object,
-            // Than it will store it in a local variable called selectedMember
-            Member selectedMember = MemberDataGrid.SelectedItem as Member;
-            if (selectedMember != null)
+            // Denna kodrad tar selectedItem och konverterar till ett Member-objekt,
+            // därefter lagras det i en lokal variabel kallad selectedMember.   
+            if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
                 selectedMember.FirstName = FirstNameTextBox.Text;
                 selectedMember.LastName = LastNameTextBox.Text;
@@ -109,12 +117,43 @@ namespace Presentationlayer
                 selectedMember.Email = EmailTextBox.Text;
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
 
-                _memberController.UpdateMember(selectedMember);
-                LoadData();
+                if (!string.IsNullOrWhiteSpace(selectedMember.FirstName) &&
+                    !string.IsNullOrWhiteSpace(selectedMember.LastName) &&
+                    !string.IsNullOrWhiteSpace(selectedMember.UserName) &&
+                    !string.IsNullOrWhiteSpace(selectedMember.Password) &&
+                    !string.IsNullOrWhiteSpace(selectedMember.Email) &&
+                    !string.IsNullOrWhiteSpace(selectedMember.PhoneNumber))
+                {
+                    _memberController.UpdateMember(selectedMember);
+                    MessageBox.Show($"Member: {selectedMember.MemberId} has been updated");
+                    LoadData();
+                }
+                else
+                {
+                    MessageBox.Show("All input fields are required");
+                    return;
+                }
             }
             else
             {
                 MessageBox.Show("Please select a member to update.");
+                return;
+            }
+        }
+
+        private void RemoveMember_Click(object sender, RoutedEventArgs e)
+        {
+            // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
+            // är en Member. (Undviker 'as' och använder 'is' istället)
+            if (MemberDataGrid.SelectedItem is Member selectedMember)
+            {
+                _memberController.RemoveMember(selectedMember);
+                MessageBox.Show($"Member: {selectedMember.MemberId} has been removed");
+                LoadData();
+            }
+            else
+            {
+                MessageBox.Show("Please select a member to remove.");
             }
         }
     }

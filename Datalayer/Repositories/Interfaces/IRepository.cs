@@ -4,14 +4,25 @@ namespace Datalayer.Repositories.Interfaces
 {
     public interface IRepository<T> where T : class
     {
+        // Metod som hämtar en enskild entitet baserat på dess unika identifierare (ID).
         T Get(int id);
+
+        // Metod för att hämta alla entiteter.
         IEnumerable<T> GetAll();
+
+        // Metod som hämtar en samling entiteter som matchar mot ett angivet villkor.
         IEnumerable<T> Find(Expression<Func<T, bool>> predicate);
 
+        // Lägger till en entitet
         void Add(T entity);
-        void AddRange(IEnumerable<T> entities);
 
+        // Används om man vill lägga till en lista med entiteter.
+        //void AddRange(IEnumerable<T> entities);
+
+        // Tar bort en entitet
         void Remove(T entity);
-        void RemoveRange(IEnumerable<T> entities);
+
+        // Används om man vill ta bort en lista med entiteter
+        //void RemoveRange(IEnumerable<T> entities);
     }
 }
