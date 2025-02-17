@@ -7,7 +7,7 @@ namespace Datalayer
     {
         //Skapar själva tabellerna i databasen
         public DbSet<Coach> Coaches { get; set; }
-        //public DbSet<Equipment> Equipments { get; set; }
+        public DbSet<Equipment> Equipments { get; set; }
         //public DbSet<EquipmentLoan> EquipmentLoans { get; set; }
         public DbSet<Member> Members { get; set; }
         //public DbSet<Participation> Participations { get; set; }

@@ -1,0 +1,54 @@
+﻿using Datalayer;
+using Entities;
+namespace Businesslayer
+{
+    public class EquipmentController
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public EquipmentController()
+        {
+            _unitOfWork = new UnitOfWork();
+        }
+
+        public IEnumerable<Equipment> GetAllEquipment()
+        {
+            return _unitOfWork.Equipment.GetAll();
+        }
+
+        public void AddEquipment(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Add(equipment);
+            _unitOfWork.Save();
+        }
+        public Equipment GetEquipmentByNameAndCategory(string name, string category, string condition)
+        {
+            return _unitOfWork.Equipment.GetAll()
+                .FirstOrDefault(e => e.EquipmentName == name
+                                  && e.Category == category
+                                  && e.EquipmentCondition == condition);
+        }
+        public void UpdateEquipmentWhenAdding(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Update(equipment);
+            _unitOfWork.Save();
+        }
+        public void UpdateEquipment(Equipment updateEquipment)
+        {         
+            _unitOfWork.Members.Get(updateEquipment.EquipmentID);
+            _unitOfWork.Save();
+        }
+        public void RemoveEquipment(Equipment equipment)
+        {
+            _unitOfWork.Equipment.Remove(equipment);
+            _unitOfWork.Save();
+        }
+
+        public IEnumerable<Equipment> GetUnavailableEquipment()
+        {
+            return _unitOfWork.Equipment.GetAll()
+                .Where(e => e.EquipmentCondition == "Trasig" || e.EquipmentCondition == "Saknad")
+                .ToList();
+        }
+    }
+}
