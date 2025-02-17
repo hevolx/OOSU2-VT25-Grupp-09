@@ -65,8 +65,8 @@
             <Button Name="AddMember" Content="Add" 
                     Click="AddMember_Click" 
                     Margin="5" Width="50"/>
-            <Button Name="DeleteMember" Content="Remove" 
-                    Click="DeleteMember_Click"  
+            <Button Name="RemoveMember" Content="Remove" 
+                    Click="RemoveMember_Click"  
                     Margin="5" Width="50"/>
             <Button Name="UpdateMember" Content="Update" 
                     Click="UpdateMember_Click"  
