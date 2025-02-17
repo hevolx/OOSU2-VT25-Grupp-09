@@ -125,5 +125,18 @@ namespace Presentationlayer
                 MessageBox.Show("Please select an equipment to remove.");
             }
         }
+
+        private void ViewReportOfUnavailableEquipment_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var unavailableEquipment = _equipmentController.GetUnavailableEquipment();
+                EquipmentDataGrid.ItemsSource = unavailableEquipment;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fel vid filtrering av data: {ex.Message}");
+            }
+        }
     }
 }

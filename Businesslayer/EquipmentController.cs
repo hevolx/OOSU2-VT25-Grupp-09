@@ -44,5 +44,11 @@ namespace Businesslayer
             _unitOfWork.Save();
         }
 
+        public IEnumerable<Equipment> GetUnavailableEquipment()
+        {
+            return _unitOfWork.Equipment.GetAll()
+                .Where(e => e.EquipmentCondition == "Trasig" || e.EquipmentCondition == "Saknad")
+                .ToList();
+        }
     }
 }

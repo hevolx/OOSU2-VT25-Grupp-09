@@ -30,6 +30,8 @@
             <Button Name="AddEquipment" Content="Add" Click="AddEquipment_Click"  Margin="5"/>
             <Button Name="RemoveEquipment" Content="Del" Click="RemoveEquipment_Click"  Margin="5"/>
             <Button Name="UpdateEquipment" Content="Upd" Click="UpdateEquipment_Click"  Margin="5"/>
+            <!--Knapp för att visa rapport överalla saknade/söndrig utrustning-->
+            <Button Name="ViewReportOfUnavailableEquipment" Content="View report" Click="ViewReportOfUnavailableEquipment_Click"  Margin="5"/>
 
 
         </StackPanel>
