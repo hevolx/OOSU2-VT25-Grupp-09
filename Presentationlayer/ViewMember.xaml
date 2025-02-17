@@ -12,27 +12,65 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="True"
-         Height="200" Margin="10" VerticalAlignment="Top" Grid.Row="0"/>
+        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="True" Height="200" 
+                  Margin="5" VerticalAlignment="Top" Grid.Row="0"/>
 
-        <StackPanel Orientation="Vertical" Margin="5" Grid.Row="1" HorizontalAlignment="Center">
-            <TextBox Name="FirstNameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="First Name" />
-            <TextBox Name="LastNameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Last Name"/>
-            <TextBox Name="UsernameTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Username"/>
-            <TextBox Name="PasswordTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Password"/>
-            <DatePicker Name="DateOfBirthDatePicker" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Date of birth" />
-            <TextBox Name="PhoneNumberTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Phone number"/>
-            <TextBox Name="EmailTextBox" Width="100" Height="20" Grid.Row="1" Margin="1" Text="Email"/>
-            
-        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right">
+                <Label Content="First name" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Last name" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Username" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Password" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Birthday" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Phonenumber" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Email" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Left">
+                <TextBox Name="FirstNameTextBox" 
+                         Width="120" Height="25" Margin="0,1,0,0" 
+                         VerticalContentAlignment="Center" 
+                         Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.FirstName, Mode=OneWay}"/>
+                <TextBox Name="LastNameTextBox" 
+                         Width="120" Height="25" Margin="0,1,0,0" 
+                         VerticalContentAlignment="Center" 
+                         Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.LastName, Mode=OneWay}"/>
+                <TextBox Name="UserNameTextBox" 
+                         Width="120" Height="25" Margin="0,1,0,0" 
+                         VerticalContentAlignment="Center" 
+                         Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.UserName, Mode=OneWay}"/>
+                <PasswordBox Name="PasswordTextBox" 
+                             Width="120" Height="25" Margin="0,1,0,0"/>
+                <DatePicker Name="DateOfBirthDatePicker" 
+                            Width="120" Height="25" Margin="0,1,0,0" 
+                            Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.DateOfBirth, Mode=OneWay}"/>
+                <TextBox Name="PhoneNumberTextBox" 
+                         Width="120" Height="25" Margin="0,1,0,0" 
+                         VerticalContentAlignment="Center" 
+                         Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PhoneNumber, Mode=OneWay}"/>
+                <TextBox Name="EmailTextBox" 
+                         Width="120" Height="25" Margin="0,1,0,0"
+                         VerticalContentAlignment="Center" 
+                         Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>
+            </StackPanel>
+        </Grid>
 
         <StackPanel Orientation="Horizontal" Margin="10" VerticalAlignment="Bottom" 
             HorizontalAlignment="Center" Grid.Row="2">
-            <Button Name="AddMember" Content="Add" Click="AddMember_Click" Margin="5"/>
-            <Button Name="DeleteMember" Content="Del" Click="DeleteMember_Click"  Margin="5"/>
-            <Button Name="UpdateMember" Content="Upd" Click="UpdateMember_Click"  Margin="5"/>
-            
-
+            <Button Name="AddMember" Content="Add" 
+                    Click="AddMember_Click" 
+                    Margin="5" Width="50"/>
+            <Button Name="DeleteMember" Content="Remove" 
+                    Click="DeleteMember_Click"  
+                    Margin="5" Width="50"/>
+            <Button Name="UpdateMember" Content="Update" 
+                    Click="UpdateMember_Click"  
+                    Margin="5" Width="50"/>
         </StackPanel>
     </Grid>
 </Window>

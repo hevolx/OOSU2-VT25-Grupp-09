@@ -1,18 +1,6 @@
 ﻿using Businesslayer;
 using Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Presentationlayer
 {
@@ -30,7 +18,6 @@ namespace Presentationlayer
         public ViewMember()
         {
             InitializeComponent();
-            //var unitOfWork = new UnitOfWork(new SportsystemContext());
             _memberController = new MemberController();
             LoadData();
         }
@@ -61,55 +48,74 @@ namespace Presentationlayer
         /// <param name="e"></param>
         private void AddMember_Click(object sender, RoutedEventArgs e)
         {
-            string firstName = FirstNameTextBox.Text;
-            string lastName = LastNameTextBox.Text;
-            string username = UsernameTextBox.Text;
-            string password = PasswordTextBox.Text;
-            DateOnly dateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value);
-            string email = EmailTextBox.Text;
-            string phoneNumber = PhoneNumberTextBox.Text;
-
-            var member = new Member
+            if (DateOfBirthDatePicker.SelectedDate.HasValue)
             {
-                FirstName = firstName,
-                LastName = lastName,
-                Username = username,
-                Password = password,
-                DateofBirth = dateOfBirth,
-                Email = email,
-                PhoneNumber = phoneNumber
-            };
+                string firstName = FirstNameTextBox.Text;
+                string lastName = LastNameTextBox.Text;
+                string username = UserNameTextBox.Text;
+                string password = PasswordTextBox.Password;
+                DateOnly dateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value);
+                string email = EmailTextBox.Text;
+                string phoneNumber = PhoneNumberTextBox.Text;
 
-            if (member != null)
-            {
-                _memberController.AddMember(member);
+                var member = new Member
+                {
+                    FirstName = firstName,
+                    LastName = lastName,
+                    UserName = username,
+                    Password = password,
+                    DateOfBirth = dateOfBirth,
+                    Email = email,
+                    PhoneNumber = phoneNumber
+                };
+
+                if (member != null)
+                {
+                    _memberController.AddMember(member);
+                }
+                else
+                {
+                    MessageBox.Show("All inputfields are required");
+                }
             }
             else
             {
-                MessageBox.Show("All inputfields are required");
+                MessageBox.Show("Please select a date of birth");
+                return;
             }
-
             LoadData();
-
-            // Tycker att detta inte behövs.
-            //FirstNameTextBox.Clear();
-            //LastNameTextBox.Clear();
-            //UsernameTextBox.Clear();
-            //PasswordTextBox.Clear();
-            ////DateOfBirthDatePicker.Clear(); går ju inte
-            //EmailTextBox.Clear();
-            //PhoneNumberTextBox.Clear();
-
         }
 
         private void DeleteMember_Click(object sender, RoutedEventArgs e)
         {
-            
+
         }
 
         private void UpdateMember_Click(object sender, RoutedEventArgs e)
         {
+            // This code row will take the selectedItem and convert it to a Member object,
+            // Than it will store it in a local variable called selectedMember
+            Member selectedMember = MemberDataGrid.SelectedItem as Member;
+            if (selectedMember != null)
+            {
+                selectedMember.FirstName = FirstNameTextBox.Text;
+                selectedMember.LastName = LastNameTextBox.Text;
+                selectedMember.UserName = UserNameTextBox.Text;
+                selectedMember.Password = PasswordTextBox.Password;
+                if (DateOfBirthDatePicker.SelectedDate.HasValue)
+                {
+                    selectedMember.DateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value);
+                }
+                selectedMember.Email = EmailTextBox.Text;
+                selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
 
+                _memberController.UpdateMember(selectedMember);
+                LoadData();
+            }
+            else
+            {
+                MessageBox.Show("Please select a member to update.");
+            }
         }
     }
 }

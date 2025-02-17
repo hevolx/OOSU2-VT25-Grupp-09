@@ -45,7 +45,7 @@ namespace Presentationlayer
             {
                 FirstName = firstName,
                 LastName = lastName,
-                Username = username,
+                UserName = username,
                 Password = password,
                 Specialization = specialization
             };

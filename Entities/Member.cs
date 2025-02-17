@@ -6,8 +6,8 @@ namespace Entities
     {
         [Key]
         public int MemberId { get; set; }
-    
-        public DateOnly DateofBirth { get; set; }
+
+        public DateOnly DateOfBirth { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public bool PaymentStatus { get; set; }
