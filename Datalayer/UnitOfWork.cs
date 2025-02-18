@@ -1,5 +1,6 @@
 ﻿using Datalayer.Repositories;
 using Datalayer.Repositories.Interfaces;
+using Entities;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Datalayer
@@ -15,6 +16,8 @@ namespace Datalayer
         public ICoachRepository Coaches { get; private set; }
         public IMemberRepository Members { get; private set; }
         public IEquipmentRepository Equipment { get; private set; }
+        public IEquipmentLoanRepository EquipmentLoans { get; private set; }
+
 
         // Anropar andra konstruktorn genom "this(new SportsystemContext()"
         // och skapar en ny instans av UnitOfWork med en ny databas.

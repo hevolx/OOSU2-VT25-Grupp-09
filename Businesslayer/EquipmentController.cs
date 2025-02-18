@@ -50,5 +50,46 @@ namespace Businesslayer
                 .Where(e => e.EquipmentCondition == "Trasig" || e.EquipmentCondition == "Saknad")
                 .ToList();
         }
+        public string LoanEquipment(int memberId, int equipmentId, DateTime dueDate)
+        {
+            var equipment = _unitOfWork.Equipment.Get(equipmentId);
+            if (equipment == null)
+                return "Equipment not found.";
+
+            if (equipment.Quantity <= 0)
+                return "No available equipment for loan.";
+
+            var loan = new EquipmentLoan
+            {
+                MemberId = memberId,
+                EquipmentId = equipmentId,
+                StartTime = DateTime.Now,
+                EndTime = dueDate
+            };
+
+            _unitOfWork.EquipmentLoanRepository.Add(loan); // 🔹 Updated name
+            equipment.Quantity--; // Reduce available quantity
+            _unitOfWork.Save();
+
+            return $"Loan successful. Due on {dueDate:yyyy-MM-dd}.";
+        }
+
+        public string ReturnEquipment(int loanId)
+        {
+            var loan = _unitOfWork.EquipmentLoanRepository.Get(loanId); // 🔹 Updated name
+            if (loan == null)
+                return "Loan record not found.";
+
+            var equipment = _unitOfWork.Equipment.Get(loan.EquipmentId);
+            if (equipment != null)
+            {
+                equipment.Quantity++; // Increase available quantity when returned
+            }
+
+            _unitOfWork.EquipmentLoanRepository.Remove(loan); // 🔹 Updated name
+            _unitOfWork.Save();
+
+            return "Equipment returned successfully.";
+        }
     }
 }
