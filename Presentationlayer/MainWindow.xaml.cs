@@ -16,22 +16,8 @@ namespace Presentationlayer
             InitializeComponent();
             //var unitOfWork = new UnitOfWork(new SportsystemContext());
             _coachController = new CoachController();
-            LoadData();
+            DataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachDataGrid);
         }
-
-        private void LoadData()
-        {
-            try
-            {
-                var coaches = _coachController.GetAllCoaches();
-                CoachDataGrid.ItemsSource = coaches.ToList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Fel vid inläsning av data: {ex.Message}");
-            }
-        }
-
 
         private void AddCoach_Click(object sender, RoutedEventArgs e)
         {
@@ -52,7 +38,7 @@ namespace Presentationlayer
 
             _coachController.AddCoach(coach);
 
-            LoadData();
+            DataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachDataGrid);
 
             FirstNameTextBox.Clear();
             LastNameTextBox.Clear();

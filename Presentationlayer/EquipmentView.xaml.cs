@@ -33,19 +33,7 @@ namespace Presentationlayer
             InitializeComponent();
             _equipmentController = new EquipmentController();
             DataContext = this; // Sätter EquipmentView som DataContext, vilket gör att bindingar (t.ex. ItemsSource) fungerar
-            LoadData();
-        }
-        private void LoadData()
-        {
-            try
-            {
-                var equipment = _equipmentController.GetAllEquipment();
-                EquipmentDataGrid.ItemsSource = equipment.ToList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Fel vid inläsning av data: {ex.Message}");
-            }
+            DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
         }
         
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
@@ -81,12 +69,10 @@ namespace Presentationlayer
 
                 _equipmentController.AddEquipment(equipment);
             }
-            
 
-            
-
-            LoadData();
+            DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
         }
+
         private void UpdateEquipment_Click(object sender, RoutedEventArgs e)
         {
             Equipment selectedEquipment = EquipmentDataGrid.SelectedItem as Equipment;
@@ -107,7 +93,7 @@ namespace Presentationlayer
 
 
                 _equipmentController.UpdateEquipment(selectedEquipment);
-                LoadData();
+                DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
             }
             else
             {
@@ -121,7 +107,7 @@ namespace Presentationlayer
             {
                 _equipmentController.RemoveEquipment(selectedEquipment);
                 MessageBox.Show($"Equipment: {selectedEquipment.EquipmentID} has been removed");
-                LoadData();
+                DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
 
                 
             }
