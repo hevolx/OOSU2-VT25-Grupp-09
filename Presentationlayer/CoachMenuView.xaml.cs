@@ -24,6 +24,7 @@ namespace Presentationlayer
             InitializeComponent();
         }
 
+        //Metoder som öppnar nya fönster
         private void ManageEquipmentButton_Click(object sender, RoutedEventArgs e)
         {
             EquipmentView equipmentView = new EquipmentView();

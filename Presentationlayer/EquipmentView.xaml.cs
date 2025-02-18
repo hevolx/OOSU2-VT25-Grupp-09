@@ -47,7 +47,7 @@ namespace Presentationlayer
                 MessageBox.Show($"Fel vid inläsning av data: {ex.Message}");
             }
         }
-
+        
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
             string equipmentName = EquipmentNameTextBox.Text;
@@ -61,7 +61,7 @@ namespace Presentationlayer
                 return;
             }
 
-            // Kolla om utrustningen redan finns
+            //kallar på metod och lagrar i "existingEquipment" för att kolla om den redan finns en rad med utrustningen som ska läggas till
             var existingEquipment = _equipmentController.GetEquipmentByNameAndCategory(equipmentName, category, equipmentCondition);
 
             if (existingEquipment != null)
