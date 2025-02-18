@@ -5,19 +5,45 @@ namespace Businesslayer
 {
     public class MemberController
     {
+        // En instans av IUnitOfWork skapas för att nå data
         private readonly IUnitOfWork _unitOfWork;
 
+        /// <summary>
+        /// Konstruktor som instansierar UnitOfWork via dependency injection, [detta stämmer inte!!!]
+        /// </summary>
         public MemberController()
         {
             _unitOfWork = new UnitOfWork();
         }
+
+        /// <summary>
+        /// Hämtar alla members från databasen
+        /// </summary>
+        /// <returns>En samling av Member entiteter</returns>
         public IEnumerable<Member> GetAllMembers()
         {
             return _unitOfWork.Members.GetAll();
         }
-        public void AddMember(Member member) 
+
+        /// <summary>
+        /// Skapar en ny member och lägger till i databasen
+        /// </summary>
+        /// <param name="member">Den specifika member entitet som skall läggas till</param>
+        public void AddMember(Member member)
         {
             _unitOfWork.Members.Add(member);
+            _unitOfWork.Save();
+        }
+
+        public void UpdateMember(Member updateMember)
+        {
+            _unitOfWork.Members.Get(updateMember.MemberId);
+            //_unitOfWork.Members.Find(m => m.MemberId == updateMember.MemberId);
+            _unitOfWork.Save();
+        }
+        public void RemoveMember(Member member)
+        {
+            _unitOfWork.Members.Remove(member);
             _unitOfWork.Save();
         }
     }

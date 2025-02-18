@@ -4,9 +4,14 @@ namespace Datalayer
 {
     public interface IUnitOfWork : IDisposable
     {
+        /// <summary>
+        /// Specifika klass-repositories som deklareras och används för att utföra specifika operationer
+        /// </summary>
         ICoachRepository Coaches { get; }
         IMemberRepository Members { get; }
+        IEquipmentRepository Equipment { get; }
 
-        int Save(); // saves the changes to the database.
+        // Sparar ändringar till databasen
+        int Save();
     }
 }

@@ -1,39 +1,48 @@
 ﻿using Datalayer.Repositories;
 using Datalayer.Repositories.Interfaces;
+using Entities;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Datalayer
 {
     /// <summary>
-    ///  This class is used to access the storage in the application.
+    ///  Denna klass används för att komma åt lagringen i applikationen.
     /// </summary>
     public class UnitOfWork : IUnitOfWork
     {
-        // Properties
+        //property för att som representerar databasen.
         protected SportsystemContext _context { get; }
+
         public ICoachRepository Coaches { get; private set; }
         public IMemberRepository Members { get; private set; }
+        public IEquipmentRepository Equipment { get; private set; }
+        public IEquipmentLoanRepository EquipmentLoans { get; private set; }
 
-        // Tom konstructpr
+
+        // Anropar andra konstruktorn genom "this(new SportsystemContext()"
+        // och skapar en ny instans av UnitOfWork med en ny databas.
         public UnitOfWork()
             : this(new SportsystemContext())
         {
             Coaches = new CoachRepository(_context);
             Members = new MemberRepository(_context);
+            Equipment = new EquipmentRepository(_context);
         }
-
+        
+        // Konstruktor som tar emot en databas och sätter den till _context
+        // Detta går så att databasen kan användas i UnitOfWork
         public UnitOfWork(SportsystemContext context)
         {
             _context = context;
         }
 
-        // Methods
+        //Metod som används för att släppa databasen när den inte längre används.
         public void Dispose()
         {
             _context.Dispose();
         }
 
-        //Ser till att databasen faktiskt uppdateras när "Save()" anropas.
+        //Ser till att databasen faktiskt uppdateras när "Save()" anropas. Detta görs enbart här och inte i repositories
         public int Save()
         {
             return _context.SaveChanges();

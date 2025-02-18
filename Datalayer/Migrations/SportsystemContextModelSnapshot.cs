@@ -91,7 +91,7 @@ namespace Datalayer.Migrations
 
                     b.HasKey("EquipmentID");
 
-                    b.ToTable("Equipment");
+                    b.ToTable("Equipments");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>

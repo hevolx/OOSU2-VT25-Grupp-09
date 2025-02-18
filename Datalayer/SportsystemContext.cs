@@ -5,8 +5,9 @@ namespace Datalayer
 {
     public class SportsystemContext : DbContext
     {
+        //Skapar själva tabellerna i databasen
         public DbSet<Coach> Coaches { get; set; }
-        //public DbSet<Equipment> Equipments { get; set; }
+        public DbSet<Equipment> Equipments { get; set; }
         //public DbSet<EquipmentLoan> EquipmentLoans { get; set; }
         public DbSet<Member> Members { get; set; }
         //public DbSet<Participation> Participations { get; set; }
@@ -14,7 +15,7 @@ namespace Datalayer
         //public DbSet<TrainingSession> TrainingSessions { get; set; }
         //public DbSet<User> Users { get; set; }
 
-        // Override connection to the SQL database
+        //Skapar en connection till databasen
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder
@@ -34,7 +35,7 @@ namespace Datalayer
                     FirstName = "Admin",
                     LastName = "Coach",
                     Specialization = "Fotboll",
-                    Username = "Testuser1",
+                    UserName = "Testuser1",
                     Password = "TestPassword1" // OBS! Lösenord bör hashas i en riktig applikation
                 }
             );
