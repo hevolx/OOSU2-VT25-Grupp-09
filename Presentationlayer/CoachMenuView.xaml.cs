@@ -23,5 +23,22 @@ namespace Presentationlayer
         {
             InitializeComponent();
         }
+
+        private void ManageEquipmentButton_Click(object sender, RoutedEventArgs e)
+        {
+            EquipmentView equipmentView = new EquipmentView();
+            equipmentView.Show();
+        }
+
+        private void ManageMembersButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewMember memberView = new ViewMember();
+            memberView.Show();
+        }
+
+        private void ManageTrainingSessionsButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
