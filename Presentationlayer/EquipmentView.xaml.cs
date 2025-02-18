@@ -24,10 +24,15 @@ namespace Presentationlayer
     {
         private EquipmentController _equipmentController;
 
+        //Listor för att fylla comboboxar
+        public List<string> Categories { get; set; } = new List<string> { "Fotboll", "Handboll", "Ishockey" };
+        public List<string> EquipmentCondition { get; set; } = new List<string> { "Ny", "Använd", "Trasig", "Saknad" };
+
         public EquipmentView()
         {
             InitializeComponent();
             _equipmentController = new EquipmentController();
+            DataContext = this; // Sätter EquipmentView som DataContext, vilket gör att bindingar (t.ex. ItemsSource) fungerar
             LoadData();
         }
         private void LoadData()
@@ -42,12 +47,12 @@ namespace Presentationlayer
                 MessageBox.Show($"Fel vid inläsning av data: {ex.Message}");
             }
         }
-
+        
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
             string equipmentName = EquipmentNameTextBox.Text;
-            string category = CategoryTextBox.Text;
-            string equipmentCondition = EquipmentConditionTextBox.Text;
+            string category = CategoryComboBox.SelectedItem?.ToString();
+            string equipmentCondition = ConditionComboBox.SelectedItem?.ToString();
             int quantity;
 
             if(!int.TryParse(QuantityTextBox.Text, out quantity))
@@ -56,7 +61,7 @@ namespace Presentationlayer
                 return;
             }
 
-            // Kolla om utrustningen redan finns
+            //kallar på metod och lagrar i "existingEquipment" för att kolla om den redan finns en rad med utrustningen som ska läggas till
             var existingEquipment = _equipmentController.GetEquipmentByNameAndCategory(equipmentName, category, equipmentCondition);
 
             if (existingEquipment != null)
@@ -88,8 +93,8 @@ namespace Presentationlayer
             if (selectedEquipment != null)
             {
                 selectedEquipment.EquipmentName = EquipmentNameTextBox.Text;
-                selectedEquipment.Category = CategoryTextBox.Text;
-                selectedEquipment.EquipmentCondition = EquipmentConditionTextBox.Text;
+                selectedEquipment.Category = CategoryComboBox.SelectedItem?.ToString();
+                selectedEquipment.EquipmentCondition = ConditionComboBox.SelectedItem?.ToString();
                 if (int.TryParse(QuantityTextBox.Text, out int quantity))
                 {
                     selectedEquipment.Quantity = quantity;
