@@ -23,12 +23,13 @@ namespace Presentationlayer
         }
 
         /// <summary>
-        /// Lägger till eller uppdaterar en medlem i databasen.
+        /// Lägger till, ta bort eller uppdaterar en medlem i databasen.
         /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
         /// </summary>
         /// <param name="member">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
         /// <param name="isUpdate">Anger om operationen är en uppdatering (true) eller inte (false).</param>
         /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
+        #region "Add, update, remove member"
         private void AddOrUpdateOrRemoveMember(Member member, bool isUpdate = false, int isRemove = 0)
         {
             if (!string.IsNullOrWhiteSpace(member.FirstName) &&
@@ -55,7 +56,7 @@ namespace Presentationlayer
                 }
 
                 // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-                // Load data
+                DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -63,7 +64,9 @@ namespace Presentationlayer
                 return;
             }
         }
+        #endregion
 
+        #region "Add member"
         private void AddMember_Click(object sender, RoutedEventArgs e)
         {
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
@@ -87,7 +90,9 @@ namespace Presentationlayer
                 MessageBox.Show("Please select a date of birth");
             }
         }
+        #endregion
 
+        #region "Update member"
         private void UpdateMember_Click(object sender, RoutedEventArgs e)
         {
             if (MemberDataGrid.SelectedItem is Member selectedMember)
@@ -110,14 +115,15 @@ namespace Presentationlayer
                 MessageBox.Show("Please select a member to update.");
             }
         }
+        #endregion
 
+        #region "Remove member"
         private void RemoveMember_Click(object sender, RoutedEventArgs e)
         {
             // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
             // är en Member. (Undviker 'as' och använder 'is' istället)
             if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
-                // 
                 AddOrUpdateOrRemoveMember(selectedMember, false, 1);
             }
             else
@@ -125,5 +131,6 @@ namespace Presentationlayer
                 MessageBox.Show("Please select a member to remove.");
             }
         }
+        #endregion
     }
 }
