@@ -19,91 +19,77 @@ namespace Presentationlayer
         {
             InitializeComponent();
             _memberController = new MemberController();
-            LoadData();
+            DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
         }
 
         /// <summary>
-        /// Operation för att ladda in data i datagriden
+        /// Lägger till eller uppdaterar en medlem i databasen.
+        /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
         /// </summary>
-        private void LoadData()
+        /// <param name="member">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
+        /// <param name="isUpdate">Anger om operationen är en uppdatering (true) eller inte (false).</param>
+        /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
+        private void AddOrUpdateOrRemoveMember(Member member, bool isUpdate = false, int isRemove = 0)
         {
-            try
+            if (!string.IsNullOrWhiteSpace(member.FirstName) &&
+                !string.IsNullOrWhiteSpace(member.LastName) &&
+                !string.IsNullOrWhiteSpace(member.UserName) &&
+                !string.IsNullOrWhiteSpace(member.Password) &&
+                !string.IsNullOrWhiteSpace(member.Email) &&
+                !string.IsNullOrWhiteSpace(member.PhoneNumber))
             {
-                var members = _memberController.GetAllMembers();
-                MemberDataGrid.ItemsSource = members.ToList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Fel vid inläsning av data: {ex.Message}");
-            }
-        }
-
-
-        /// <summary>
-        /// Lägger till en medlem i databasen.
-        /// Användare skriver in i textfälten som lagras i lokala variabler som 
-        /// sedan används för att skapa en ny instans av medlem genom _memberController.AddMember(member)
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void AddMember_Click(object sender, RoutedEventArgs e)
-        {
-            if (DateOfBirthDatePicker.SelectedDate.HasValue)
-            {
-                string firstName = FirstNameTextBox.Text;
-                string lastName = LastNameTextBox.Text;
-                string username = UserNameTextBox.Text;
-                string password = PasswordTextBox.Password;
-                DateOnly dateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value);
-                string email = EmailTextBox.Text;
-                string phoneNumber = PhoneNumberTextBox.Text;
-
-                var member = new Member
+                if (isUpdate == true)
                 {
-                    FirstName = firstName,
-                    LastName = lastName,
-                    UserName = username,
-                    Password = password,
-                    DateOfBirth = dateOfBirth,
-                    Email = email,
-                    PhoneNumber = phoneNumber
-                };
-
-                // Kontrollerar att alla fält är ifyllda genom att kolla så att de 'inte' är tomma eller null
-                if (!string.IsNullOrWhiteSpace(member.FirstName) &&
-                    !string.IsNullOrWhiteSpace(member.LastName) &&
-                    !string.IsNullOrWhiteSpace(member.UserName) &&
-                    !string.IsNullOrWhiteSpace(member.Password) &&
-                    !string.IsNullOrWhiteSpace(member.Email) &&
-                    !string.IsNullOrWhiteSpace(member.PhoneNumber))
+                    _memberController.UpdateMember(member);
+                    MessageBox.Show($"Member: {member.MemberId} has been updated");
+                }
+                else if (isUpdate == false && isRemove == 1)
                 {
-                    _memberController.AddMember(member);
-                    MessageBox.Show($"Member: {member.MemberId} has been added");
-                    LoadData();
+                    _memberController.RemoveMember(member);
+                    MessageBox.Show($"Member: {member.MemberId} has been removed");
                 }
                 else
                 {
-                    MessageBox.Show("All input fields are required");
-                    return;
+                    _memberController.AddMember(member);
+                    MessageBox.Show($"Member: {member.MemberId} has been added");
                 }
+
+                // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
+                // Load data
             }
             else
             {
-                MessageBox.Show("Please select a date of birth");
+                MessageBox.Show("All input fields are required");
                 return;
             }
         }
 
+        private void AddMember_Click(object sender, RoutedEventArgs e)
+        {
+            // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
+            if (DateOfBirthDatePicker.SelectedDate.HasValue)
+            {
+                var member = new Member
+                {
+                    FirstName = FirstNameTextBox.Text,
+                    LastName = LastNameTextBox.Text,
+                    UserName = UserNameTextBox.Text,
+                    Password = PasswordTextBox.Password,
+                    DateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value),
+                    Email = EmailTextBox.Text,
+                    PhoneNumber = PhoneNumberTextBox.Text
+                };
 
-        /// <summary>
-        /// Uppdaterar vald medlem med ny information från textfältenw
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+                AddOrUpdateOrRemoveMember(member);
+            }
+            else
+            {
+                MessageBox.Show("Please select a date of birth");
+            }
+        }
+
         private void UpdateMember_Click(object sender, RoutedEventArgs e)
         {
-            // Denna kodrad tar selectedItem och konverterar till ett Member-objekt,
-            // därefter lagras det i en lokal variabel kallad selectedMember.   
             if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
                 selectedMember.FirstName = FirstNameTextBox.Text;
@@ -117,27 +103,11 @@ namespace Presentationlayer
                 selectedMember.Email = EmailTextBox.Text;
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
 
-                if (!string.IsNullOrWhiteSpace(selectedMember.FirstName) &&
-                    !string.IsNullOrWhiteSpace(selectedMember.LastName) &&
-                    !string.IsNullOrWhiteSpace(selectedMember.UserName) &&
-                    !string.IsNullOrWhiteSpace(selectedMember.Password) &&
-                    !string.IsNullOrWhiteSpace(selectedMember.Email) &&
-                    !string.IsNullOrWhiteSpace(selectedMember.PhoneNumber))
-                {
-                    _memberController.UpdateMember(selectedMember);
-                    MessageBox.Show($"Member: {selectedMember.MemberId} has been updated");
-                    LoadData();
-                }
-                else
-                {
-                    MessageBox.Show("All input fields are required");
-                    return;
-                }
+                AddOrUpdateOrRemoveMember(selectedMember, true);
             }
             else
             {
                 MessageBox.Show("Please select a member to update.");
-                return;
             }
         }
 
@@ -147,9 +117,8 @@ namespace Presentationlayer
             // är en Member. (Undviker 'as' och använder 'is' istället)
             if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
-                _memberController.RemoveMember(selectedMember);
-                MessageBox.Show($"Member: {selectedMember.MemberId} has been removed");
-                LoadData();
+                // 
+                AddOrUpdateOrRemoveMember(selectedMember, false, 1);
             }
             else
             {
