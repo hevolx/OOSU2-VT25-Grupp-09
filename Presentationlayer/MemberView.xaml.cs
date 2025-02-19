@@ -78,7 +78,7 @@ namespace Presentationlayer
                     LastName = LastNameTextBox.Text,
                     UserName = UserNameTextBox.Text,
                     Password = PasswordTextBox.Password,
-                    DateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value),
+                    DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value,
                     Email = EmailTextBox.Text,
                     PhoneNumber = PhoneNumberTextBox.Text
                 };
@@ -103,7 +103,7 @@ namespace Presentationlayer
                 selectedMember.Password = PasswordTextBox.Password;
                 if (DateOfBirthDatePicker.SelectedDate.HasValue)
                 {
-                    selectedMember.DateOfBirth = DateOnly.FromDateTime(DateOfBirthDatePicker.SelectedDate.Value);
+                    selectedMember.DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value;
                 }
                 selectedMember.Email = EmailTextBox.Text;
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;

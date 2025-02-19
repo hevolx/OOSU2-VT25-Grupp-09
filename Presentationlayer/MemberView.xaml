@@ -12,9 +12,23 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="True" Height="200" 
-                  Margin="5" VerticalAlignment="Top" Grid.Row="0"/>
-
+        
+        <!-- #region "DataGrid to display the members" -->
+        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="False" Height="200" 
+                  Margin="5" VerticalAlignment="Top" Grid.Row="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="MemberID" Binding="{Binding MemberId}"/>
+                <DataGridTextColumn Header="First name" Binding="{Binding FirstName}"/>
+                <DataGridTextColumn Header="Last name" Binding="{Binding LastName}"/>
+                <DataGridTextColumn Header="Username" Binding="{Binding UserName}"/>
+                <DataGridTextColumn Header="Password" Binding="{Binding Password}"/>
+                <DataGridTextColumn Header="Birthday" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}"/>
+                <DataGridTextColumn Header="Phonenumber" Binding="{Binding PhoneNumber}"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--#endregion-->
+        
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -22,13 +36,13 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right">
-                <Label Content="First name" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Last name" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Username" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Password" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Birthday" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Phonenumber" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Email" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="First name*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Last name*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Username*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Password*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Birthday*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Phonenumber*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Email*" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
             </StackPanel>
 
             <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Left">

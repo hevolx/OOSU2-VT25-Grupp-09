@@ -1,12 +1,11 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace Datalayer.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class AddMigrationInitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -20,7 +19,7 @@ namespace Datalayer.Migrations
                     Specialization = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Username = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
@@ -29,7 +28,7 @@ namespace Datalayer.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Equipment",
+                name: "Equipments",
                 columns: table => new
                 {
                     EquipmentID = table.Column<int>(type: "int", nullable: false)
@@ -41,47 +40,46 @@ namespace Datalayer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Equipment", x => x.EquipmentID);
+                    table.PrimaryKey("PK_Equipments", x => x.EquipmentID);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Member",
+                name: "Members",
                 columns: table => new
                 {
                     MemberId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    DateofBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    DateOfBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PaymentStatus = table.Column<bool>(type: "bit", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Username = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Member", x => x.MemberId);
+                    table.PrimaryKey("PK_Members", x => x.MemberId);
                 });
 
             migrationBuilder.CreateTable(
-                name: "TrainingSession",
+                name: "TrainingSessions",
                 columns: table => new
                 {
                     TrainingSessionId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ActivityName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Location = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TrainingSession", x => x.TrainingSessionId);
+                    table.PrimaryKey("PK_TrainingSessions", x => x.TrainingSessionId);
                 });
 
             migrationBuilder.CreateTable(
-                name: "EquipmentLoan",
+                name: "EquipmentLoans",
                 columns: table => new
                 {
                     EquipmentLoanId = table.Column<int>(type: "int", nullable: false)
@@ -93,23 +91,23 @@ namespace Datalayer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_EquipmentLoan", x => x.EquipmentLoanId);
+                    table.PrimaryKey("PK_EquipmentLoans", x => x.EquipmentLoanId);
                     table.ForeignKey(
-                        name: "FK_EquipmentLoan_Equipment_EquipmentId",
+                        name: "FK_EquipmentLoans_Equipments_EquipmentId",
                         column: x => x.EquipmentId,
-                        principalTable: "Equipment",
+                        principalTable: "Equipments",
                         principalColumn: "EquipmentID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_EquipmentLoan_Member_MemberId",
+                        name: "FK_EquipmentLoans_Members_MemberId",
                         column: x => x.MemberId,
-                        principalTable: "Member",
+                        principalTable: "Members",
                         principalColumn: "MemberId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Participation",
+                name: "Participations",
                 columns: table => new
                 {
                     ParticipationId = table.Column<int>(type: "int", nullable: false)
@@ -119,23 +117,23 @@ namespace Datalayer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Participation", x => x.ParticipationId);
+                    table.PrimaryKey("PK_Participations", x => x.ParticipationId);
                     table.ForeignKey(
-                        name: "FK_Participation_Member_MemberId",
+                        name: "FK_Participations_Members_MemberId",
                         column: x => x.MemberId,
-                        principalTable: "Member",
+                        principalTable: "Members",
                         principalColumn: "MemberId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Participation_TrainingSession_TrainingSessionId",
+                        name: "FK_Participations_TrainingSessions_TrainingSessionId",
                         column: x => x.TrainingSessionId,
-                        principalTable: "TrainingSession",
+                        principalTable: "TrainingSessions",
                         principalColumn: "TrainingSessionId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Session",
+                name: "Sessions",
                 columns: table => new
                 {
                     SessionId = table.Column<int>(type: "int", nullable: false)
@@ -145,49 +143,49 @@ namespace Datalayer.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Session", x => x.SessionId);
+                    table.PrimaryKey("PK_Sessions", x => x.SessionId);
                     table.ForeignKey(
-                        name: "FK_Session_Coaches_CoachId",
+                        name: "FK_Sessions_Coaches_CoachId",
                         column: x => x.CoachId,
                         principalTable: "Coaches",
                         principalColumn: "CoachId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Session_TrainingSession_TrainingSessionId",
+                        name: "FK_Sessions_TrainingSessions_TrainingSessionId",
                         column: x => x.TrainingSessionId,
-                        principalTable: "TrainingSession",
+                        principalTable: "TrainingSessions",
                         principalColumn: "TrainingSessionId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_EquipmentLoan_EquipmentId",
-                table: "EquipmentLoan",
+                name: "IX_EquipmentLoans_EquipmentId",
+                table: "EquipmentLoans",
                 column: "EquipmentId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_EquipmentLoan_MemberId",
-                table: "EquipmentLoan",
+                name: "IX_EquipmentLoans_MemberId",
+                table: "EquipmentLoans",
                 column: "MemberId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Participation_MemberId",
-                table: "Participation",
+                name: "IX_Participations_MemberId",
+                table: "Participations",
                 column: "MemberId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Participation_TrainingSessionId",
-                table: "Participation",
+                name: "IX_Participations_TrainingSessionId",
+                table: "Participations",
                 column: "TrainingSessionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Session_CoachId",
-                table: "Session",
+                name: "IX_Sessions_CoachId",
+                table: "Sessions",
                 column: "CoachId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Session_TrainingSessionId",
-                table: "Session",
+                name: "IX_Sessions_TrainingSessionId",
+                table: "Sessions",
                 column: "TrainingSessionId");
         }
 
@@ -195,25 +193,25 @@ namespace Datalayer.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "EquipmentLoan");
+                name: "EquipmentLoans");
 
             migrationBuilder.DropTable(
-                name: "Participation");
+                name: "Participations");
 
             migrationBuilder.DropTable(
-                name: "Session");
+                name: "Sessions");
 
             migrationBuilder.DropTable(
-                name: "Equipment");
+                name: "Equipments");
 
             migrationBuilder.DropTable(
-                name: "Member");
+                name: "Members");
 
             migrationBuilder.DropTable(
                 name: "Coaches");
 
             migrationBuilder.DropTable(
-                name: "TrainingSession");
+                name: "TrainingSessions");
         }
     }
 }

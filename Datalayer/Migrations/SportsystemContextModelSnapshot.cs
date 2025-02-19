@@ -53,17 +53,6 @@ namespace Datalayer.Migrations
                     b.HasKey("CoachId");
 
                     b.ToTable("Coaches");
-
-                    b.HasData(
-                        new
-                        {
-                            CoachId = 1,
-                            FirstName = "Admin",
-                            LastName = "Coach",
-                            Password = "TestPassword1",
-                            Specialization = "Fotboll",
-                            UserName = "Testuser1"
-                        });
                 });
 
             modelBuilder.Entity("Entities.Equipment", b =>
@@ -120,7 +109,7 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.ToTable("EquipmentLoan");
+                    b.ToTable("EquipmentLoans");
                 });
 
             modelBuilder.Entity("Entities.Member", b =>
@@ -131,8 +120,8 @@ namespace Datalayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
 
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -186,7 +175,7 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("TrainingSessionId");
 
-                    b.ToTable("Participation");
+                    b.ToTable("Participations");
                 });
 
             modelBuilder.Entity("Entities.Session", b =>
@@ -209,7 +198,7 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("TrainingSessionId");
 
-                    b.ToTable("Session");
+                    b.ToTable("Sessions");
                 });
 
             modelBuilder.Entity("Entities.TrainingSession", b =>
@@ -233,7 +222,7 @@ namespace Datalayer.Migrations
 
                     b.HasKey("TrainingSessionId");
 
-                    b.ToTable("TrainingSession");
+                    b.ToTable("TrainingSessions");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
