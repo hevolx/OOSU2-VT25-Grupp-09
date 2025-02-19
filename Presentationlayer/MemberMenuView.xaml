@@ -7,6 +7,24 @@
         mc:Ignorable="d"
         Title="MemberMenuView" Height="450" Width="800">
     <Grid>
-        <Label Content="Medlems meny!"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!--StackPanel är en layoutbehållare som staplar sina
+    barnobjekt antingen vertikalt eller horisontellt -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Label Content="Member Menu" FontSize="30"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <Button Content="List Upcomming Training Session" Width="300" Padding="30"
+                FontSize="15" Margin="10" Name="ManageEquipmentButton"
+                Click="ManageEquipmentButton_Click"/>
+            <Button Content="Loaning of Equipment" Width="300" Padding="30"
+                FontSize="15" Margin="10" Name="ManageMembersButton"
+                Click="ManageMembersButton_Click"/>
+        </StackPanel>
     </Grid>
 </Window>
