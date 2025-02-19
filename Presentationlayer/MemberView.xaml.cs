@@ -9,7 +9,7 @@ namespace Presentationlayer
     /// </summary>
     public partial class ViewMember : Window
     {
-        private MemberController _memberController;
+        private readonly MemberController _memberController;
 
         /// <summary>
         /// Skapar ett nytt fönster för att visa medlemmar.

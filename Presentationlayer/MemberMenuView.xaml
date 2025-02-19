@@ -20,11 +20,11 @@
 
         <StackPanel Grid.Row="1" VerticalAlignment="Center">
             <Button Content="List Upcomming Training Session" Width="300" Padding="30"
-                FontSize="15" Margin="10" Name="ManageEquipmentButton"
-                Click="ManageEquipmentButton_Click"/>
+                FontSize="15" Margin="10" Name="UpcommingTrainingSessionButton"
+                Click="UpcommingTrainingSessionButton_Click"/>
             <Button Content="Loaning of Equipment" Width="300" Padding="30"
-                FontSize="15" Margin="10" Name="ManageMembersButton"
-                Click="ManageMembersButton_Click"/>
+                FontSize="15" Margin="10" Name="LoanEquipmentButton"
+                Click="LoanEquipmentButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
