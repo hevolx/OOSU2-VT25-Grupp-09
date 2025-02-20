@@ -56,10 +56,7 @@
                             Grid.Column="0" 
                             HorizontalAlignment="Right" 
                             Width="auto">
-                    <TextBox Name="{Binding Name, ElementName=root}" 
-                             Width="120" Height="25" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.FirstName, Mode=OneWay}"/>
+                    
                     <TextBox Name="LastNameTextBox" 
                              Width="120" Height="25" Margin="0,1,0,0" 
                              VerticalContentAlignment="Center" 
