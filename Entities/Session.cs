@@ -11,11 +11,10 @@ namespace Entities
 
         [ForeignKey(nameof(CoachId))]
         public int CoachId { get; set; }
-        public Coach Coach { get; set; }
-
+        public Coach? Coach { get; set; }
 
         [ForeignKey(nameof(TrainingSessionId))]
         public int TrainingSessionId { get; set; }
-        public TrainingSession TrainingSession { get; set; }
+        public TrainingSession? TrainingSession { get; set; }
     }
 }

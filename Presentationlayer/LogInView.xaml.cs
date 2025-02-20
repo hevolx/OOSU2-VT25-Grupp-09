@@ -19,10 +19,10 @@ namespace Presentationlayer
     /// <summary>
     /// Interaction logic for LogInViewxaml.xaml
     /// </summary>
-    public partial class LogInViewxaml : Window
+    public partial class LogInView : Window
     {
-        private LogInController _logInController;
-        public LogInViewxaml()
+        private readonly LogInController _logInController;
+        public LogInView()
         {
             InitializeComponent();
             _logInController = new LogInController();
@@ -57,7 +57,7 @@ namespace Presentationlayer
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBox.Show("Not implemented");
         }
     }
 }

@@ -8,17 +8,18 @@
         Title="CoachMenuView" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="75"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
+        <Rectangle Fill="DarkOliveGreen"/>
 
         <!--StackPanel är en layoutbehållare som staplar sina
         barnobjekt antingen vertikalt eller horisontellt -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <Label Content="Coach Menu" FontSize="30"/>
+            <Label Content="Coach Menu" Foreground="LightGray" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
             <Button Content="Manage Equipment" Width="250" Padding="30"
                     FontSize="15" Margin="10" Name="ManageEquipmentButton"
                     Click="ManageEquipmentButton_Click"/>

@@ -23,5 +23,15 @@ namespace Presentationlayer
         {
             InitializeComponent();
         }
+
+        private void UpcommingTrainingSessionButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void LoanEquipmentButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
