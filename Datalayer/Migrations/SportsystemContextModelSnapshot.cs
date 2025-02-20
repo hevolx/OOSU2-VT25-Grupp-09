@@ -228,12 +228,15 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
 
                     b.HasKey("TrainingSessionId");
 
-                    b.ToTable("TrainingSession");
+                    b.ToTable("TrainingSessions");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
