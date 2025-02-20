@@ -72,7 +72,7 @@ namespace Presentationlayer
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
             if (DateOfBirthDatePicker.SelectedDate.HasValue)
             {
-                var member = new Member
+                Member member = new Member
                 {
                     FirstName = FirstNameTextBox.Text,
                     LastName = LastNameTextBox.Text,
