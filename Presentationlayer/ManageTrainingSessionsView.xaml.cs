@@ -8,76 +8,98 @@ namespace Presentationlayer
     public partial class ManageTrainingSessionsView : Window
     {
         private TrainingSessionController _trainingSessionController;
+        //Får man använda sig av annan controller?
+        private CoachController _coachController;
 
         public ManageTrainingSessionsView()
         {
             InitializeComponent();
             _trainingSessionController = new TrainingSessionController();
-            LoadTrainingSessions();
-        }
+            _coachController = new CoachController();
 
-        // Laddar in träningspass i DataGrid
-        private void LoadTrainingSessions()
-        {
             DataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
+            LoadCoaches();
+        }
+        private void LoadCoaches()
+        {
+            CoachComboBox.ItemsSource = _coachController.GetAllCoaches();
         }
 
-        // Skapar en TrainingSession från UI-fälten
-        private TrainingSession GetTrainingSessionFromInput()
+        private void AddOrUpdateOrRemoveTrainingSession(TrainingSession trainingSession, bool isUpdate = false, int isRemove = 0)
         {
-            var trainingSession = new TrainingSession
+            if (!string.IsNullOrWhiteSpace(trainingSession.ActivityName) &&
+                !string.IsNullOrWhiteSpace(trainingSession.Location))               
             {
-                ActivityName = ActivityNameTextBox.Text,
-                Location = LocationTextBox.Text
-            };
+                if (isUpdate == true)
+                {
+                    _trainingSessionController.UpdateTrainingSession(trainingSession);
+                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been updated");
+                }
+                else if (isUpdate == false && isRemove == 1)
+                {
+                    _trainingSessionController.RemoveTrainingSession(trainingSession);
+                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been removed");
+                }
+                else
+                {
+                    _trainingSessionController.AddTrainingSessions(trainingSession);
+                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been added");
+                }
 
-            if (StartDatePicker.SelectedDate.HasValue)
-            {
-                trainingSession.StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value);
-            }
-
-            if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime))
-            {
-                trainingSession.StartTime = startTime;
+                // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
+                DataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
             }
             else
             {
-                MessageBox.Show("Felaktigt tidsformat! Ange tiden i formatet HH:mm.", "Fel", MessageBoxButton.OK, MessageBoxImage.Error);
-                return null;
+                MessageBox.Show("All input fields are required");
+                return;
             }
-
-            return trainingSession;
         }
+
+
+
+
+
 
         // Lägger till en träningssession
         private void AddTrainingSession_Click(object sender, RoutedEventArgs e)
         {
-            var trainingSession = GetTrainingSessionFromInput();
-
-            if (trainingSession != null)
+            if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime))
             {
-                _trainingSessionController.AddTrainingSessions(trainingSession);
-                MessageBox.Show($"Training session added.");
-                LoadTrainingSessions();
+                TrainingSession trainingSession = new TrainingSession
+                {
+                    ActivityName = ActivityNameTextBox.Text,
+                    StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value),
+                    StartTime = startTime, // Konverterad tid
+                    Location = LocationTextBox.Text,
+                };
+
+                AddOrUpdateOrRemoveTrainingSession(trainingSession);
+            }
+            else
+            {
+                MessageBox.Show("Felaktigt format på starttid. Ange tiden i formatet HH:mm.");
             }
         }
+    
 
         // Uppdaterar en träningssession
         private void UpdateTrainingSession_Click(object sender, RoutedEventArgs e)
         {
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
-                var updatedSession = GetTrainingSessionFromInput();
-
-                if (updatedSession != null)
+                selectedTrainingSession.ActivityName = ActivityNameTextBox.Text;            
+                if (StartDatePicker.SelectedDate.HasValue)
                 {
-                    // Behåller ID från den markerade träningssessionen
-                    updatedSession.TrainingSessionId = selectedTrainingSession.TrainingSessionId;
-
-                    _trainingSessionController.UpdateTrainingSession(updatedSession);
-                    MessageBox.Show($"Training session updated.");
-                    LoadTrainingSessions();
+                    selectedTrainingSession.StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value);
                 }
+                selectedTrainingSession.Location = LocationTextBox.Text;
+                if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime))
+                {
+                    selectedTrainingSession.StartTime = startTime; // Tilldelar korrekt typ
+                }
+
+                AddOrUpdateOrRemoveTrainingSession(selectedTrainingSession, true);
             }
             else
             {
@@ -90,9 +112,7 @@ namespace Presentationlayer
         {
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
-                _trainingSessionController.RemoveTrainingSession(selectedTrainingSession);
-                MessageBox.Show($"Training session removed.");
-                LoadTrainingSessions();
+                AddOrUpdateOrRemoveTrainingSession(selectedTrainingSession, false, 1);
             }
             else
             {

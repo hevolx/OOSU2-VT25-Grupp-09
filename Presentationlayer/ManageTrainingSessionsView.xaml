@@ -26,25 +26,29 @@
                 <Label Content="Date:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
                 <Label Content="Time:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
                 <Label Content="Location:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                
+                <Label Content="Coach:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
             </StackPanel>
 
             <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Left">
                 <TextBox Name="ActivityNameTextBox" 
                     Width="120" Height="25" Margin="0,1,0,0" 
                     VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.EquipmentName, Mode=OneWay}"/>
+                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.ActivityName, Mode=OneWay}"/>
                 <DatePicker Name="StartDatePicker" 
                     Width="120" Height="25" Margin="0,1,0,0" 
-                    Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.DateOfBirth, Mode=OneWay}"/>
+                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
                 <TextBox Name="StartTimeTextBox" 
                     Width="120" Height="25" Margin="0,1,0,0" 
                     VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Quantity, Mode=OneWay}"/>
+                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartTime, Mode=OneWay}"/>
                 <TextBox Name="LocationTextBox" 
                     Width="120" Height="25" Margin="0,1,0,0" 
                     VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Quantity, Mode=OneWay}"/>
+                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Location, Mode=OneWay}"/>
+                <ComboBox Name="CoachComboBox" 
+                    Width="120" Height="25" Margin="0,1,0,0"
+                    DisplayMemberPath="UserName" SelectedValuePath="CoachId"
+                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId, Mode=OneWay}"      />
             </StackPanel>
 
         </Grid>
