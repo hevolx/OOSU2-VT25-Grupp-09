@@ -29,7 +29,7 @@ namespace Datalayer
             modelBuilder.Entity<Equipment>().HasData(
                 new Equipment
                 {
-                    EquipmentID = 1,
+                    EquipmentId = 1,
                     EquipmentName = "Fotboll",
                     Category = "Boll",
                     EquipmentCondition = "Ny",
@@ -39,7 +39,7 @@ namespace Datalayer
             modelBuilder.Entity<Equipment>().HasData(
                new Equipment
                {
-                   EquipmentID = 2,
+                   EquipmentId = 2,
                    EquipmentName = "Tennisboll",
                    Category = "Boll",
                    EquipmentCondition = "Ny",

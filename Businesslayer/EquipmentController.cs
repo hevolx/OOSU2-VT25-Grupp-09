@@ -35,7 +35,7 @@ namespace Businesslayer
         }
         public void UpdateEquipment(Equipment updateEquipment)
         {         
-            _unitOfWork.Members.Get(updateEquipment.EquipmentID);
+            _unitOfWork.Members.Get(updateEquipment.EquipmentId);
             _unitOfWork.Save();
         }
         public void RemoveEquipment(Equipment equipment)

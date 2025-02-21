@@ -5,7 +5,7 @@ namespace Entities
     public class Equipment
     {
         [Key]
-        public int EquipmentID { get; set; }
+        public int EquipmentId { get; set; }
         public required string EquipmentName { get; set; }
         public required string Category { get; set; }
         public required string EquipmentCondition { get; set; }

@@ -1,19 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Businesslayer;
+﻿using Businesslayer;
 using Entities;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Presentationlayer
 {
@@ -35,7 +22,7 @@ namespace Presentationlayer
             DataContext = this; // Sätter EquipmentView som DataContext, vilket gör att bindingar (t.ex. ItemsSource) fungerar
             DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
         }
-        
+
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
             string equipmentName = EquipmentNameTextBox.Text;
@@ -43,7 +30,7 @@ namespace Presentationlayer
             string equipmentCondition = ConditionComboBox.SelectedItem?.ToString();
             int quantity;
 
-            if(!int.TryParse(QuantityTextBox.Text, out quantity))
+            if (!int.TryParse(QuantityTextBox.Text, out quantity))
             {
                 MessageBox.Show("Quantity must be a number");
                 return;
@@ -106,10 +93,10 @@ namespace Presentationlayer
             if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
             {
                 _equipmentController.RemoveEquipment(selectedEquipment);
-                MessageBox.Show($"Equipment: {selectedEquipment.EquipmentID} has been removed");
+                MessageBox.Show($"Equipment: {selectedEquipment.EquipmentId} has been removed");
                 DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
 
-                
+
             }
             else
             {

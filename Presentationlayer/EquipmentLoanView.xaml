@@ -20,12 +20,11 @@
         <DataGrid x:Name="EquipmentLoanDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" HorizontalAlignment="Left" Width="590">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="EquipmentLoanID" Binding="{Binding EquipmentLoanId}"/>
-                <DataGridTextColumn Header="Start time" Binding="{Binding StartTime, StringFormat=\{0:MM-dd\}}"/>
-                <DataGridTextColumn Header="End time" Binding="{Binding EndTime, StringFormat=\{0:MM-dd\}}"/>
-                <DataGridTextColumn Header="EquipmentID" Binding="{Binding EquipmentID}"/>
-                <DataGridTextColumn Header="Equipment" Binding="{Binding Equipment}"/>
+                <DataGridTextColumn Header="Start time" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}"/>
+                <DataGridTextColumn Header="End time" Binding="{Binding EndTime, StringFormat='yyyy-MM-dd'}"/>
+                <DataGridTextColumn Header="EquipmentID" Binding="{Binding EquipmentId}"/>
+                <DataGridTextColumn Header="Member name" Binding="{Binding Member.FirstName}"/>
                 <DataGridTextColumn Header="MemberID" Binding="{Binding MemberId}"/>
-                <DataGridTextColumn Header="Member" Binding="{Binding Member}"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--#endregion-->

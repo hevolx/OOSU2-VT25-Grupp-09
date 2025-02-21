@@ -55,8 +55,9 @@ namespace Presentationlayer
                 {
                     StartTime = StartTimeDatePicker.SelectedDate.Value,
                     EndTime = EndTimeDatePicker.SelectedDate.Value,
-                    EquipmentId = selectedEquipment.EquipmentID,
+                    EquipmentId = selectedEquipment.EquipmentId,
                     MemberId = member.MemberId,
+                    Member = member,
                 };
 
                 AddOrRemoveEquipmentLoan(equipmentLoan);
