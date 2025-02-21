@@ -7,6 +7,8 @@ namespace Entities
         [Key]
         public int CoachId { get; set; }
         public string Specialization { get; set; }
-        public ICollection<Session> Sessions { get; set; } // Join property
+
+        // Direkt relation till TrainingSession om du vill hålla reda på coachens pass
+        public ICollection<TrainingSession> TrainingSessions { get; set; }
     }
 }

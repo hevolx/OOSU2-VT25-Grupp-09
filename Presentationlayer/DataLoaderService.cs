@@ -15,5 +15,10 @@ namespace Presentationlayer
             var data = getData();
             dataGrid.ItemsSource = data.ToList();
         }
+        public static void LoadData<T>(Func<IEnumerable<T>> getData, ComboBox comboBox)
+        {
+            var data = getData();
+            comboBox.ItemsSource = data.ToList();
+        }
     }
 }

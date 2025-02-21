@@ -18,12 +18,10 @@ namespace Presentationlayer
             _coachController = new CoachController();
 
             DataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
-            LoadCoaches();
+            DataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachComboBox);
+            //LoadCoaches();
         }
-        private void LoadCoaches()
-        {
-            CoachComboBox.ItemsSource = _coachController.GetAllCoaches();
-        }
+        
 
         private void AddOrUpdateOrRemoveTrainingSession(TrainingSession trainingSession, bool isUpdate = false, int isRemove = 0)
         {
@@ -64,7 +62,8 @@ namespace Presentationlayer
         // Lägger till en träningssession
         private void AddTrainingSession_Click(object sender, RoutedEventArgs e)
         {
-            if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime))
+            if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime) &&
+                CoachComboBox.SelectedItem is Coach selectedCoach)
             {
                 TrainingSession trainingSession = new TrainingSession
                 {
@@ -72,6 +71,7 @@ namespace Presentationlayer
                     StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value),
                     StartTime = startTime, // Konverterad tid
                     Location = LocationTextBox.Text,
+                    CoachId = selectedCoach.CoachId
                 };
 
                 AddOrUpdateOrRemoveTrainingSession(trainingSession);
