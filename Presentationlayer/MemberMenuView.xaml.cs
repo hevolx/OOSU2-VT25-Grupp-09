@@ -1,16 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Entities;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Presentationlayer
 {
@@ -19,9 +8,11 @@ namespace Presentationlayer
     /// </summary>
     public partial class MemberMenuView : Window
     {
-        public MemberMenuView()
+        private Member member;
+        public MemberMenuView(Member currentMember)
         {
             InitializeComponent();
+            member = currentMember;
         }
 
         private void UpcommingTrainingSessionButton_Click(object sender, RoutedEventArgs e)
@@ -31,7 +22,8 @@ namespace Presentationlayer
 
         private void LoanEquipmentButton_Click(object sender, RoutedEventArgs e)
         {
-
+            EquipmentLoanView equipmentLoanView = new EquipmentLoanView(member);
+            equipmentLoanView.ShowDialog();
         }
     }
 }

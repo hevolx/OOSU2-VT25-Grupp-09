@@ -11,10 +11,13 @@ namespace Presentationlayer
     {
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
-        public EquipmentLoanView()
+        private Member member;
+        public EquipmentLoanView(Member currentMember)
         {
             InitializeComponent();
+            member = currentMember;
             _equipmentLoanController = new EquipmentLoanController();
+            _equipmentController = new EquipmentController();
             DataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
             DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentComboBox);
         }
@@ -24,7 +27,6 @@ namespace Presentationlayer
         /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
         /// </summary>
         /// <param name="equipmentLoan">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
-        /// <param name="isUpdate">Anger om operationen är en uppdatering (true) eller inte (false).</param>
         /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
         #region "Add, update, remove member"
         private void AddOrRemoveEquipmentLoan(EquipmentLoan equipmentLoan, bool isRemove = false)
@@ -47,13 +49,14 @@ namespace Presentationlayer
         private void AddEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
-            if (StartTimeDatePicker.SelectedDate.HasValue && EndTimeDatePicker.SelectedDate.HasValue)
+            if (StartTimeDatePicker.SelectedDate.HasValue && EndTimeDatePicker.SelectedDate.HasValue && EquipmentComboBox.SelectedItem is Equipment selectedEquipment)
             {
                 EquipmentLoan equipmentLoan = new EquipmentLoan
                 {
                     StartTime = StartTimeDatePicker.SelectedDate.Value,
                     EndTime = EndTimeDatePicker.SelectedDate.Value,
-                    Equipment = EquipmentComboBox.SelectedItem as Equipment,
+                    EquipmentId = selectedEquipment.EquipmentID,
+                    MemberId = member.MemberId,
                 };
 
                 AddOrRemoveEquipmentLoan(equipmentLoan);

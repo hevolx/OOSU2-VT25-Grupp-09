@@ -1,16 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Entities;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Presentationlayer
 {
@@ -19,9 +8,11 @@ namespace Presentationlayer
     /// </summary>
     public partial class CoachMenuView : Window
     {
-        public CoachMenuView()
+        private Coach coach;
+        public CoachMenuView(Coach currentCoach)
         {
             InitializeComponent();
+            coach = currentCoach;
         }
 
         //Metoder som öppnar nya fönster
@@ -33,7 +24,7 @@ namespace Presentationlayer
 
         private void ManageMembersButton_Click(object sender, RoutedEventArgs e)
         {
-            MemberView memberView = new MemberView();
+            MemberView memberView = new MemberView(coach);
             memberView.Show();
         }
 

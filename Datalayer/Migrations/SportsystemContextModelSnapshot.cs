@@ -53,6 +53,17 @@ namespace Datalayer.Migrations
                     b.HasKey("CoachId");
 
                     b.ToTable("Coaches");
+
+                    b.HasData(
+                        new
+                        {
+                            CoachId = 1,
+                            FirstName = "Sam",
+                            LastName = "Airey",
+                            Password = "password",
+                            Specialization = "Fotbollstränare",
+                            UserName = "Sam333"
+                        });
                 });
 
             modelBuilder.Entity("Entities.Equipment", b =>
@@ -81,6 +92,24 @@ namespace Datalayer.Migrations
                     b.HasKey("EquipmentID");
 
                     b.ToTable("Equipments");
+
+                    b.HasData(
+                        new
+                        {
+                            EquipmentID = 1,
+                            Category = "Boll",
+                            EquipmentCondition = "Ny",
+                            EquipmentName = "Fotboll",
+                            Quantity = 3
+                        },
+                        new
+                        {
+                            EquipmentID = 2,
+                            Category = "Boll",
+                            EquipmentCondition = "Ny",
+                            EquipmentName = "Tennisboll",
+                            Quantity = 2
+                        });
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
@@ -153,6 +182,20 @@ namespace Datalayer.Migrations
                     b.HasKey("MemberId");
 
                     b.ToTable("Members");
+
+                    b.HasData(
+                        new
+                        {
+                            MemberId = 1,
+                            DateOfBirth = new DateTime(2003, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "dslr@gmail.com",
+                            FirstName = "Love",
+                            LastName = "Holmgren",
+                            Password = "password",
+                            PaymentStatus = true,
+                            PhoneNumber = "0723123452",
+                            UserName = "hevol"
+                        });
                 });
 
             modelBuilder.Entity("Entities.Participation", b =>
@@ -223,6 +266,15 @@ namespace Datalayer.Migrations
                     b.HasKey("TrainingSessionId");
 
                     b.ToTable("TrainingSessions");
+
+                    b.HasData(
+                        new
+                        {
+                            TrainingSessionId = 1,
+                            ActivityName = "Fotboll",
+                            Location = "Göteborg",
+                            StartDate = new DateTime(2024, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>

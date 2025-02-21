@@ -16,6 +16,12 @@ namespace Datalayer
         //public DbSet<User> Users { get; set; }
 
         //Skapar en connection till databasen
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder
+               .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Sportsystem;Integrated Security=True");
+            base.OnConfiguring(optionsBuilder);
+        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -30,13 +36,52 @@ namespace Datalayer
                     Quantity = 3
                 }
             );
-        }
+            modelBuilder.Entity<Equipment>().HasData(
+               new Equipment
+               {
+                   EquipmentID = 2,
+                   EquipmentName = "Tennisboll",
+                   Category = "Boll",
+                   EquipmentCondition = "Ny",
+                   Quantity = 2
+               }
+            );
+            modelBuilder.Entity<Member>().HasData(
+               new Member
+               {
+                   MemberId = 1,
+                   FirstName = "Love",
+                   LastName = "Holmgren",
+                   UserName = "hevol",
+                   Password = "password",
+                   DateOfBirth = new DateTime(2003, 04, 01),
+                   PhoneNumber = "0723123452",
+                   Email = "dslr@gmail.com",
+                   PaymentStatus = true
+               }
+            );
+            modelBuilder.Entity<Coach>().HasData(
+               new Coach
+               {
+                   CoachId = 1,
+                   FirstName = "Sam",
+                   LastName = "Airey",
+                   UserName = "Sam333",
+                   Password = "password",
+                   Specialization = "Fotbollstränare"
+               }
+            );
+            modelBuilder.Entity<TrainingSession>().HasData(
+               new TrainingSession
+               {
+                   TrainingSessionId = 1,
+                   ActivityName = "Fotboll",
+                   StartDate = new DateTime(2024, 04, 05),
+                   Location = "Göteborg",
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder
-               .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Sportsystem;Integrated Security=True");
-            base.OnConfiguring(optionsBuilder);
+               }
+            );
+
         }
     }
 }

@@ -1,10 +1,5 @@
 ﻿using Datalayer;
 using Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Businesslayer
 {
@@ -25,7 +20,7 @@ namespace Businesslayer
             if (coach != null) return coach;
 
             var member = _unitOfWork.Members.GetAll()
-                .FirstOrDefault(m => m.UserName == username && m.Password == password);
+               .FirstOrDefault(m => m.UserName == username && m.Password == password);
 
             return member;
         }

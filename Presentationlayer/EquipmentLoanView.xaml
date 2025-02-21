@@ -22,7 +22,7 @@
                 <DataGridTextColumn Header="EquipmentLoanID" Binding="{Binding EquipmentLoanId}"/>
                 <DataGridTextColumn Header="Start time" Binding="{Binding StartTime, StringFormat=\{0:MM-dd\}}"/>
                 <DataGridTextColumn Header="End time" Binding="{Binding EndTime, StringFormat=\{0:MM-dd\}}"/>
-                <DataGridTextColumn Header="EquipmentID" Binding="{Binding EquipmentId}"/>
+                <DataGridTextColumn Header="EquipmentID" Binding="{Binding EquipmentID}"/>
                 <DataGridTextColumn Header="Equipment" Binding="{Binding Equipment}"/>
                 <DataGridTextColumn Header="MemberID" Binding="{Binding MemberId}"/>
                 <DataGridTextColumn Header="Member" Binding="{Binding Member}"/>
@@ -61,7 +61,8 @@
                     <ComboBox Name="EquipmentComboBox" 
                          Width="120" Height="25" Margin="0,1,0,0" 
                          VerticalContentAlignment="Center" 
-                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.Equipment, Mode=OneWay}"/>
+                         DisplayMemberPath="EquipmentName" SelectedValuePath="EquipmentID"
+                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EquipmentID, Mode=OneWay}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical" 

@@ -10,14 +10,16 @@ namespace Presentationlayer
     public partial class MemberView : Window
     {
         private readonly MemberController _memberController;
+        private Coach coach;
 
         /// <summary>
         /// Skapar ett nytt fönster för att visa medlemmar.
         /// Skapar en instans av MemberController och laddar in data
         /// </summary>
-        public MemberView()
+        public MemberView(Coach currentCoach)
         {
             InitializeComponent();
+            coach = currentCoach;
             _memberController = new MemberController();
             DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
         }
