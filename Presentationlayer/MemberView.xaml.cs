@@ -7,7 +7,7 @@ namespace Presentationlayer
     /// <summary>
     /// Interaction logic for ViewMember.xaml
     /// </summary>
-    public partial class ViewMember : Window
+    public partial class MemberView : Window
     {
         private readonly MemberController _memberController;
 
@@ -15,7 +15,7 @@ namespace Presentationlayer
         /// Skapar ett nytt fönster för att visa medlemmar.
         /// Skapar en instans av MemberController och laddar in data
         /// </summary>
-        public ViewMember()
+        public MemberView()
         {
             InitializeComponent();
             _memberController = new MemberController();

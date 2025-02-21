@@ -15,9 +15,9 @@ namespace Presentationlayer
             var data = getData();
             dataGrid.ItemsSource = data.ToList();
         }
-        public static void LoadData<T>(Func<IEnumerable<T>> getData)
-        {
-            var data = getData();
-        }
+        //public static void LoadData<T>(Func<IEnumerable<T>> getData)
+        //{
+        //    var data = getData();
+        //}
     }
 }

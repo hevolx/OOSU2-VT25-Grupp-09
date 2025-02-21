@@ -33,7 +33,7 @@ namespace Presentationlayer
 
         private void ManageMembersButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewMember memberView = new ViewMember();
+            MemberView memberView = new MemberView();
             memberView.Show();
         }
 

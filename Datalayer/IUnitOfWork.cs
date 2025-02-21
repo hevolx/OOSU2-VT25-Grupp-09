@@ -10,6 +10,7 @@ namespace Datalayer
         ICoachRepository Coaches { get; }
         IMemberRepository Members { get; }
         IEquipmentRepository Equipment { get; }
+        IEquipmentLoanRepository EquipmentLoan { get; }
 
         // Sparar ändringar till databasen
         int Save();
