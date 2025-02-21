@@ -1,15 +1,15 @@
-﻿<Window x:Class="Presentationlayer.EquipmentLoan"
+﻿<Window x:Class="Presentationlayer.EquipmentLoanView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer"
         mc:Ignorable="d"
-            Title="ViewMember" 
-    Height="450" 
-    Width="800"
-    ResizeMode="NoResize"
-    WindowStartupLocation="CenterScreen">
+        Title="ViewMember" 
+        Height="450" 
+        Width="800"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
@@ -53,15 +53,15 @@
                     <DatePicker Name="StartTimeDatePicker" 
                          Width="120" Height="25" 
                          VerticalContentAlignment="Center" 
-                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.FirstName, Mode=OneWay}"/>
+                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
                     <DatePicker Name="EndTimeDatePicker" 
                          Width="120" Height="25" Margin="0,1,0,0" 
                          VerticalContentAlignment="Center" 
-                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.LastName, Mode=OneWay}"/>
-                    <ComboBox Name="UserNameTextBox" 
+                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EndTime, Mode=OneWay}"/>
+                    <ComboBox Name="EquipmentComboBox" 
                          Width="120" Height="25" Margin="0,1,0,0" 
                          VerticalContentAlignment="Center" 
-                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.UserName, Mode=OneWay}"/>
+                         Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.Equipment, Mode=OneWay}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical" 

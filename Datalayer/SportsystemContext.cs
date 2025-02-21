@@ -16,12 +16,27 @@ namespace Datalayer
         //public DbSet<User> Users { get; set; }
 
         //Skapar en connection till databasen
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Equipment>().HasData(
+                new Equipment
+                {
+                    EquipmentID = 1,
+                    EquipmentName = "Fotboll",
+                    Category = "Boll",
+                    EquipmentCondition = "Ny",
+                    Quantity = 3
+                }
+            );
+        }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder
                .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Sportsystem;Integrated Security=True");
             base.OnConfiguring(optionsBuilder);
         }
-
     }
 }
