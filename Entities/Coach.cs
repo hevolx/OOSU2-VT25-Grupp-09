@@ -7,11 +7,11 @@ namespace Entities
     {
         [Key]
         public int CoachId { get; set; }
-        public string Specialization { get; set; }
+        public required string Specialization { get; set; }
 
         // Direkt relation till TrainingSession om du vill hålla reda på coachens pass
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
         public string FullName => $"{FirstName} {LastName}";
-        public ICollection<TrainingSession> TrainingSessions { get; set; }
+        public ICollection<TrainingSession>? TrainingSessions { get; set; }
     }
 }

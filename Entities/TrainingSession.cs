@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Entities
 {
@@ -11,13 +12,14 @@ namespace Entities
         public string ActivityName { get; set; }
         public DateOnly StartDate { get; set; }
         public TimeOnly StartTime { get; set; }
-        public string Location { get; set; }
+        public required string Location { get; set; }
 
         // Direkt relation till Coach
+        [ForeignKey("CoachId")]
         public int CoachId { get; set; }
-        public Coach Coach { get; set; }
+        public Coach? Coach { get; set; }
 
-        public ICollection<Participation> Participations { get; set; }
+        public ICollection<Participation>? Participations { get; set; }
 
     }
 }
