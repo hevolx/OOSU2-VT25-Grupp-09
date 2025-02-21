@@ -19,7 +19,7 @@ namespace Businesslayer
 
         public IEnumerable<TrainingSession> GetAllTrainingSessions()
         {
-            return _unitOfWork.TrainingSessions.GetAll();
+            return _unitOfWork.TrainingSessions.GetAllWithCoach();
         }
 
         #region "CRUD"

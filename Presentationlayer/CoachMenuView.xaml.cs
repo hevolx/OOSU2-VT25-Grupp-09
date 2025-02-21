@@ -39,7 +39,8 @@ namespace Presentationlayer
 
         private void ManageTrainingSessionsButton_Click(object sender, RoutedEventArgs e)
         {
-
+            ManageTrainingSessionsView manageTrainingSessionsView = new ManageTrainingSessionsView();
+            manageTrainingSessionsView.Show();
         }
     }
 }
