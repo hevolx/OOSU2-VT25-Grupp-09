@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Entities
 {
@@ -11,11 +6,11 @@ namespace Entities
     {
         [Key]
         public int EquipmentID { get; set; }
-        public string EquipmentName { get; set; }
-        public string Category {  get; set; }
-        public string EquipmentCondition {  get; set; }
-        public int Quantity {  get; set; }
+        public required string EquipmentName { get; set; }
+        public required string Category { get; set; }
+        public required string EquipmentCondition { get; set; }
+        public int Quantity { get; set; }
 
-        public ICollection<EquipmentLoan> EquipmentLoans { get; set; }
+        public ICollection<EquipmentLoan>? EquipmentLoans { get; set; }
     }
 }
