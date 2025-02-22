@@ -7,7 +7,7 @@ namespace Presentationlayer.Views.CoachesView
     /// <summary>
     /// Interaction logic for ViewMember.xaml
     /// </summary>
-    public partial class MemberView : Window
+    public partial class ManageMemberView : Window
     {
         private readonly MemberController _memberController;
         //private Coach coach;
@@ -16,7 +16,7 @@ namespace Presentationlayer.Views.CoachesView
         /// Skapar ett nytt fönster för att visa medlemmar.
         /// Skapar en instans av MemberController och laddar in data
         /// </summary>
-        public MemberView()
+        public ManageMemberView()
         {
             InitializeComponent();
             //coach = currentCoach;
@@ -44,17 +44,17 @@ namespace Presentationlayer.Views.CoachesView
                 if (isUpdate == true)
                 {
                     _memberController.UpdateMember(member);
-                    MessageBox.Show($"Member: {member.MemberId} has been updated");
+                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been updated");
                 }
                 else if (isUpdate == false && isRemove == 1)
                 {
                     _memberController.RemoveMember(member);
-                    MessageBox.Show($"Member: {member.MemberId} has been removed");
+                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been removed");
                 }
                 else
                 {
                     _memberController.AddMember(member);
-                    MessageBox.Show($"Member: {member.MemberId} has been added");
+                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been added");
                 }
 
                 // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
@@ -66,9 +66,6 @@ namespace Presentationlayer.Views.CoachesView
                 return;
             }
         }
-        #endregion
-
-        #region "Add member"
         private void AddMember_Click(object sender, RoutedEventArgs e)
         {
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
@@ -82,7 +79,8 @@ namespace Presentationlayer.Views.CoachesView
                     Password = PasswordTextBox.Password,
                     DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value,
                     Email = EmailTextBox.Text,
-                    PhoneNumber = PhoneNumberTextBox.Text
+                    PhoneNumber = PhoneNumberTextBox.Text,
+                    PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false // Fix for CS8629
                 };
 
                 AddOrUpdateOrRemoveMember(member);
@@ -109,6 +107,7 @@ namespace Presentationlayer.Views.CoachesView
                 }
                 selectedMember.Email = EmailTextBox.Text;
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
+                selectedMember.PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false;
 
                 AddOrUpdateOrRemoveMember(selectedMember, true);
             }

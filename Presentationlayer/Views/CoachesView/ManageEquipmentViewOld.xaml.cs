@@ -7,7 +7,7 @@ namespace Presentationlayer.Views.CoachesView
     /// <summary>
     /// Interaction logic for EquipmentView.xaml
     /// </summary>
-    public partial class EquipmentView : Window
+    public partial class ManageEquipmentViewOld : Window
     {
         private EquipmentController _equipmentController;
 
@@ -15,7 +15,7 @@ namespace Presentationlayer.Views.CoachesView
         public List<string> Categories { get; set; } = new List<string> { "Fotboll", "Handboll", "Ishockey" };
         public List<string> EquipmentCondition { get; set; } = new List<string> { "Ny", "Använd", "Trasig", "Saknad" };
 
-        public EquipmentView()
+        public ManageEquipmentViewOld()
         {
             InitializeComponent();
             _equipmentController = new EquipmentController();

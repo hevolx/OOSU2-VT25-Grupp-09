@@ -18,19 +18,19 @@ namespace Presentationlayer.Views.CoachesView
         //Metoder som öppnar nya fönster
         private void ManageEquipmentButton_Click(object sender, RoutedEventArgs e)
         {
-            EquipmentView equipmentView = new EquipmentView();
+            ManageEquipmentViewOld equipmentView = new ManageEquipmentViewOld();
             equipmentView.Show();
         }
 
         private void ManageMembersButton_Click(object sender, RoutedEventArgs e)
         {
-            MemberView memberView = new MemberView();
+            ManageMemberView memberView = new ManageMemberView();
             memberView.Show();
         }
 
         private void ManageTrainingSessionsButton_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBox.Show("Not implemented");
         }
     }
 }

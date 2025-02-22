@@ -25,6 +25,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Page Update="Views\CoachesView\ManageEquipmentView.xaml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Page>
+    <Page Update="Views\CoachesView\ManageMemberView.xaml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Page>
     <Page Update="Views\LogInView.xaml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Page>
