@@ -24,7 +24,7 @@ namespace Presentationlayer.Views.CoachesView
 
         private void ManageMembersButton_Click(object sender, RoutedEventArgs e)
         {
-            MemberView memberView = new MemberView(coach);
+            MemberView memberView = new MemberView();
             memberView.Show();
         }
 

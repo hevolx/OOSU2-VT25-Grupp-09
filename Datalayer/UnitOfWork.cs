@@ -1,6 +1,5 @@
 ﻿using Datalayer.Repositories;
 using Datalayer.Repositories.Interfaces;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Datalayer
 {
@@ -22,12 +21,24 @@ namespace Datalayer
         public UnitOfWork()
             : this(new SportsystemContext())
         {
+            //var equipmentLoans = _context.EquipmentLoans.ToList();
+            //_context.EquipmentLoans.RemoveRange(equipmentLoans);
+
+            //var coaches = _context.Coaches.ToList();
+            //_context.Coaches.RemoveRange(coaches);
+
+            //var members = _context.Members.ToList();
+            //_context.Members.RemoveRange(members);
+
+            //var equipment = _context.Equipments.ToList();
+            //_context.Equipments.RemoveRange(equipment);
+            //_context.SaveChanges();
             Coaches = new CoachRepository(_context);
             Members = new MemberRepository(_context);
             Equipment = new EquipmentRepository(_context);
             EquipmentLoan = new EquipmentLoanRepository(_context);
         }
-        
+
         // Konstruktor som tar emot en databas och sätter den till _context
         // Detta går så att databasen kan användas i UnitOfWork
         public UnitOfWork(SportsystemContext context)
