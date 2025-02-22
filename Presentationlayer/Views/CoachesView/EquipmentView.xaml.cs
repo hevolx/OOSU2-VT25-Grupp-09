@@ -2,7 +2,7 @@
 using Entities;
 using System.Windows;
 
-namespace Presentationlayer
+namespace Presentationlayer.Views.CoachesView
 {
     /// <summary>
     /// Interaction logic for EquipmentView.xaml

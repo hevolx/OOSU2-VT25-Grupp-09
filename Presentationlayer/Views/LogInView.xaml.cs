@@ -1,8 +1,10 @@
 ﻿using Businesslayer;
 using Entities;
+using Presentationlayer.Views.CoachesView;
+using Presentationlayer.Views.MembersView;
 using System.Windows;
 
-namespace Presentationlayer
+namespace Presentationlayer.Views
 {
     /// <summary>
     /// Interaction logic for LogInViewxaml.xaml

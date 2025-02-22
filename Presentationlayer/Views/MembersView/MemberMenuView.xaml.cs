@@ -1,7 +1,7 @@
 ﻿using Entities;
 using System.Windows;
 
-namespace Presentationlayer
+namespace Presentationlayer.Views.MembersView
 {
     /// <summary>
     /// Interaction logic for MemberMenuView.xaml
