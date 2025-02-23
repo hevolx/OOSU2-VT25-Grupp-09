@@ -5,7 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views"
         mc:Ignorable="d"
-        Title="LogInView" Height="450" Width="800">
+        Title="LogInView"
+        Height="450" 
+        Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Name="Nav" Height="auto"/>
@@ -24,25 +28,25 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Label Content="Username" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Password" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <Label Content="Username" Width="100" Height="35" Margin="0,0,0,1" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"/>
+                <Label Content="Password" Width="100" Height="35" Margin="0,0,0,1" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"/>
             </StackPanel>
 
 
             <!--#region LoginBox | Grouped together-->
             <StackPanel VerticalAlignment="Center" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">
                 <TextBox Name="UserNameTextBox" 
-                        Width="120" Height="25" Margin="0,1,0,0" 
+                        Width="120" Height="35" Margin="0,1,0,0" 
                         VerticalContentAlignment="Center"/>
                 <PasswordBox Name="PasswordTextBox" 
-                        Width="120" Height="25" Margin="0,1,0,0"/>
+                        Width="120" Height="35" Margin="0,1,0,0"/>
             </StackPanel>
             <!--#endregion-->
         </Grid>
         <!--Login Button-->
         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Grid.Row="1" Margin="2">
-            <Button x:Name="LogInButton" Content="Login" Width="50" Height="30" Margin="5" Click="LogInButton_Click"/>
-            <Button x:Name="RegisterButton" Content="Register" Width="50" Height="30" Margin="5" Click="RegisterButton_Click"/>
+            <Button x:Name="LogInButton" Content="Login" Width="100" Height="30" Margin="5" Click="LogInButton_Click"/>
+            <Button x:Name="RegisterButton" Content="Register" Width="100" Height="30" Margin="5" Click="RegisterButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>

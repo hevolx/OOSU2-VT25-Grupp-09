@@ -17,16 +17,12 @@
         </Grid.ColumnDefinitions>
 
         <!-- #region "DataGrid to display the members" -->
-        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
+        <DataGrid x:Name="EquipmentDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
-                <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
-                <DataGridTextColumn Header="Username" Binding="{Binding UserName}" Width="*"/>
-                <DataGridTextColumn Header="Password" Binding="{Binding Password}" Width="*"/>
-                <DataGridTextColumn Header="Birthday" Binding="{Binding DateOfBirth, StringFormat=\{0:yyyy-MM-dd\}}" Width="*"/>
-                <DataGridTextColumn Header="Phonenumber" Binding="{Binding PhoneNumber}" Width="*"/>
-                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
-                <DataGridCheckBoxColumn Header="Payment status" Binding="{Binding PaymentStatus}" Width="*"/>
+                <DataGridTextColumn Header="Equipment name" Binding="{Binding EquipmentName}" Width="*"/>
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                <DataGridTextColumn Header="Condition" Binding="{Binding EquipmentCondition}" Width="*"/>
+                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--#endregion-->
@@ -41,53 +37,36 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center"  Width="auto">
-                    <Label Content="First name*"/>
-                    <Label Content="Last name*"/>
-                    <Label Content="Username*"/>
-                    <Label Content="Password*"/>
-                    <Label Content="Birthday*"/>
-                    <Label Content="Phonenumber*"/>
-                    <Label Content="Email*"/>
-                    <Label Content="Paying member"/>
+                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
+                    <Label Content="Equipment name*"/>
+                    <Label Content="Category*"/>
+                    <Label Content="Condition*"/>
+                    <Label Content="Quantity*"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Vertical" 
                             Grid.Column="0" 
                             HorizontalAlignment="Right" 
                             Width="auto">
-                    <TextBox Name="FirstNameTextBox" 
-                             Width="120" Height="25" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.FirstName, Mode=OneWay}"/>
-                    <TextBox Name="LastNameTextBox" 
+                    <TextBox Name="EquipmentNameTextBox" 
                              Width="120" Height="25" Margin="0,1,0,0" 
                              VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.LastName, Mode=OneWay}"/>
-                    <TextBox Name="UserNameTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.UserName, Mode=OneWay}"/>
-                    <PasswordBox Name="PasswordTextBox" 
-                                 Width="120" Height="25" Margin="0,1,0,0"/>
-                    <DatePicker Name="DateOfBirthDatePicker" 
-                                Width="120" Height="25" Margin="0,1,0,0" 
-                                Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.DateOfBirth, Mode=OneWay}"/>
-                    <TextBox Name="PhoneNumberTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PhoneNumber, Mode=OneWay}"/>
-                    <TextBox Name="EmailTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0"
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>
-                    <Grid>
-                        <Rectangle Width="120" Height="25" Stroke="#abadb3" Margin="0,1,0,0" StrokeThickness="0.9" Fill="White"/>
-                        <CheckBox Name="PaymentStatusCheckBox"
-                                  Margin="0,6,0,0"
-                                  HorizontalAlignment="Center"
-                                  IsChecked="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PaymentStatus}"/>
-                    </Grid>
+                             Text="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.EquipmentName, Mode=OneWay}"/>
+                    <!--Binding gör att vi hämtar listan med kategorier från C#-koden och lägger de i comboboxen-->
+                    <ComboBox Name="CategoryComboBox"
+                              Width="120" Height="25" Margin="0,1,0,0"
+                              ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.Category, Mode=OneWay}"/>
+
+                    <ComboBox Name="ConditionComboBox" 
+                              Width="120" Height="25" Margin="0,1,0,0" 
+                              ItemsSource="{Binding EquipmentCondition}"
+                              SelectedItem="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.EquipmentCondition, Mode=OneWay}"/>
+
+                    <TextBox Name="QuantityTextBox" 
+                              Width="120" Height="25" Margin="0,1,0,0" 
+                              VerticalContentAlignment="Center" 
+                              Text="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.Quantity, Mode=OneWay}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical" 

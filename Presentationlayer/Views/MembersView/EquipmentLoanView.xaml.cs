@@ -11,41 +11,23 @@ namespace Presentationlayer.Views.MembersView
     {
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
+        private readonly DataLoaderService _dataLoaderService;
         private Member member;
         public EquipmentLoanView(Member currentMember)
         {
             InitializeComponent();
-            member = currentMember;
+            // Instansiera controllers och services
             _equipmentLoanController = new EquipmentLoanController();
             _equipmentController = new EquipmentController();
-            DataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
-            DataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentComboBox);
+            _dataLoaderService = new DataLoaderService(null, null, _equipmentLoanController, null);
+
+            // Ladda in data
+            _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
+            _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentComboBox);
+
+            member = currentMember;
         }
 
-        /// <summary>
-        /// Lägger till, ta bort eller uppdaterar en medlem i databasen.
-        /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
-        /// </summary>
-        /// <param name="equipmentLoan">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
-        /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
-        #region "Add, update, remove member"
-        private void AddOrRemoveEquipmentLoan(EquipmentLoan equipmentLoan, bool isRemove = false)
-        {
-            if (isRemove == true)
-            {
-                _equipmentLoanController.RemoveEquipmentLoan(equipmentLoan);
-                MessageBox.Show($"Equipment: {equipmentLoan.EquipmentId} has been checked out");
-            }
-            else
-            {
-                _equipmentLoanController.AddEquipmentLoan(equipmentLoan);
-                MessageBox.Show($"Equipment: {equipmentLoan.EquipmentId} has been checked in");
-            }
-
-            // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-            DataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
-        }
-        #endregion
         private void AddEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
@@ -57,10 +39,10 @@ namespace Presentationlayer.Views.MembersView
                     EndTime = EndTimeDatePicker.SelectedDate.Value,
                     EquipmentId = selectedEquipment.EquipmentId,
                     MemberId = member.MemberId,
-                    Member = member,
                 };
 
-                AddOrRemoveEquipmentLoan(equipmentLoan);
+                _dataLoaderService.AddOrUpdateOrRemove<EquipmentLoan>(equipmentLoan);
+                _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
             }
             else
             {
@@ -70,7 +52,17 @@ namespace Presentationlayer.Views.MembersView
 
         private void RemoveEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
-
+            // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
+            // är en Member. (Undviker 'as' och använder 'is' istället)
+            if (EquipmentLoanDataGrid.SelectedItem is EquipmentLoan selectedEquipmentLoan)
+            {
+                _dataLoaderService.AddOrUpdateOrRemove<EquipmentLoan>(selectedEquipmentLoan, false, 1);
+                _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
+            }
+            else
+            {
+                MessageBox.Show("Please select an equipment loan to check out.");
+            }
         }
     }
 }

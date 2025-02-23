@@ -18,7 +18,7 @@ namespace Presentationlayer.Views.CoachesView
         //Metoder som öppnar nya fönster
         private void ManageEquipmentButton_Click(object sender, RoutedEventArgs e)
         {
-            ManageEquipmentViewOld equipmentView = new ManageEquipmentViewOld();
+            ManageEquipmentView equipmentView = new ManageEquipmentView();
             equipmentView.Show();
         }
 

@@ -10,6 +10,7 @@ namespace Presentationlayer.Views.CoachesView
     public partial class ManageMemberView : Window
     {
         private readonly MemberController _memberController;
+        private readonly DataLoaderService _dataLoaderService;
         //private Coach coach;
 
         /// <summary>
@@ -19,53 +20,11 @@ namespace Presentationlayer.Views.CoachesView
         public ManageMemberView()
         {
             InitializeComponent();
-            //coach = currentCoach;
             _memberController = new MemberController();
-            DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null);
+            _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
         }
-
-        /// <summary>
-        /// Lägger till, ta bort eller uppdaterar en medlem i databasen.
-        /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
-        /// </summary>
-        /// <param name="member">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
-        /// <param name="isUpdate">Anger om operationen är en uppdatering (true) eller inte (false).</param>
-        /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
-        #region "Add, update, remove member"
-        private void AddOrUpdateOrRemoveMember(Member member, bool isUpdate = false, int isRemove = 0)
-        {
-            if (!string.IsNullOrWhiteSpace(member.FirstName) &&
-                !string.IsNullOrWhiteSpace(member.LastName) &&
-                !string.IsNullOrWhiteSpace(member.UserName) &&
-                !string.IsNullOrWhiteSpace(member.Password) &&
-                !string.IsNullOrWhiteSpace(member.Email) &&
-                !string.IsNullOrWhiteSpace(member.PhoneNumber))
-            {
-                if (isUpdate == true)
-                {
-                    _memberController.UpdateMember(member);
-                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been updated");
-                }
-                else if (isUpdate == false && isRemove == 1)
-                {
-                    _memberController.RemoveMember(member);
-                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been removed");
-                }
-                else
-                {
-                    _memberController.AddMember(member);
-                    MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been added");
-                }
-
-                // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-                DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
-            }
-            else
-            {
-                MessageBox.Show("All input fields are required");
-                return;
-            }
-        }
+        #region "Add member"
         private void AddMember_Click(object sender, RoutedEventArgs e)
         {
             // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
@@ -83,7 +42,8 @@ namespace Presentationlayer.Views.CoachesView
                     PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false // Fix for CS8629
                 };
 
-                AddOrUpdateOrRemoveMember(member);
+                _dataLoaderService.AddOrUpdateOrRemove<Member>(member);
+                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -109,7 +69,8 @@ namespace Presentationlayer.Views.CoachesView
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
                 selectedMember.PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false;
 
-                AddOrUpdateOrRemoveMember(selectedMember, true);
+                _dataLoaderService.AddOrUpdateOrRemove<Member>(selectedMember, true);
+                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -125,7 +86,8 @@ namespace Presentationlayer.Views.CoachesView
             // är en Member. (Undviker 'as' och använder 'is' istället)
             if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
-                AddOrUpdateOrRemoveMember(selectedMember, false, 1);
+                _dataLoaderService.AddOrUpdateOrRemove<Member>(selectedMember, false, 1);
+                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {

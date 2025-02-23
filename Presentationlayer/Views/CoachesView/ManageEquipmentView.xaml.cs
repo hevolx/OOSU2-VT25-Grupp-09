@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using Businesslayer;
+using Entities;
+using System.Windows;
 
 namespace Presentationlayer.Views.CoachesView
 {
@@ -7,149 +9,133 @@ namespace Presentationlayer.Views.CoachesView
     /// </summary>
     public partial class ManageEquipmentView : Window
     {
-        //private readonly MemberController _memberController;
-        //private Coach coach;
+        private readonly EquipmentController _equipmentController;
+        private readonly DataLoaderService _dataLoaderService;
+
+        // Fördefinierade listor av kategorier och utrustningstillstånd
+        public List<string> Categories { get; set; } = new List<string> { "Fotboll", "Handboll", "Ishockey" };
+        public List<string> EquipmentCondition { get; set; } = new List<string> { "Ny", "Använd", "Trasig", "Saknad" };
 
         /// <summary>
-        /// Skapar ett nytt fönster för att visa medlemmar.
-        /// Skapar en instans av MemberController och laddar in data
+        /// Skapar ett nytt fönster för att visa equipment.
+        /// Skapar en instans av ManageEquipmentView och laddar in data
         /// </summary>
         public ManageEquipmentView()
         {
             InitializeComponent();
-            //coach = currentCoach;
-            //_memberController = new MemberController();
-            //DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+            // Instansiera controllers och services"
+            _equipmentController = new EquipmentController();
+            _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null);
+
+            // Ladda in data
+            _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+
+            // Sätter ItemSource, dvs. fyller comboboxarna med data.
+            CategoryComboBox.ItemsSource = Categories;
+            ConditionComboBox.ItemsSource = EquipmentCondition;
         }
 
+        #region "Add equipment"
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
+            Categories.ToList();
+            EquipmentCondition.ToList();
+            string equipmentName = EquipmentNameTextBox.Text;
+            string category = CategoryComboBox.SelectedItem.ToString();
+            string equipmentCondition = ConditionComboBox.SelectedItem.ToString();
+            int quantity;
 
+            try
+            {
+                quantity = int.Parse(QuantityTextBox.Text);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Quantity must be a number");
+                return;
+            }
+            //kallar på metod och lagrar i "existingEquipment" för att kolla om den redan finns en rad med utrustningen som ska läggas till
+            Equipment existingEquipment = _equipmentController.GetEquipmentByNameAndCategory(equipmentName, category, equipmentCondition);
+
+            if (existingEquipment != null)
+            {
+                existingEquipment.Quantity += quantity;
+                _equipmentController.UpdateEquipmentWhenAdding(existingEquipment);
+                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+            }
+            else
+            {
+                Equipment equipment = new Equipment
+                {
+                    EquipmentName = equipmentName,
+                    Category = category,
+                    EquipmentCondition = equipmentCondition,
+                    Quantity = quantity
+                };
+                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(equipment);
+                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+            }
         }
+        #endregion
 
-        private void RemoveEquipment_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
+        #region "Update Equipment"
         private void UpdateEquipment_Click(object sender, RoutedEventArgs e)
         {
+            if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
+            {
+                selectedEquipment.EquipmentName = EquipmentNameTextBox.Text;
+                selectedEquipment.Category = CategoryComboBox.SelectedItem.ToString();
+                selectedEquipment.EquipmentCondition = ConditionComboBox.SelectedItem.ToString();
+                if (int.TryParse(QuantityTextBox.Text, out int quantity))
+                {
+                    selectedEquipment.Quantity = quantity;
+                }
+                else
+                {
+                    MessageBox.Show("Quantity must be a valid number.");
+                    return; // Avbryt uppdateringen om konverteringen misslyckas
+                }
+                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(selectedEquipment, true);
+                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+            }
+            else
+            {
+                MessageBox.Show("Please select an equipment to update.");
 
+            }
         }
+        #endregion
 
+        #region "Remove equipment"
+        private void RemoveEquipment_Click(object sender, RoutedEventArgs e)
+        {
+            // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
+            // är en Member. (Undviker 'as' och använder 'is' istället)
+            if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
+            {
+                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(selectedEquipment, false, 1);
+                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+            }
+            else
+            {
+                MessageBox.Show("Please select an equipment to remove.");
+            }
+        }
+        #endregion
+
+        #region "View Equipment Report"
         private void ViewReportOfUnavailableEquipment_Click(object sender, RoutedEventArgs e)
         {
-
+            try
+            {
+                IEnumerable<Equipment> unavailableEquipment = _equipmentController.GetUnavailableEquipment();
+                EquipmentDataGrid.ItemsSource = unavailableEquipment;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fel vid filtrering av data: {ex.Message}");
+            }
         }
-
-        /// <summary>
-        /// Lägger till, ta bort eller uppdaterar en medlem i databasen.
-        /// Kontrollerar att alla obligatoriska fält är ifyllda innan operationen utförs.
-        /// </summary>
-        /// <param name="member">Medlemmen som ska läggas till, tas bort eller uppdateras.</param>
-        /// <param name="isUpdate">Anger om operationen är en uppdatering (true) eller inte (false).</param>
-        /// <param name="isRemove">Anger om operationen är en borttagning (1) eller inte (0).</param></param>
-        //#region "Add, update, remove member"
-        //private void AddOrUpdateOrRemoveMember(Member member, bool isUpdate = false, int isRemove = 0)
-        //{
-        //    if (!string.IsNullOrWhiteSpace(member.FirstName) &&
-        //        !string.IsNullOrWhiteSpace(member.LastName) &&
-        //        !string.IsNullOrWhiteSpace(member.UserName) &&
-        //        !string.IsNullOrWhiteSpace(member.Password) &&
-        //        !string.IsNullOrWhiteSpace(member.Email) &&
-        //        !string.IsNullOrWhiteSpace(member.PhoneNumber))
-        //    {
-        //        if (isUpdate == true)
-        //        {
-        //            _memberController.UpdateMember(member);
-        //            MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been updated");
-        //        }
-        //        else if (isUpdate == false && isRemove == 1)
-        //        {
-        //            _memberController.RemoveMember(member);
-        //            MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been removed");
-        //        }
-        //        else
-        //        {
-        //            _memberController.AddMember(member);
-        //            MessageBox.Show($"Member: {member.FirstName} {member.LastName} has been added");
-        //        }
-
-        //        // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-        //        DataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
-        //    }
-        //    else
-        //    {
-        //        MessageBox.Show("All input fields are required");
-        //        return;
-        //    }
-        //}
-        //private void AddMember_Click(object sender, RoutedEventArgs e)
-        //{
-        //    // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
-        //    if (DateOfBirthDatePicker.SelectedDate.HasValue)
-        //    {
-        //        Member member = new Member
-        //        {
-        //            FirstName = FirstNameTextBox.Text,
-        //            LastName = LastNameTextBox.Text,
-        //            UserName = UserNameTextBox.Text,
-        //            Password = PasswordTextBox.Password,
-        //            DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value,
-        //            Email = EmailTextBox.Text,
-        //            PhoneNumber = PhoneNumberTextBox.Text,
-        //            PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false // Fix for CS8629
-        //        };
-
-        //        AddOrUpdateOrRemoveMember(member);
-        //    }
-        //    else
-        //    {
-        //        MessageBox.Show("Please select a date of birth");
-        //    }
-        //}
-        //#endregion
-
-        //#region "Update member"
-        //private void UpdateMember_Click(object sender, RoutedEventArgs e)
-        //{
-        //    if (MemberDataGrid.SelectedItem is Member selectedMember)
-        //    {
-        //        selectedMember.FirstName = FirstNameTextBox.Text;
-        //        selectedMember.LastName = LastNameTextBox.Text;
-        //        selectedMember.UserName = UserNameTextBox.Text;
-        //        selectedMember.Password = PasswordTextBox.Password;
-        //        if (DateOfBirthDatePicker.SelectedDate.HasValue)
-        //        {
-        //            selectedMember.DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value;
-        //        }
-        //        selectedMember.Email = EmailTextBox.Text;
-        //        selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
-        //        selectedMember.PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false;
-
-        //        AddOrUpdateOrRemoveMember(selectedMember, true);
-        //    }
-        //    else
-        //    {
-        //        MessageBox.Show("Please select a member to update.");
-        //    }
-        //}
-        //#endregion
-
-        //#region "Remove member"
-        //private void RemoveMember_Click(object sender, RoutedEventArgs e)
-        //{
-        //    // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
-        //    // är en Member. (Undviker 'as' och använder 'is' istället)
-        //    if (MemberDataGrid.SelectedItem is Member selectedMember)
-        //    {
-        //        AddOrUpdateOrRemoveMember(selectedMember, false, 1);
-        //    }
-        //    else
-        //    {
-        //        MessageBox.Show("Please select a member to remove.");
-        //    }
-        //}
-        //#endregion
+        #endregion
     }
 }
