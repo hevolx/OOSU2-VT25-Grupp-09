@@ -34,15 +34,9 @@ namespace Businesslayer
             _unitOfWork.Members.Add(member);
             _unitOfWork.Save();
         }
-        public void AddCoach(Coach coach)
-        {
-            _unitOfWork.Coaches.Add(coach);
-            _unitOfWork.Save();
-        }
         public void UpdateMember(Member updateMember)
         {
             _unitOfWork.Members.Get(updateMember.MemberId);
-            //_unitOfWork.Members.Find(m => m.MemberId == updateMember.MemberId);
             _unitOfWork.Save();
         }
         public void RemoveMember(Member member)
