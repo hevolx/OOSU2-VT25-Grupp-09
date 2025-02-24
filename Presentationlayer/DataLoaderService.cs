@@ -11,13 +11,15 @@ namespace Presentationlayer
         private readonly MemberController _memberController;
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly CoachController _coachController;
+        private readonly TrainingSessionController _trainingSessionController;
 
-        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController)
+        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController, TrainingSessionController trainingSessionController)
         {
             _equipmentController = equipmentController;
             _memberController = memberController;
             _equipmentLoanController = equipmentLoanController;
             _coachController = coachController;
+            _trainingSessionController = trainingSessionController;
         }
 
         /// <summary>

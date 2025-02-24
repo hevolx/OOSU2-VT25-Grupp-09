@@ -1,14 +1,13 @@
 ﻿using Businesslayer;
 using Entities;
-using System;
 using System.Windows;
 
-namespace Presentationlayer
+namespace Presentationlayer.Views.CoachesView
 {
     public partial class ManageTrainingSessionsView : Window
     {
+        private DataLoaderService _dataLoaderService;
         private TrainingSessionController _trainingSessionController;
-        //Får man använda sig av annan controller?
         private CoachController _coachController;
 
         public ManageTrainingSessionsView()
@@ -17,16 +16,17 @@ namespace Presentationlayer
             _trainingSessionController = new TrainingSessionController();
             _coachController = new CoachController();
 
-            DataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
-            DataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachComboBox);
-            //LoadCoaches();
+            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController);
+
+            _dataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachComboBox);
+            _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
         }
-        
+
 
         private void AddOrUpdateOrRemoveTrainingSession(TrainingSession trainingSession, bool isUpdate = false, int isRemove = 0)
         {
             if (!string.IsNullOrWhiteSpace(trainingSession.ActivityName) &&
-                !string.IsNullOrWhiteSpace(trainingSession.Location))               
+                !string.IsNullOrWhiteSpace(trainingSession.Location))
             {
                 if (isUpdate == true)
                 {
@@ -45,7 +45,7 @@ namespace Presentationlayer
                 }
 
                 // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-                DataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
+                _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
             }
             else
             {
@@ -81,14 +81,14 @@ namespace Presentationlayer
                 MessageBox.Show("Felaktigt format på starttid. Ange tiden i formatet HH:mm.");
             }
         }
-    
+
 
         // Uppdaterar en träningssession
         private void UpdateTrainingSession_Click(object sender, RoutedEventArgs e)
         {
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
-                selectedTrainingSession.ActivityName = ActivityNameTextBox.Text;            
+                selectedTrainingSession.ActivityName = ActivityNameTextBox.Text;
                 if (StartDatePicker.SelectedDate.HasValue)
                 {
                     selectedTrainingSession.StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value);

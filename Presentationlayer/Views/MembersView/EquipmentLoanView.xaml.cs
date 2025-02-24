@@ -19,7 +19,7 @@ namespace Presentationlayer.Views.MembersView
             // Instansiera controllers och services
             _equipmentLoanController = new EquipmentLoanController();
             _equipmentController = new EquipmentController();
-            _dataLoaderService = new DataLoaderService(null, null, _equipmentLoanController, null);
+            _dataLoaderService = new DataLoaderService(null, null, _equipmentLoanController, null, null);
 
             // Ladda in data
             _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);

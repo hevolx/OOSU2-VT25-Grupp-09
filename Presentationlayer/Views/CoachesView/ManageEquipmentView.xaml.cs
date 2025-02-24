@@ -25,7 +25,7 @@ namespace Presentationlayer.Views.CoachesView
             InitializeComponent();
             // Instansiera controllers och services"
             _equipmentController = new EquipmentController();
-            _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null);
+            _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null, null);
 
             // Ladda in data
             _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);

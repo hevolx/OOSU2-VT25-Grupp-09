@@ -21,7 +21,7 @@ namespace Presentationlayer.Views.CoachesView
         {
             InitializeComponent();
             _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null);
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null);
             _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
         }
         #region "Add member"
