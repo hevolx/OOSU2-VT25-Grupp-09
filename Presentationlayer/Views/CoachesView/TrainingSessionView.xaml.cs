@@ -13,5 +13,15 @@ namespace Presentationlayer.Views.CoachesView
             InitializeComponent();
             DataContext = selectedTrainingSession;
         }
+
+        private void AddParticipant_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void RemoveParticipant_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

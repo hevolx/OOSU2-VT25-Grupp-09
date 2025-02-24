@@ -16,14 +16,12 @@
         </Grid.ColumnDefinitions>
 
         <!-- #region "DataGrid to display the training sessions" -->
-        <DataGrid x:Name="TrainingSessionsDataGrid" AutoGenerateColumns="False"
-                  Height="435" VerticalAlignment="Top">
-        <DataGrid.Columns>
-                <DataGridTextColumn Header="Activity" Binding="{Binding ActivityName}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Date" Binding="{Binding StartDate}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Time" Binding="{Binding StartTime}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Coach Name" Binding="{Binding Coach.FullName}" Width="*" IsReadOnly="True"/>
+        <DataGrid x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
+                  Height="435" VerticalAlignment="Top" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding StartTime}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Phonenumber" Binding="{Binding Location}" Width="*" IsReadOnly="True"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--#endregion-->
@@ -39,42 +37,30 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
-                    <Label Content="Activity Name*"/>
-                    <Label Content="Date*"/>
-                    <Label Content="Time*"/>
-                    <Label Content="Location*"/>
-                    <Label Content="Coach*"/>
+                    <Label Content="Participant*"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Vertical" 
                         Grid.Column="0"                     
                         HorizontalAlignment="Right"
                         Width="auto">
-                    <TextBox x:Name="ActivityNameTextBox" 
-                         Width="120" Height="25"
-                         VerticalContentAlignment="Center" 
-                         Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.ActivityName, Mode=OneWay}"/>
-                    <DatePicker Name="StartDatePicker" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
-                    <TextBox Name="StartTimeTextBox" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartTime, Mode=OneWay}"/>
-                    <TextBox Name="LocationTextBox" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Location, Mode=OneWay}"/>
-                    <ComboBox Name="CoachComboBox" 
+                    <ComboBox Name="ParticipantComboBox" 
                     Width="120" Height="25" Margin="0,1,0,0"
-                    DisplayMemberPath="FullName" SelectedValuePath="CoachId"
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId, Mode=OneWay}"      />
+                    DisplayMemberPath="FullName" SelectedValuePath="MemberId"
+                    Text="{Binding ElementName=ParticipationDataGrid, Path=SelectedItem.MemberId, Mode=OneWay}"      />
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical"
-                    HorizontalAlignment="Center" 
-                    VerticalAlignment="Center" 
-                    Grid.Row="1">
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center" 
+            Grid.Row="1">
+                <Button Name="AddParticipant" Content="Add" 
+            Click="AddParticipant_Click"
+            Margin="5" Width="100" Height="30"/>
+                <Button Name="RemoveParticipant"         
+            Content="Remove" 
+            Click="RemoveParticipant_Click"
+            Margin="5" Width="100" Height="30"/>
             </StackPanel>
         </Grid>
     </Grid>

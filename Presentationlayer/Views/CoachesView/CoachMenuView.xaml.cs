@@ -30,7 +30,8 @@ namespace Presentationlayer.Views.CoachesView
 
         private void ManageTrainingSessionsButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Not implemented");
+            ManageTrainingSessionsView manageTrainingSessionView = new ManageTrainingSessionsView();
+            manageTrainingSessionView.ShowDialog();
         }
     }
 }
