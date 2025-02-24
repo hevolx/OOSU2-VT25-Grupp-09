@@ -12,6 +12,7 @@ namespace Datalayer
         IEquipmentRepository Equipment { get; }
         IEquipmentLoanRepository EquipmentLoan { get; }
         ITrainingSessionRepository TrainingSessions { get; }
+        IParticipationRepository Participations { get; }
 
         // Sparar ändringar till databasen
         int Save();

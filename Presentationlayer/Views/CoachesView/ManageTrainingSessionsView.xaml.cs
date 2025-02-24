@@ -16,7 +16,7 @@ namespace Presentationlayer.Views.CoachesView
             _trainingSessionController = new TrainingSessionController();
             _coachController = new CoachController();
 
-            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController);
+            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController, null);
 
             _dataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachComboBox);
             _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
@@ -92,8 +92,8 @@ namespace Presentationlayer.Views.CoachesView
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
                 // Create and show the new dialog
-                var trainingSessionDialog = new TrainingSessionView(selectedTrainingSession);
-                trainingSessionDialog.ShowDialog();
+                var ParticipationView = new ParticipationView(selectedTrainingSession);
+                ParticipationView.ShowDialog();
             }
         }
     }

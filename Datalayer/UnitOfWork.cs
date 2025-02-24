@@ -16,6 +16,7 @@ namespace Datalayer
         public IEquipmentRepository Equipment { get; private set; }
         public IEquipmentLoanRepository EquipmentLoan { get; private set; }
         public ITrainingSessionRepository TrainingSessions { get; private set; }
+        public IParticipationRepository Participations { get; private set; }
 
         // Anropar andra konstruktorn genom "this(new SportsystemContext()"
         // och skapar en ny instans av UnitOfWork med en ny databas.
@@ -27,6 +28,7 @@ namespace Datalayer
             Equipment = new EquipmentRepository(_context);
             EquipmentLoan = new EquipmentLoanRepository(_context);
             TrainingSessions = new TrainingSessionRepository(_context);
+            Participations = new ParticipationRepository(_context);
         }
 
         // Konstruktor som tar emot en databas och sätter den till _context
