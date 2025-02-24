@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views.CoachesView" 
         mc:Ignorable="d"
-        Title="Manage Member" 
+        Title="Manage Equipment" 
         Height="450" 
         Width="1000"
         ResizeMode="NoResize"
@@ -16,76 +16,100 @@
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- #region "DataGrid to display the members" -->
+        <!-- DataGrid for Equipment -->
         <DataGrid x:Name="EquipmentDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Equipment name" Binding="{Binding EquipmentName}" Width="*"/>
+                <DataGridTextColumn Header="Equipment Name" Binding="{Binding EquipmentName}" Width="*"/>
                 <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
                 <DataGridTextColumn Header="Condition" Binding="{Binding EquipmentCondition}" Width="*"/>
                 <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
-        <!--#endregion-->
+
+        <!-- Form Section -->
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Grid.Column="1">
+
+            <!-- Input Fields -->
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
-                    <Label Content="Equipment name*"/>
-                    <Label Content="Category*"/>
-                    <Label Content="Condition*"/>
-                    <Label Content="Quantity*"/>
-                </StackPanel>
+                <!-- Labels -->
+                <Label Content="Equipment Name" Grid.Row="0" Grid.Column="0" FontWeight="Bold" Padding="5"/>
+                <Label Content="Category*" Grid.Row="1" Grid.Column="0" FontWeight="Bold" Padding="5"/>
+                <Label Content="Condition*" Grid.Row="2" Grid.Column="0" FontWeight="Bold" Padding="5"/>
+                <Label Content="Quantity*" Grid.Row="3" Grid.Column="0" FontWeight="Bold" Padding="5"/>
 
-                <StackPanel Orientation="Vertical" 
-                            Grid.Column="0" 
-                            HorizontalAlignment="Right" 
-                            Width="auto">
-                    <TextBox Name="EquipmentNameTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.EquipmentName, Mode=OneWay}"/>
-                    <!--Binding gör att vi hämtar listan med kategorier från C#-koden och lägger de i comboboxen-->
-                    <ComboBox Name="CategoryComboBox"
-                              Width="120" Height="25" Margin="0,1,0,0"
-                              ItemsSource="{Binding Categories}"
-                              SelectedItem="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.Category, Mode=OneWay}"/>
+                <!-- Inputs -->
+                <TextBox Name="EquipmentNameTextBox"
+                         Grid.Row="0" Grid.Column="1"
+                         Width="200" Height="25" VerticalContentAlignment="Center"/>
 
-                    <ComboBox Name="ConditionComboBox" 
-                              Width="120" Height="25" Margin="0,1,0,0" 
-                              ItemsSource="{Binding EquipmentCondition}"
-                              SelectedItem="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.EquipmentCondition, Mode=OneWay}"/>
+                <ComboBox Name="CategoryComboBox"
+                          Grid.Row="1" Grid.Column="1"
+                          Width="200" Height="25"
+                          ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding SelectedItem.Category, Mode=TwoWay}"/>
 
-                    <TextBox Name="QuantityTextBox" 
-                              Width="120" Height="25" Margin="0,1,0,0" 
-                              VerticalContentAlignment="Center" 
-                              Text="{Binding ElementName=EquipmentDataGrid, Path=SelectedItem.Quantity, Mode=OneWay}"/>
-                </StackPanel>
+                <ComboBox Name="ConditionComboBox"
+                          Grid.Row="2" Grid.Column="1"
+                          Width="200" Height="25"
+                          ItemsSource="{Binding EquipmentCondition}"
+                          SelectedItem="{Binding SelectedItem.EquipmentCondition, Mode=TwoWay}"/>
+
+                <TextBox Name="QuantityTextBox"
+                         Grid.Row="3" Grid.Column="1"
+                         Width="200" Height="25"
+                         VerticalContentAlignment="Center"/>
             </Grid>
-            <StackPanel Orientation="Vertical" 
-                        HorizontalAlignment="Center" 
-                        VerticalAlignment="Center"
-                        Grid.Row="1">
-                <Button Name="AddEquipment" Content="Add" 
-                        Click="AddEquipment_Click" 
-                        Margin="5" Width="100" Height="30"/>
-                <Button Name="RemoveEquipment" Content="Remove" 
-                        Click="RemoveEquipment_Click"  
-                        Margin="5" Width="100" Height="30"/>
-                <Button Name="UpdateEquipment" Content="Update" 
-                        Click="UpdateEquipment_Click"
-                        Margin="5" Width="100" Height="30"/>
-                <Button Name="ViewReportOfUnavailableEquipment" Content="View Report" 
-                        Click="ViewReportOfUnavailableEquipment_Click"
-                        Margin="5" Width="100" Height="30"/>
-            </StackPanel>
+
+            <!-- Buttons in 2x2 Layout -->
+            <Grid Grid.Row="1" HorizontalAlignment="Center" Margin="0,26,0,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Name="AddEquipment" Content="Add"
+                        Grid.Row="0" Grid.Column="0"
+                        Width="120" Height="35" Background="DarkOliveGreen" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                        Click="AddEquipment_Click" Margin="5"/>
+
+                <Button Name="RemoveEquipment" Content="Remove"
+                        Grid.Row="0" Grid.Column="1"
+                        Width="120" Height="35" Background="Gray" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                        Click="RemoveEquipment_Click" Margin="5"/>
+
+                <Button Name="UpdateEquipment" Content="Update"
+                        Grid.Row="1" Grid.Column="0"
+                        Width="120" Height="35" Background="SteelBlue" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                        Click="UpdateEquipment_Click" Margin="5"/>
+
+                <Button Name="ViewReportOfUnavailableEquipment" Content="View Report"
+                        Grid.Row="1" Grid.Column="1"
+                        Width="120" Height="35" Background="DarkSlateGray" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                        Click="ViewReportOfUnavailableEquipment_Click" Margin="5"/>
+            </Grid>
         </Grid>
     </Grid>
 </Window>

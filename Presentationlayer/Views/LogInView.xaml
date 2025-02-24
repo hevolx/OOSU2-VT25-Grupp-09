@@ -27,14 +27,15 @@
         <Border Grid.Row="1" Grid.Column="0" 
                 Background="White" Padding="10" 
                 BorderBrush="Black" BorderThickness="2"
-                Margin="20" HorizontalAlignment="Left" VerticalAlignment="Top"
-                CornerRadius="8" Width="220">
+                Margin="20,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                CornerRadius="8" Width="244">
             <StackPanel>
                 <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning:"/>
                 <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
                 <Separator Height="2" Background="Black"/>
-                <TextBlock FontSize="13" Text="Coach:  coach1  | Coach123"/>
-                <TextBlock FontSize="13" Text="Member: member1 | Member123"/>
+                <TextBlock FontSize="13" Text="Coach:  Testcoach1  | TestPassword1"/>
+                <TextBlock FontSize="13" Text="Member: TBD | TBD"/>
+                <TextBlock FontSize="13" Text="Admin: TBD | TBD"/>
             </StackPanel>
         </Border>
 

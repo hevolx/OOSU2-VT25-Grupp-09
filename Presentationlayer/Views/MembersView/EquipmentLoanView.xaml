@@ -5,76 +5,80 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views.MembersView"
         mc:Ignorable="d"
-        Title="ViewMember" 
-        Height="450" 
+        Title="Equipment Loan"
+        Height="450"
         Width="1000"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="auto"/>
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <!-- #region "DataGrid to display the members" -->
-        <DataGrid x:Name="EquipmentLoanDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="EquipmentLoanID" Binding="{Binding EquipmentLoanId}" Width="*"/>
-                <DataGridTextColumn Header="Start time" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
-                <DataGridTextColumn Header="End time" Binding="{Binding EndTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
-                <DataGridTextColumn Header="EquipmentID" Binding="{Binding EquipmentId}" Width="*"/>
-                <DataGridTextColumn Header="Member name" Binding="{Binding Member.FirstName}" Width="*"/>
-                <DataGridTextColumn Header="MemberID" Binding="{Binding MemberId}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
-        <!--#endregion-->
-        <Grid Grid.Column="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Grid.Column="1">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+        <!-- Menu Bar -->
+        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
+        <Label Grid.Row="0" Content="Equipment Loan Management" Foreground="White" FontSize="28" FontWeight="Bold"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center"  Width="auto">
-                    <Label Content="Start Time*"/>
-                    <Label Content="End Time*"/>
-                    <Label Content="Equipment*"/>
-                </StackPanel>
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.5*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" 
-                            Grid.Column="0" 
-                            HorizontalAlignment="Right" 
-                            Width="auto">
-                    <DatePicker Name="StartTimeDatePicker" 
-                                Width="120" Height="25" 
-                                VerticalContentAlignment="Center" 
+            <!-- DataGrid (Left Side) -->
+            <Border Grid.Column="0" Background="White" Padding="10"
+                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
+                <DataGrid x:Name="EquipmentLoanDataGrid" AutoGenerateColumns="False" Height="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Loan ID" Binding="{Binding EquipmentLoanId}" Width="*"/>
+                        <DataGridTextColumn Header="Start Date" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
+                        <DataGridTextColumn Header="End Date" Binding="{Binding EndTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
+                        <DataGridTextColumn Header="Equipment ID" Binding="{Binding EquipmentId}" Width="*"/>
+                        <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FirstName}" Width="*"/>
+                        <DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Loan Management (Right Side) -->
+            <Border Grid.Column="1" Background="White" Padding="20"
+                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+
+                    <!-- Labels & Inputs -->
+                    <Label Content="Start Date*" FontWeight="Bold"/>
+                    <DatePicker Name="StartTimeDatePicker" Width="180"
                                 Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
-                    <DatePicker Name="EndTimeDatePicker" 
-                                Width="120" Height="25" Margin="0,1,0,0" 
-                                VerticalContentAlignment="Center" 
+
+                    <Label Content="End Date*" FontWeight="Bold"/>
+                    <DatePicker Name="EndTimeDatePicker" Width="180"
                                 Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EndTime, Mode=OneWay}"/>
-                    <ComboBox Name="EquipmentComboBox" 
-                              Width="120" Height="25" Margin="0,1,0,0" 
-                              VerticalContentAlignment="Center" 
+
+                    <Label Content="Equipment*" FontWeight="Bold"/>
+                    <ComboBox Name="EquipmentComboBox" Width="180"
                               DisplayMemberPath="EquipmentName" SelectedValuePath="EquipmentID"
                               Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EquipmentID, Mode=OneWay}"/>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button Name="AddEquipmentLoan" Content="Check In"
+                                Width="100" Height="35" Background="DarkOliveGreen" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                                Click="AddEquipmentLoan_Click"/>
+
+                        <Button Name="RemoveEquipmentLoan" Content="Check Out"
+                                Width="100" Height="35" Background="Gray" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                                Click="RemoveEquipmentLoan_Click"/>
+                    </StackPanel>
                 </StackPanel>
-            </Grid>
-            <StackPanel Orientation="Vertical" 
-                        HorizontalAlignment="Center" 
-                        VerticalAlignment="Center"
-                        Grid.Row="1">
-                <Button Name="AddEquipmentLoan" Content="Check in" 
-                        Click="AddEquipmentLoan_Click"
-                        Margin="5" Width="100" Height="30"/>
-                <Button Name="RemoveEquipmentLoan" Content="Check out" 
-                        Click="RemoveEquipmentLoan_Click"
-                        Margin="5" Width="100" Height="30"/>
-            </StackPanel>
+            </Border>
         </Grid>
     </Grid>
 </Window>

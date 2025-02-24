@@ -5,30 +5,44 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views.MembersView"
         mc:Ignorable="d"
-        Title="MemberMenuView" 
-        Height="450" 
+        Title="Member Menu"
+        Height="450"
         Width="1000"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Rectangle Fill="DarkOliveGreen"/>
-        <!--StackPanel är en layoutbehållare som staplar sina
-    barnobjekt antingen vertikalt eller horisontellt -->
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <Label Content="Member Menu" Foreground="LightGray" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </StackPanel>
 
-        <StackPanel Grid.Row="1" VerticalAlignment="Center" Width="auto">
-            <Button Content="List Upcomming Training Session" Width="300" Padding="30"
-                    FontSize="15" Margin="10" x:Name="UpcommingTrainingSessionButton"
-                    Click="UpcommingTrainingSessionButton_Click"/>
-            <Button Content="Loaning of Equipment" Width="300" Padding="30"
-                FontSize="15" Margin="10" Name="LoanEquipmentButton"
-                Click="LoanEquipmentButton_Click"/>
-        </StackPanel>
+        <!-- Menu Bar -->
+        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
+        <Label Grid.Row="0" Content="Member Menu" Foreground="White" FontSize="28" FontWeight="Bold"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Menu Options -->
+        <Border Grid.Row="1" Background="White" Padding="20"
+                Width="400" HorizontalAlignment="Center" VerticalAlignment="Center"
+                BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+
+                <!-- Upcoming Training Session Button -->
+                <Button Content="List Upcoming Training Sessions" Width="300" Height="50"
+                        Background="DarkOliveGreen" Foreground="White" FontSize="16" FontWeight="Bold"
+                        BorderThickness="0" Cursor="Hand"
+                        x:Name="UpcommingTrainingSessionButton"
+                        Click="UpcommingTrainingSessionButton_Click"/>
+
+                <!-- Loan Equipment Button -->
+                <Button Content="Loaning of Equipment" Width="300" Height="50"
+                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
+                        BorderThickness="0" Cursor="Hand"
+                        Name="LoanEquipmentButton"
+                        Click="LoanEquipmentButton_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>
