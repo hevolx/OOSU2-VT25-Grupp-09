@@ -137,6 +137,35 @@ namespace Presentationlayer
                 }
             }
             #endregion
+            #region "Add or update or remove | TrainingSession"
+            else if (entity is TrainingSession trainingSession)
+            {
+                if (!string.IsNullOrWhiteSpace(trainingSession.ActivityName) &&
+                    !string.IsNullOrWhiteSpace(trainingSession.Location))
+                {
+                    if (isUpdate)
+                    {
+                        _trainingSessionController.UpdateTrainingSession(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been updated");
+                    }
+                    else if (!isUpdate && isRemove == 1)
+                    {
+                        _trainingSessionController.RemoveTrainingSession(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been removed");
+                    }
+                    else
+                    {
+                        _trainingSessionController.AddTrainingSessions(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been added");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("All input fields are required");
+                    return;
+                }
+            }
+            #endregion
             #region "Add or remove | EquipmentLoan"
             else if (entity is EquipmentLoan equipmentLoan)
             {

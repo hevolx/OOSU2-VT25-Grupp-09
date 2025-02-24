@@ -11,7 +11,6 @@ namespace Presentationlayer.Views.CoachesView
     {
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
-        //private Coach coach;
 
         /// <summary>
         /// Skapar ett nytt fönster för att visa medlemmar.

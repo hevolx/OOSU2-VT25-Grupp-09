@@ -5,73 +5,89 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views.CoachesView"
         mc:Ignorable="d"
-        Title="ManageTrainingSessionsView" Height="450" Width="800">
+        Title="Manage Training Sessions" 
+        Height="450" 
+        Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- #region "DataGrid to display the training sessions" -->
         <DataGrid x:Name="TrainingSessionsDataGrid" AutoGenerateColumns="False"
-    Height="200" Margin="10" VerticalAlignment="Top" Grid.Row="0">
+    Height="435" VerticalAlignment="Top" MouseDoubleClick="TrainingSessionsDataGrid_MouseDoubleClick">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Activity" Binding="{Binding ActivityName}" Width="*"/>
                 <DataGridTextColumn Header="Date" Binding="{Binding StartDate}" Width="*"/>
                 <DataGridTextColumn Header="Time" Binding="{Binding StartTime}" Width="*"/>
                 <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
                 <DataGridTextColumn Header="Coach Name" Binding="{Binding Coach.FullName}" Width="*"/>
-                
             </DataGrid.Columns>
         </DataGrid>
+         <!--#endregion-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
+                    <Label Content="Activity Name*"/>
+                    <Label Content="Date*"/>
+                    <Label Content="Time*"/>
+                    <Label Content="Location*"/>
+                    <Label Content="Coach*"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right">
-                <Label Content="Activity Name:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Date:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Time:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Location:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
-                <Label Content="Coach:" Width="100" Height="25" Margin="0,0,0,1" HorizontalContentAlignment="Right"/>
+                <StackPanel Orientation="Vertical" 
+                            Grid.Column="0"                     
+                            HorizontalAlignment="Right"
+                            Width="auto">
+                    <TextBox Name="ActivityNameTextBox" 
+                             Width="120" Height="25"
+                             VerticalContentAlignment="Center" 
+                             Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.ActivityName, Mode=OneWay}"/>
+                    <DatePicker Name="StartDatePicker" 
+                        Width="120" Height="25" Margin="0,1,0,0" 
+                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
+                    <TextBox Name="StartTimeTextBox" 
+                        Width="120" Height="25" Margin="0,1,0,0" 
+                        VerticalContentAlignment="Center" 
+                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartTime, Mode=OneWay}"/>
+                    <TextBox Name="LocationTextBox" 
+                        Width="120" Height="25" Margin="0,1,0,0" 
+                        VerticalContentAlignment="Center" 
+                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Location, Mode=OneWay}"/>
+                    <ComboBox Name="CoachComboBox" 
+                        Width="120" Height="25" Margin="0,1,0,0"
+                        DisplayMemberPath="FullName" SelectedValuePath="CoachId"
+                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId, Mode=OneWay}"      />
+                </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        Grid.Row="1">
+                <Button Name="AddTrainingSession" Content="Add" 
+                        Click="AddTrainingSession_Click"
+                        Margin="5" Width="100" Height="30"/>
+                <Button Name="RemoveTrainingSession"         
+                        Content="Remove" 
+                        Click="RemoveTrainingSession_Click" 
+                        Margin="5" Width="100" Height="30"/>
+                <Button Name="UpdateTrainingSession"        
+                        Content="Update" 
+                        Click="UpdateTrainingSession_Click" 
+                        Margin="5" Width="100" Height="30"/>
             </StackPanel>
-
-            <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Left">
-                <TextBox Name="ActivityNameTextBox" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.ActivityName, Mode=OneWay}"/>
-                <DatePicker Name="StartDatePicker" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
-                <TextBox Name="StartTimeTextBox" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartTime, Mode=OneWay}"/>
-                <TextBox Name="LocationTextBox" 
-                    Width="120" Height="25" Margin="0,1,0,0" 
-                    VerticalContentAlignment="Center" 
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Location, Mode=OneWay}"/>
-                <ComboBox Name="CoachComboBox" 
-                    Width="120" Height="25" Margin="0,1,0,0"
-                    DisplayMemberPath="FullName" SelectedValuePath="CoachId"
-                    Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId, Mode=OneWay}"      />
-            </StackPanel>
-
         </Grid>
-        <StackPanel Orientation="Horizontal" Margin="10" VerticalAlignment="Bottom" 
-            HorizontalAlignment="Center" Grid.Row="2">
-            <Button Name="AddTrainingSession" Content="Add" 
-            Click="AddTrainingSession_Click"
-            Margin="5" Width="50"/>
-            <Button Name="RemoveTrainingSession" Content="Remove" 
-            Click="RemoveTrainingSession_Click" 
-            Margin="5" Width="50"/>
-            <Button Name="UpdateTrainingSession" Content="Update" 
-            Click="UpdateTrainingSession_Click" 
-            Margin="5" Width="50"/>
-        </StackPanel>
     </Grid>
 </Window>
