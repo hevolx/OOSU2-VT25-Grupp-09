@@ -9,43 +9,71 @@
         Height="450" 
         Width="1000"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Name="Nav" Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Menu bar -->
-        <Rectangle Grid.Row="0" Fill="DarkOliveGreen"/>
-        <Label Grid.Row="0" Content="Sportmanaging System" Foreground="LightGray" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
+        <Label Grid.Row="0" Content="Sportmanaging System" Foreground="White" FontSize="28" FontWeight="Bold"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
-        <!-- Grids -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Label Content="Username" Width="100" Height="35" Margin="0,0,0,1" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"/>
-                <Label Content="Password" Width="100" Height="35" Margin="0,0,0,1" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"/>
+        <!-- Login Info Box (Upper Left) -->
+        <Border Grid.Row="1" Grid.Column="0" 
+                Background="White" Padding="10" 
+                BorderBrush="Black" BorderThickness="2"
+                Margin="20" HorizontalAlignment="Left" VerticalAlignment="Top"
+                CornerRadius="8" Width="220">
+            <StackPanel>
+                <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning:"/>
+                <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
+                <Separator Height="2" Background="Black"/>
+                <TextBlock FontSize="13" Text="Coach:  coach1  | Coach123"/>
+                <TextBlock FontSize="13" Text="Member: member1 | Member123"/>
             </StackPanel>
+        </Border>
 
-            <!--#region LoginBox | Grouped together-->
-            <StackPanel VerticalAlignment="Center" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">
-                <TextBox Name="UserNameTextBox" 
-                        Width="120" Height="35" Margin="0,1,0,0" 
-                        VerticalContentAlignment="Center"/>
-                <PasswordBox Name="PasswordTextBox" 
-                        Width="120" Height="35" Margin="0,1,0,0"/>
+        <!-- Login Form -->
+        <Border Grid.Row="1" Background="White" Padding="20"
+                Width="350" HorizontalAlignment="Center" VerticalAlignment="Center"
+                BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+
+                <!-- Username -->
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Username" FontSize="14" FontWeight="Bold"/>
+                    <TextBox Name="UserNameTextBox"
+                             Width="250" Height="35"
+                             VerticalContentAlignment="Center"
+                             FontSize="14"
+                             BorderBrush="Gray" BorderThickness="1"
+                             TextChanged="UserNameTextBox_TextChanged"/>
+                </StackPanel>
+
+                <!-- Password -->
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Password" FontSize="14" FontWeight="Bold"/>
+                    <PasswordBox Name="PasswordTextBox"
+                                 Width="250" Height="35"
+                                 FontSize="14"
+                                 BorderBrush="Gray" BorderThickness="1"/>
+                </StackPanel>
+
+                <!-- Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="LogInButton" Content="Login" Width="100" Height="35" 
+                            Background="DarkOliveGreen" Foreground="White" FontWeight="Bold"
+                            BorderThickness="0" Cursor="Hand" Click="LogInButton_Click"/>
+                    <Button x:Name="RegisterButton" Content="Register" Width="100" Height="35" 
+                            Background="Gray" Foreground="White" FontWeight="Bold"
+                            BorderThickness="0" Cursor="Hand" Click="RegisterButton_Click"/>
+                </StackPanel>
             </StackPanel>
-            <!--#endregion-->
-        </Grid>
-        <!--Login Button-->
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Grid.Row="1" Margin="2">
-            <Button x:Name="LogInButton" Content="Login" Width="100" Height="30" Margin="5" Click="LogInButton_Click"/>
-            <Button x:Name="RegisterButton" Content="Register" Width="100" Height="30" Margin="5" Click="RegisterButton_Click"/>
-        </StackPanel>
+        </Border>
     </Grid>
 </Window>

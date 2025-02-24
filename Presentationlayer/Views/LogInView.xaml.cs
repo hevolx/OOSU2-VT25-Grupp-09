@@ -46,5 +46,10 @@ namespace Presentationlayer.Views
         {
             MessageBox.Show("Not implemented");
         }
+
+        private void UserNameTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
     }
 }
