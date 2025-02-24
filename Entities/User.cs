@@ -14,4 +14,4 @@
         //}
         // Detta var ett förslag på hur vi skulle kunna göra det. Det blir som en diskriminator och följer TPH-strategi
     }
-}
+}   

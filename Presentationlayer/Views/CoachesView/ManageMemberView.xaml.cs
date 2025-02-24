@@ -95,5 +95,26 @@ namespace Presentationlayer.Views.CoachesView
             }
         }
         #endregion
+
+        #region "Active members"
+
+        private void ActiveMembers_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                IEnumerable<Member> activeMembers = _memberController.GetActiveMembers();
+                MemberDataGrid.ItemsSource = activeMembers;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fel vid filtrering av data: {ex.Message}");
+            }
+        }
+        #endregion
+
+        private void MemberDataGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }
