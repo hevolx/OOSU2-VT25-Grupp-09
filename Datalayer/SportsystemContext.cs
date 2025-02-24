@@ -11,7 +11,7 @@ namespace Datalayer
         public DbSet<EquipmentLoan> EquipmentLoans { get; set; }
         public DbSet<Member> Members { get; set; }
         public DbSet<Participation> Participations { get; set; }
-        public DbSet<Session> Sessions { get; set; }
+        
         public DbSet<TrainingSession> TrainingSessions { get; set; }
         //public DbSet<User> Users { get; set; }
 
