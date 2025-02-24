@@ -204,7 +204,7 @@ namespace Presentationlayer
                 else
                 {
                     _participationController.AddParticipation(participation);
-                    //MessageBox.Show($"Participant: {participation.Member.FullName} has been added");
+                    MessageBox.Show($"Participant: {participation.Member.FullName} has been added");
                 }
             }
             #endregion

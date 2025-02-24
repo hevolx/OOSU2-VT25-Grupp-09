@@ -56,7 +56,6 @@ namespace Presentationlayer.Views.CoachesView
             {
                 _dataLoaderService.AddOrUpdateOrRemove<Participation>(selectedParticipation, false, 1);
                 _dataLoaderService.LoadData<Participation>(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId, ParticipationDataGrid);
-                MessageBox.Show("Participant removed successfully.");
             }
             else
             {

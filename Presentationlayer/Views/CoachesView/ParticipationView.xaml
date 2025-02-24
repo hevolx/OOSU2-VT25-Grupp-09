@@ -20,8 +20,8 @@
                   Height="435" VerticalAlignment="Top" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Email" Binding="{Binding StartTime}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Phonenumber" Binding="{Binding Location}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Member.Email}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Phonenumber" Binding="{Binding Member.PhoneNumber}" Width="*" IsReadOnly="True"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--#endregion-->
@@ -47,7 +47,7 @@
                     <ComboBox Name="ParticipantComboBox" 
                     Width="120" Height="25" Margin="0,1,0,0"
                     DisplayMemberPath="FullName" SelectedValuePath="MemberId"
-                    Text="{Binding ElementName=ParticipationDataGrid, Path=SelectedItem.MemberId, Mode=OneWay}"      />
+                    Text="{Binding ElementName=ParticipationDataGrid, Path=SelectedItem.MemberId, Mode=OneWay}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical"

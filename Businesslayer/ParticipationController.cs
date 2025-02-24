@@ -18,7 +18,7 @@ namespace Businesslayer
         }
         public IEnumerable<Participation> GetParticipationsByTrainingSessionId(int trainingSessionId)
         {
-            return _unitOfWork.Participations.Find(p => p.TrainingSessionId == trainingSessionId);
+            return _unitOfWork.Participations.GetParticipationsByTrainingSessionId(trainingSessionId);
         }
 
         public void AddParticipation(Participation participation)

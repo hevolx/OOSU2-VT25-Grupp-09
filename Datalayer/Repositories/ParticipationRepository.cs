@@ -1,5 +1,6 @@
 ﻿using Datalayer.Repositories.Interfaces;
 using Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Datalayer.Repositories
 {
@@ -13,6 +14,15 @@ namespace Datalayer.Repositories
         public SportsystemContext SportsystemContext
         {
             get { return Context as SportsystemContext; }
+        }
+
+        public IEnumerable<Participation> GetParticipationsByTrainingSessionId(int trainingSessionId)
+        {
+            return SportsystemContext.Participations
+                .Where(p => p.TrainingSessionId == trainingSessionId)
+                .Include(p => p.Member) // Inkluderar Member data
+                .Include(p => p.TrainingSession) // Inkluderar TrainingSession data
+                .ToList();
         }
     }
 }
