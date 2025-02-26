@@ -199,12 +199,10 @@ namespace Presentationlayer
                 if (isRemove == 1)
                 {
                     _participationController.RemoveParticipation(participation);
-                    MessageBox.Show($"Participant: {participation.Member.FullName} has been removed");
                 }
                 else
                 {
                     _participationController.AddParticipation(participation);
-                    MessageBox.Show($"Participant: {participation.Member.FullName} has been added");
                 }
             }
             #endregion

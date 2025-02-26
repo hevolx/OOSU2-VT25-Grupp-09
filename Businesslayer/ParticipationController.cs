@@ -20,7 +20,10 @@ namespace Businesslayer
         {
             return _unitOfWork.Participations.GetParticipationsByTrainingSessionId(trainingSessionId);
         }
-
+        public bool IsMemberAlreadyInSession(int memberId, int trainingSessionId)
+        {
+            return _unitOfWork.Participations.IsMemberAlreadyInSession(memberId, trainingSessionId);
+        }
         public void AddParticipation(Participation participation)
         {
             _unitOfWork.Participations.Add(participation);

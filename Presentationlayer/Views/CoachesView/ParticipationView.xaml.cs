@@ -22,7 +22,6 @@ namespace Presentationlayer.Views.CoachesView
 
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
-            //_dataLoaderService.LoadData<Participation>(_participationController.GetAllParticipations, ParticipationDataGrid);
             // Ladda alla medlemmar in till en ComboBox
             _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, ParticipantComboBox);
 
@@ -34,14 +33,22 @@ namespace Presentationlayer.Views.CoachesView
         {
             if (ParticipantComboBox.SelectedItem is Member selectedMember)
             {
-                Participation participant = new Participation
+                if (_participationController.IsMemberAlreadyInSession(selectedMember.MemberId, trainingSession.TrainingSessionId))
                 {
-                    ParticipationId = 0,
-                    TrainingSessionId = trainingSession.TrainingSessionId,
-                    MemberId = selectedMember.MemberId,
-                };
+                    MessageBox.Show($"Member {selectedMember.FullName} is already added to this session!", "Duplicate Entry", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                else
+                {
+                    Participation participant = new Participation
+                    {
+                        ParticipationId = 0,
+                        TrainingSessionId = trainingSession.TrainingSessionId,
+                        MemberId = selectedMember.MemberId,
+                    };
+                    _dataLoaderService.AddOrUpdateOrRemove<Participation>(participant);
+                }
 
-                _dataLoaderService.AddOrUpdateOrRemove<Participation>(participant);
                 _dataLoaderService.LoadData<Participation>(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId, ParticipationDataGrid);
             }
             else
