@@ -12,14 +12,16 @@ namespace Presentationlayer
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly CoachController _coachController;
         private readonly TrainingSessionController _trainingSessionController;
+        private readonly ParticipationController _participationController;
 
-        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController, TrainingSessionController trainingSessionController)
+        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController, TrainingSessionController trainingSessionController, ParticipationController participationController)
         {
             _equipmentController = equipmentController;
             _memberController = memberController;
             _equipmentLoanController = equipmentLoanController;
             _coachController = coachController;
             _trainingSessionController = trainingSessionController;
+            _participationController = participationController;
         }
 
         /// <summary>
@@ -31,6 +33,16 @@ namespace Presentationlayer
         public void LoadData<T>(Func<IEnumerable<T>> getData, DataGrid dataGrid)
         {
             var data = getData();
+            dataGrid.ItemsSource = data.ToList();
+        }
+        /// <summary>
+        /// Operation för att ladda in data i datagriden
+        /// </summary>
+        /// <param name="Id">Id för att specificera vad för data</param>
+
+        public void LoadData<T>(Func<int, IEnumerable<T>> getData, int Id, DataGrid dataGrid)
+        {
+            var data = getData(Id);
             dataGrid.ItemsSource = data.ToList();
         }
 
@@ -137,6 +149,35 @@ namespace Presentationlayer
                 }
             }
             #endregion
+            #region "Add or update or remove | TrainingSession"
+            else if (entity is TrainingSession trainingSession)
+            {
+                if (!string.IsNullOrWhiteSpace(trainingSession.ActivityName) &&
+                    !string.IsNullOrWhiteSpace(trainingSession.Location))
+                {
+                    if (isUpdate)
+                    {
+                        _trainingSessionController.UpdateTrainingSession(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been updated");
+                    }
+                    else if (!isUpdate && isRemove == 1)
+                    {
+                        _trainingSessionController.RemoveTrainingSession(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been removed");
+                    }
+                    else
+                    {
+                        _trainingSessionController.AddTrainingSessions(trainingSession);
+                        MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been added");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("All input fields are required");
+                    return;
+                }
+            }
+            #endregion
             #region "Add or remove | EquipmentLoan"
             else if (entity is EquipmentLoan equipmentLoan)
             {
@@ -149,6 +190,19 @@ namespace Presentationlayer
                 {
                     _equipmentLoanController.AddEquipmentLoan(equipmentLoan);
                     MessageBox.Show($"Equipment: {equipmentLoan.EquipmentId} has been checked in");
+                }
+            }
+            #endregion
+            #region "Add or remove | Participation"
+            else if (entity is Participation participation)
+            {
+                if (isRemove == 1)
+                {
+                    _participationController.RemoveParticipation(participation);
+                }
+                else
+                {
+                    _participationController.AddParticipation(participation);
                 }
             }
             #endregion

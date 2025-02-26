@@ -11,7 +11,6 @@ namespace Presentationlayer.Views.CoachesView
     {
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
-        //private Coach coach;
 
         /// <summary>
         /// Skapar ett nytt fönster för att visa medlemmar.
@@ -21,7 +20,7 @@ namespace Presentationlayer.Views.CoachesView
         {
             InitializeComponent();
             _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null);
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
             _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
         }
         #region "Add member"

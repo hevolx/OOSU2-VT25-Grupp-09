@@ -1,0 +1,67 @@
+﻿<Window x:Class="Presentationlayer.Views.CoachesView.ParticipationView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Presentationlayer.Views.CoachesView"
+        mc:Ignorable="d"
+            Height="450" 
+    Width="1000"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- #region "DataGrid to display the training sessions" -->
+        <DataGrid x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
+                  Height="435" VerticalAlignment="Top" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Member.Email}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Phonenumber" Binding="{Binding Member.PhoneNumber}" Width="*" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--#endregion-->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
+                    <Label Content="Participant*"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" 
+                        Grid.Column="0"                     
+                        HorizontalAlignment="Right"
+                        Width="auto">
+                    <ComboBox Name="ParticipantComboBox" 
+                    Width="120" Height="25" Margin="0,1,0,0"
+                    DisplayMemberPath="FullName" SelectedValuePath="MemberId"
+                    Text="{Binding ElementName=ParticipationDataGrid, Path=SelectedItem.MemberId, Mode=OneWay}"/>
+                </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Vertical"
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center" 
+            Grid.Row="1">
+                <Button Name="AddParticipant" Content="Add" 
+            Click="AddParticipant_Click"
+            Margin="5" Width="100" Height="30"/>
+                <Button Name="RemoveParticipant"         
+            Content="Remove" 
+            Click="RemoveParticipant_Click"
+            Margin="5" Width="100" Height="30"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Datalayer.Migrations
 {
     [DbContext(typeof(SportsystemContext))]
-    [Migration("20250221103239_AddCoachToTrainingSession")]
-    partial class AddCoachToTrainingSession
+    [Migration("20250224113508_SeedData")]
+    partial class SeedData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -61,21 +61,21 @@ namespace Datalayer.Migrations
                         new
                         {
                             CoachId = 1,
-                            FirstName = "Admin",
-                            LastName = "Coach",
-                            Password = "TestPassword1",
-                            Specialization = "Fotboll",
-                            UserName = "Testuser1"
+                            FirstName = "John",
+                            LastName = "Doe",
+                            Password = "test",
+                            Specialization = "Fitness",
+                            UserName = "johndoe"
                         });
                 });
 
             modelBuilder.Entity("Entities.Equipment", b =>
                 {
-                    b.Property<int>("EquipmentID")
+                    b.Property<int>("EquipmentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentId"));
 
                     b.Property<string>("Category")
                         .IsRequired()
@@ -92,9 +92,19 @@ namespace Datalayer.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.HasKey("EquipmentID");
+                    b.HasKey("EquipmentId");
 
                     b.ToTable("Equipments");
+
+                    b.HasData(
+                        new
+                        {
+                            EquipmentId = 1,
+                            Category = "Cardio",
+                            EquipmentCondition = "Ny",
+                            EquipmentName = "Treadmill",
+                            Quantity = 5
+                        });
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
@@ -123,7 +133,17 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.ToTable("EquipmentLoan");
+                    b.ToTable("EquipmentLoans");
+
+                    b.HasData(
+                        new
+                        {
+                            EquipmentLoanId = 1,
+                            EndTime = new DateTime(2023, 10, 1, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            EquipmentId = 1,
+                            MemberId = 1,
+                            StartTime = new DateTime(2023, 10, 1, 9, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("Entities.Member", b =>
@@ -134,8 +154,8 @@ namespace Datalayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
 
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -167,6 +187,20 @@ namespace Datalayer.Migrations
                     b.HasKey("MemberId");
 
                     b.ToTable("Members");
+
+                    b.HasData(
+                        new
+                        {
+                            MemberId = 1,
+                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "alice@example.com",
+                            FirstName = "Alice",
+                            LastName = "Johnson",
+                            Password = "password123",
+                            PaymentStatus = true,
+                            PhoneNumber = "1234567890",
+                            UserName = "alicej"
+                        });
                 });
 
             modelBuilder.Entity("Entities.Participation", b =>
@@ -189,7 +223,15 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("TrainingSessionId");
 
-                    b.ToTable("Participation");
+                    b.ToTable("Participations");
+
+                    b.HasData(
+                        new
+                        {
+                            ParticipationId = 1,
+                            MemberId = 1,
+                            TrainingSessionId = 1
+                        });
                 });
 
             modelBuilder.Entity("Entities.TrainingSession", b =>
@@ -222,6 +264,17 @@ namespace Datalayer.Migrations
                     b.HasIndex("CoachId");
 
                     b.ToTable("TrainingSessions");
+
+                    b.HasData(
+                        new
+                        {
+                            TrainingSessionId = 1,
+                            ActivityName = "Morning Yoga",
+                            CoachId = 1,
+                            Location = "Room A",
+                            StartDate = new DateOnly(2023, 10, 1),
+                            StartTime = new TimeOnly(6, 0, 0)
+                        });
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>

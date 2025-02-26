@@ -16,48 +16,11 @@ namespace Presentationlayer.Views.CoachesView
             _trainingSessionController = new TrainingSessionController();
             _coachController = new CoachController();
 
-            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController);
+            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController, null);
 
             _dataLoaderService.LoadData<Coach>(_coachController.GetAllCoaches, CoachComboBox);
             _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
         }
-
-
-        private void AddOrUpdateOrRemoveTrainingSession(TrainingSession trainingSession, bool isUpdate = false, int isRemove = 0)
-        {
-            if (!string.IsNullOrWhiteSpace(trainingSession.ActivityName) &&
-                !string.IsNullOrWhiteSpace(trainingSession.Location))
-            {
-                if (isUpdate == true)
-                {
-                    _trainingSessionController.UpdateTrainingSession(trainingSession);
-                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been updated");
-                }
-                else if (isUpdate == false && isRemove == 1)
-                {
-                    _trainingSessionController.RemoveTrainingSession(trainingSession);
-                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been removed");
-                }
-                else
-                {
-                    _trainingSessionController.AddTrainingSessions(trainingSession);
-                    MessageBox.Show($"Training Session: {trainingSession.TrainingSessionId} has been added");
-                }
-
-                // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
-                _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
-            }
-            else
-            {
-                MessageBox.Show("All input fields are required");
-                return;
-            }
-        }
-
-
-
-
-
 
         // Lägger till en träningssession
         private void AddTrainingSession_Click(object sender, RoutedEventArgs e)
@@ -74,11 +37,14 @@ namespace Presentationlayer.Views.CoachesView
                     CoachId = selectedCoach.CoachId
                 };
 
-                AddOrUpdateOrRemoveTrainingSession(trainingSession);
+                _dataLoaderService.AddOrUpdateOrRemove<TrainingSession>(trainingSession);
+
+                // Istället för att ladda in data på nytt, anropar vi LoadData metoden i DataLoader klassen
+                _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
             }
             else
             {
-                MessageBox.Show("Felaktigt format på starttid. Ange tiden i formatet HH:mm.");
+                MessageBox.Show("Wrong time format, use this time format HH:mm");
             }
         }
 
@@ -99,7 +65,8 @@ namespace Presentationlayer.Views.CoachesView
                     selectedTrainingSession.StartTime = startTime; // Tilldelar korrekt typ
                 }
 
-                AddOrUpdateOrRemoveTrainingSession(selectedTrainingSession, true);
+                _dataLoaderService.AddOrUpdateOrRemove<TrainingSession>(selectedTrainingSession, true);
+                _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
             }
             else
             {
@@ -112,11 +79,21 @@ namespace Presentationlayer.Views.CoachesView
         {
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
-                AddOrUpdateOrRemoveTrainingSession(selectedTrainingSession, false, 1);
+                _dataLoaderService.AddOrUpdateOrRemove<TrainingSession>(selectedTrainingSession, true, 1);
+                _dataLoaderService.LoadData<TrainingSession>(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
             }
             else
             {
                 MessageBox.Show("Please select a training session to remove.");
+            }
+        }
+        private void TrainingSessionsDataGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
+            {
+                // Create and show the new dialog
+                var ParticipationView = new ParticipationView(selectedTrainingSession);
+                ParticipationView.ShowDialog();
             }
         }
     }
