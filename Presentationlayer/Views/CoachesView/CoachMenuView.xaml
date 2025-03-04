@@ -10,7 +10,7 @@
         Width="1000"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
-        Background="LightGray">
+        Background="#F5F5F5">
 
     <Grid>
         <Grid.RowDefinitions>
