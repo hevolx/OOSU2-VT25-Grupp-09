@@ -1,0 +1,29 @@
+﻿using Entities;
+using System.Windows;
+
+namespace Presentationlayer.Views.MembersView
+{
+    /// <summary>
+    /// Interaction logic for MemberMenuView.xaml
+    /// </summary>
+    public partial class MemberMenuView : Window
+    {
+        private Member member;
+        public MemberMenuView(Member currentMember)
+        {
+            InitializeComponent();
+            member = currentMember;
+        }
+
+        private void UpcommingTrainingSessionButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void LoanEquipmentButton_Click(object sender, RoutedEventArgs e)
+        {
+            EquipmentLoanView equipmentLoanView = new EquipmentLoanView(member);
+            equipmentLoanView.ShowDialog();
+        }
+    }
+}

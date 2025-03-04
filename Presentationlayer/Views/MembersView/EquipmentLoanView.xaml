@@ -1,0 +1,84 @@
+﻿<Window x:Class="Presentationlayer.Views.MembersView.EquipmentLoanView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Presentationlayer.Views.MembersView"
+        mc:Ignorable="d"
+        Title="Equipment Loan"
+        Height="450"
+        Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menu Bar -->
+        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
+        <Label Grid.Row="0" Content="Equipment Loan Management" Foreground="White" FontSize="28" FontWeight="Bold"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.5*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- DataGrid (Left Side) -->
+            <Border Grid.Column="0" Background="White" Padding="10"
+                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
+                <DataGrid x:Name="EquipmentLoanDataGrid" AutoGenerateColumns="False" Height="Auto">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Loan ID" Binding="{Binding EquipmentLoanId}" Width="*"/>
+                        <DataGridTextColumn Header="Start Date" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
+                        <DataGridTextColumn Header="End Date" Binding="{Binding EndTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
+                        <DataGridTextColumn Header="Equipment ID" Binding="{Binding EquipmentId}" Width="*"/>
+                        <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FirstName}" Width="*"/>
+                        <DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Loan Management (Right Side) -->
+            <Border Grid.Column="1" Background="White" Padding="20"
+                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+
+                    <!-- Labels & Inputs -->
+                    <Label Content="Start Date*" FontWeight="Bold"/>
+                    <DatePicker Name="StartTimeDatePicker" Width="180"
+                                Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
+
+                    <Label Content="End Date*" FontWeight="Bold"/>
+                    <DatePicker Name="EndTimeDatePicker" Width="180"
+                                Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EndTime, Mode=OneWay}"/>
+
+                    <Label Content="Equipment*" FontWeight="Bold"/>
+                    <ComboBox Name="EquipmentComboBox" Width="180"
+                              DisplayMemberPath="EquipmentName" SelectedValuePath="EquipmentID"
+                              Text="{Binding ElementName=EquipmentLoanDataGrid, Path=SelectedItem.EquipmentID, Mode=OneWay}"/>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button Name="AddEquipmentLoan" Content="Check In"
+                                Width="100" Height="35" Background="DarkOliveGreen" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                                Click="AddEquipmentLoan_Click"/>
+
+                        <Button Name="RemoveEquipmentLoan" Content="Check Out"
+                                Width="100" Height="35" Background="Gray" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                                Click="RemoveEquipmentLoan_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

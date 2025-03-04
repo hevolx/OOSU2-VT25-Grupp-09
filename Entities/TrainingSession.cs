@@ -1,19 +1,25 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Entities
 {
     public class TrainingSession
     {
 
-        [Key]
+        [Key]      
         public int TrainingSessionId { get; set; }
 
         public string ActivityName { get; set; }
-        public DateTime StartDate { get; set; }
-        public string Location { get; set; }
+        public DateOnly StartDate { get; set; }
+        public TimeOnly StartTime { get; set; }
+        public required string Location { get; set; }
 
-        public ICollection<Session> Sessions { get; set; } // Join property
-        public ICollection<Participation> Participations { get; set; }
+        // Direkt relation till Coach
+        [ForeignKey("CoachId")]
+        public int CoachId { get; set; }
+        public Coach? Coach { get; set; }
+
+        public ICollection<Participation>? Participations { get; set; }
 
     }
 }

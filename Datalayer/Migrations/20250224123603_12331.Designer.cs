@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Datalayer.Migrations
 {
     [DbContext(typeof(SportsystemContext))]
-    [Migration("20250205145314_NyaAttribut")]
-    partial class NyaAttribut
+    [Migration("20250224123603_12331")]
+    partial class _12331
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -49,33 +49,22 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Username")
+                    b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("CoachId");
 
                     b.ToTable("Coaches");
-
-                    b.HasData(
-                        new
-                        {
-                            CoachId = 1,
-                            FirstName = "Admin",
-                            LastName = "Coach",
-                            Password = "TestPassword1",
-                            Specialization = "Fotboll",
-                            Username = "Testuser1"
-                        });
                 });
 
             modelBuilder.Entity("Entities.Equipment", b =>
                 {
-                    b.Property<int>("EquipmentID")
+                    b.Property<int>("EquipmentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentId"));
 
                     b.Property<string>("Category")
                         .IsRequired()
@@ -92,9 +81,9 @@ namespace Datalayer.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.HasKey("EquipmentID");
+                    b.HasKey("EquipmentId");
 
-                    b.ToTable("Equipment");
+                    b.ToTable("Equipments");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
@@ -123,7 +112,7 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.ToTable("EquipmentLoan");
+                    b.ToTable("EquipmentLoans");
                 });
 
             modelBuilder.Entity("Entities.Member", b =>
@@ -134,7 +123,7 @@ namespace Datalayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
 
-                    b.Property<DateTime>("DateofBirth")
+                    b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
@@ -160,13 +149,13 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Username")
+                    b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("MemberId");
 
-                    b.ToTable("Member");
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("Entities.Participation", b =>
@@ -189,30 +178,7 @@ namespace Datalayer.Migrations
 
                     b.HasIndex("TrainingSessionId");
 
-                    b.ToTable("Participation");
-                });
-
-            modelBuilder.Entity("Entities.Session", b =>
-                {
-                    b.Property<int>("SessionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SessionId"));
-
-                    b.Property<int>("CoachId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TrainingSessionId")
-                        .HasColumnType("int");
-
-                    b.HasKey("SessionId");
-
-                    b.HasIndex("CoachId");
-
-                    b.HasIndex("TrainingSessionId");
-
-                    b.ToTable("Session");
+                    b.ToTable("Participations");
                 });
 
             modelBuilder.Entity("Entities.TrainingSession", b =>
@@ -227,19 +193,24 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("CoachId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
 
                     b.HasKey("TrainingSessionId");
 
-                    b.ToTable("TrainingSession");
+                    b.HasIndex("CoachId");
+
+                    b.ToTable("TrainingSessions");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>
@@ -280,28 +251,20 @@ namespace Datalayer.Migrations
                     b.Navigation("TrainingSession");
                 });
 
-            modelBuilder.Entity("Entities.Session", b =>
+            modelBuilder.Entity("Entities.TrainingSession", b =>
                 {
                     b.HasOne("Entities.Coach", "Coach")
-                        .WithMany("Sessions")
+                        .WithMany("TrainingSessions")
                         .HasForeignKey("CoachId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entities.TrainingSession", "TrainingSession")
-                        .WithMany("Sessions")
-                        .HasForeignKey("TrainingSessionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Coach");
-
-                    b.Navigation("TrainingSession");
                 });
 
             modelBuilder.Entity("Entities.Coach", b =>
                 {
-                    b.Navigation("Sessions");
+                    b.Navigation("TrainingSessions");
                 });
 
             modelBuilder.Entity("Entities.Equipment", b =>
@@ -319,8 +282,6 @@ namespace Datalayer.Migrations
             modelBuilder.Entity("Entities.TrainingSession", b =>
                 {
                     b.Navigation("Participations");
-
-                    b.Navigation("Sessions");
                 });
 #pragma warning restore 612, 618
         }

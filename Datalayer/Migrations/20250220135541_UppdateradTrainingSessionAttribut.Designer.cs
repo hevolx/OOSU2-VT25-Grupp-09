@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Datalayer.Migrations
 {
     [DbContext(typeof(SportsystemContext))]
-    [Migration("20250216124321_EquipmentTable")]
-    partial class EquipmentTable
+    [Migration("20250220135541_UppdateradTrainingSessionAttribut")]
+    partial class UppdateradTrainingSessionAttribut
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -49,7 +49,7 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Username")
+                    b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -65,7 +65,7 @@ namespace Datalayer.Migrations
                             LastName = "Coach",
                             Password = "TestPassword1",
                             Specialization = "Fotboll",
-                            Username = "Testuser1"
+                            UserName = "Testuser1"
                         });
                 });
 
@@ -134,7 +134,7 @@ namespace Datalayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
 
-                    b.Property<DateOnly>("DateofBirth")
+                    b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
                     b.Property<string>("Email")
@@ -160,7 +160,7 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Username")
+                    b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -231,12 +231,15 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
 
                     b.HasKey("TrainingSessionId");
 
-                    b.ToTable("TrainingSession");
+                    b.ToTable("TrainingSessions");
                 });
 
             modelBuilder.Entity("Entities.EquipmentLoan", b =>

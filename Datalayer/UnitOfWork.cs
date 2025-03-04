@@ -1,7 +1,5 @@
 ﻿using Datalayer.Repositories;
 using Datalayer.Repositories.Interfaces;
-using Entities;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Datalayer
 {
@@ -16,8 +14,8 @@ namespace Datalayer
         public ICoachRepository Coaches { get; private set; }
         public IMemberRepository Members { get; private set; }
         public IEquipmentRepository Equipment { get; private set; }
-        public IEquipmentLoanRepository EquipmentLoans { get; private set; }
-
+        public IEquipmentLoanRepository EquipmentLoan { get; private set; }
+        public ITrainingSessionRepository TrainingSessions { get; private set; }
 
         // Anropar andra konstruktorn genom "this(new SportsystemContext()"
         // och skapar en ny instans av UnitOfWork med en ny databas.
@@ -27,8 +25,10 @@ namespace Datalayer
             Coaches = new CoachRepository(_context);
             Members = new MemberRepository(_context);
             Equipment = new EquipmentRepository(_context);
+            EquipmentLoan = new EquipmentLoanRepository(_context);
+            TrainingSessions = new TrainingSessionRepository(_context);
         }
-        
+
         // Konstruktor som tar emot en databas och sätter den till _context
         // Detta går så att databasen kan användas i UnitOfWork
         public UnitOfWork(SportsystemContext context)
