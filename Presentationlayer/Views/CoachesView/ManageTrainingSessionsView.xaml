@@ -10,6 +10,12 @@
         Width="1000"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="DataGridRow">
+            <Setter Property="ToolTip" Value="Double click to see the participants"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
