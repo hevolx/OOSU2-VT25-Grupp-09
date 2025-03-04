@@ -44,5 +44,11 @@ namespace Businesslayer
             _unitOfWork.Members.Remove(member);
             _unitOfWork.Save();
         }
+        public IEnumerable<Member> GetActiveMembers()
+        {
+            return _unitOfWork.Members.GetAll()
+            .Where(m => m.PaymentStatus)
+            .ToList();
+        }
     }
 }

@@ -17,7 +17,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- #region "DataGrid to display the members" -->
-        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" IsReadOnly="True">
+        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" SelectionChanged="MemberDataGrid_SelectionChanged">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
                 <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
@@ -102,6 +102,9 @@
                         Margin="5" Width="100" Height="30"/>
                 <Button Name="UpdateMember" Content="Update" 
                         Click="UpdateMember_Click"  
+                        Margin="5" Width="100" Height="30"/>
+                <Button Name="ViewActiveMembers" Content="Active" 
+                        Click="ActiveMembers_Click"  
                         Margin="5" Width="100" Height="30"/>
             </StackPanel>
         </Grid>
