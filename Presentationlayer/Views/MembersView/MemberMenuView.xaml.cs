@@ -17,7 +17,8 @@ namespace Presentationlayer.Views.MembersView
 
         private void UpcommingTrainingSessionButton_Click(object sender, RoutedEventArgs e)
         {
-
+            ListUpcomingTrainingsessionsView listUpcomingTrainingsessionsView = new ListUpcomingTrainingsessionsView();
+            listUpcomingTrainingsessionsView.ShowDialog();
         }
 
         private void LoanEquipmentButton_Click(object sender, RoutedEventArgs e)
