@@ -33,9 +33,8 @@
                 <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning:"/>
                 <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
                 <Separator Height="2" Background="Black"/>
-                <TextBlock FontSize="13" Text="Coach:  Testcoach1  | TestPassword1"/>
-                <TextBlock FontSize="13" Text="Member: TBD | TBD"/>
-                <TextBlock FontSize="13" Text="Admin: TBD | TBD"/>
+                <TextBlock FontSize="13" Text="Coach:  Johndoe  | test"/>
+                <TextBlock FontSize="13" Text="Member: user | test"/>
             </StackPanel>
         </Border>
 
@@ -66,13 +65,13 @@
                 </StackPanel>
 
                 <!-- Buttons -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                     <Button x:Name="LogInButton" Content="Login" Width="100" Height="35" 
                             Background="DarkOliveGreen" Foreground="White" FontWeight="Bold"
-                            BorderThickness="0" Cursor="Hand" Click="LogInButton_Click"/>
+                            BorderThickness="0" Cursor="Hand" Click="LogInButton_Click" Margin="0,0,2,0"/>
                     <Button x:Name="RegisterButton" Content="Register" Width="100" Height="35" 
                             Background="Gray" Foreground="White" FontWeight="Bold"
-                            BorderThickness="0" Cursor="Hand" Click="RegisterButton_Click"/>
+                            BorderThickness="0" Cursor="Hand" Click="RegisterButton_Click" Margin="2,0,0,0"/>
                 </StackPanel>
             </StackPanel>
         </Border>
