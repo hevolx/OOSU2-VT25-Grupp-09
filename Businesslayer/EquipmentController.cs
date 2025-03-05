@@ -21,6 +21,16 @@ namespace Businesslayer
             _unitOfWork.Equipment.Add(equipment);
             _unitOfWork.Save();
         }
+
+        /// <summary>
+        /// En metod som med hjälp av LINQ method syntax hämtar en utrustning 
+        /// med ett specifikt namm, kategori, och slitage.
+        /// Detta används för att kontrollera om en utrustning redan finns i databasen.
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="category"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
         public Equipment GetEquipmentByNameAndCategory(string name, string category, string condition)
         {
 
@@ -42,7 +52,11 @@ namespace Businesslayer
             _unitOfWork.Equipment.Remove(equipment);
             _unitOfWork.Save();
         }
-
+        /// <summary>
+        /// Metod som använder method syntax för att
+        /// hämta all utrustning som är trasig eller saknad.
+        /// </summary>
+        /// <returns></returns>
         public IEnumerable<Equipment> GetUnavailableEquipment()
         {
             return _unitOfWork.Equipment.GetUnavailableEquipment();

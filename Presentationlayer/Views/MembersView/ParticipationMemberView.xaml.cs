@@ -5,7 +5,7 @@ using System.Windows;
 namespace Presentationlayer.Views.MembersView
 {
     /// <summary>
-    /// Interaction logic for TrainingSessionView.xaml
+    /// Vy för att se vilka medlemmar som deltar i ett träningspass
     /// </summary>
     public partial class ParticipationMemberView : Window
     {
@@ -23,7 +23,7 @@ namespace Presentationlayer.Views.MembersView
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
             // Ladda deltagare för den valda träningssessionen
-            _dataLoaderService.LoadData<Participation>(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId, ParticipationDataGrid);
+            _dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId, ParticipationDataGrid);
         }       
     }
 }
