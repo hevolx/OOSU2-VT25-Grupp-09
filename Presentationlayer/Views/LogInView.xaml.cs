@@ -18,6 +18,9 @@ namespace Presentationlayer.Views
             _logInController = new LogInController();
         }
 
+        //Metod som kör när logga in knappen trycks.
+        //Kollar om användarnamn och lösenord stämmer genom att kalla på AuthenticateUser()
+        //och öppnar rätt fönster beroende på om det är en coach eller medlem
         private void LogInButton_Click(object sender, RoutedEventArgs e)
         {
             string username = UserNameTextBox.Text;

@@ -4,11 +4,11 @@ using System.Windows;
 namespace Presentationlayer.Views.CoachesView
 {
     /// <summary>
-    /// Interaction logic for CoachMenuView.xaml
+    /// Vy för coach meny
     /// </summary>
     public partial class CoachMenuView : Window
     {
-        private Coach coach;
+        private readonly Coach coach;
         public CoachMenuView(Coach currentCoach)
         {
             InitializeComponent();

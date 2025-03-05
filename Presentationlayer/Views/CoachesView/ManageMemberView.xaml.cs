@@ -21,7 +21,7 @@ namespace Presentationlayer.Views.CoachesView
             InitializeComponent();
             _memberController = new MemberController();
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
-            _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+            _dataLoaderService.LoadData(_memberController.GetAllMembers, MemberDataGrid);
         }
         #region "Add member"
         private void AddMember_Click(object sender, RoutedEventArgs e)
@@ -41,8 +41,8 @@ namespace Presentationlayer.Views.CoachesView
                     PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false // Fix for CS8629
                 };
 
-                _dataLoaderService.AddOrUpdateOrRemove<Member>(member);
-                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(member);
+                _dataLoaderService.LoadData(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -68,8 +68,8 @@ namespace Presentationlayer.Views.CoachesView
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
                 selectedMember.PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false;
 
-                _dataLoaderService.AddOrUpdateOrRemove<Member>(selectedMember, true);
-                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(selectedMember, true);
+                _dataLoaderService.LoadData(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -85,8 +85,8 @@ namespace Presentationlayer.Views.CoachesView
             // är en Member. (Undviker 'as' och använder 'is' istället)
             if (MemberDataGrid.SelectedItem is Member selectedMember)
             {
-                _dataLoaderService.AddOrUpdateOrRemove<Member>(selectedMember, false, 1);
-                _dataLoaderService.LoadData<Member>(_memberController.GetAllMembers, MemberDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(selectedMember, false, 1);
+                _dataLoaderService.LoadData(_memberController.GetAllMembers, MemberDataGrid);
             }
             else
             {
@@ -96,6 +96,7 @@ namespace Presentationlayer.Views.CoachesView
         #endregion
 
         #region "Active members"
+        //Metod för att visa alla aktiva medlemmar
         private void ActiveMembers_Click(object sender, RoutedEventArgs e)
         {
             try

@@ -12,7 +12,8 @@ namespace Presentationlayer.Views.MembersView
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
-        private Member member;
+        //Lagrar den inloggade medlemmen som ska låna utrustningen
+        private Member member; 
         public EquipmentLoanView(Member currentMember)
         {
             InitializeComponent();
@@ -22,15 +23,16 @@ namespace Presentationlayer.Views.MembersView
             _dataLoaderService = new DataLoaderService(null, null, _equipmentLoanController, null, null, null);
 
             // Ladda in data
-            _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
-            _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentComboBox);
+            _dataLoaderService.LoadData(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
+            _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentComboBox);
 
             member = currentMember;
         }
-
+        #region "Add equipment loan"
         private void AddEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
-            // Kontrollerar så att den 'nya' medlemmen har iflyllt DateOfBirth
+            //Kontrollerar att start- och sluttid är valda och att en utrustning är vald
+            //Skapar ett nytt lån med data från UI
             if (StartTimeDatePicker.SelectedDate.HasValue && EndTimeDatePicker.SelectedDate.HasValue && EquipmentComboBox.SelectedItem is Equipment selectedEquipment)
             {
                 EquipmentLoan equipmentLoan = new EquipmentLoan
@@ -41,28 +43,30 @@ namespace Presentationlayer.Views.MembersView
                     MemberId = member.MemberId,
                 };
 
-                _dataLoaderService.AddOrUpdateOrRemove<EquipmentLoan>(equipmentLoan);
-                _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(equipmentLoan);
+                _dataLoaderService.LoadData(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
             }
             else
             {
                 MessageBox.Show("Please select a start time and an end time");
             }
         }
+        #endregion
 
+        #region "Remove equipment loan"
         private void RemoveEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
-            // Använder pattern matching för att direkt kontrollera om den valda raden i MemberDataGrid
-            // är en Member. (Undviker 'as' och använder 'is' istället)
+            
             if (EquipmentLoanDataGrid.SelectedItem is EquipmentLoan selectedEquipmentLoan)
             {
-                _dataLoaderService.AddOrUpdateOrRemove<EquipmentLoan>(selectedEquipmentLoan, false, 1);
-                _dataLoaderService.LoadData<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(selectedEquipmentLoan, false, 1);
+                _dataLoaderService.LoadData(_equipmentLoanController.GetAllEquipmentLoan, EquipmentLoanDataGrid);
             }
             else
             {
                 MessageBox.Show("Please select an equipment loan to check out.");
             }
         }
+        #endregion
     }
 }
