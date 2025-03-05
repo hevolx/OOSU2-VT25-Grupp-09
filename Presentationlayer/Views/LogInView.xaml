@@ -34,7 +34,7 @@
                 <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
                 <Separator Height="2" Background="Black"/>
                 <TextBlock FontSize="13" Text="Coach:  johndoe  | test"/>
-                <TextBlock FontSize="13" Text="Member: user | test"/>
+                <TextBlock FontSize="13" Text="Member: alicej | password123"/>
             </StackPanel>
         </Border>
 
