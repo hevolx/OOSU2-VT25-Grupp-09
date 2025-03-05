@@ -14,13 +14,11 @@ namespace Businesslayer
 
         public User AuthenticateUser(string username, string password)
         {
-            var coach = _unitOfWork.Coaches.GetAll()
-                .FirstOrDefault(c => c.UserName == username && c.Password == password);
+            Coach coach = (Coach)_unitOfWork.Coaches.AuthenticateCoach(username, password);
 
             if (coach != null) return coach;
 
-            var member = _unitOfWork.Members.GetAll()
-               .FirstOrDefault(m => m.UserName == username && m.Password == password);
+            Member member = (Member)_unitOfWork.Members.AuthenticateMember(username, password);
 
             return member;
         }

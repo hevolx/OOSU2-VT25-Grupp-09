@@ -15,6 +15,8 @@ namespace Presentationlayer.Views.CoachesView
         // Fördefinierade listor av kategorier och utrustningstillstånd
         public List<string> Categories { get; set; } = new List<string> { "Fotboll", "Handboll", "Ishockey" };
         public List<string> EquipmentCondition { get; set; } = new List<string> { "Ny", "Använd", "Trasig", "Saknad" };
+        public List<string> ViewReport { get; set; } = new List<string> { "Alla", "Trasig", "Saknad", "Använd", "Ny" };
+
 
         /// <summary>
         /// Skapar ett nytt fönster för att visa equipment.
@@ -31,6 +33,7 @@ namespace Presentationlayer.Views.CoachesView
             _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
 
             // Sätter ItemSource, dvs. fyller comboboxarna med data.
+            FilterReportEquipmentComboBox.ItemsSource = ViewReport;
             CategoryComboBox.ItemsSource = Categories;
             ConditionComboBox.ItemsSource = EquipmentCondition;
         }
@@ -38,13 +41,33 @@ namespace Presentationlayer.Views.CoachesView
         #region "Add equipment"
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
-            Categories.ToList();
-            EquipmentCondition.ToList();
+            string category;
+            string equipmentCondition;
             string equipmentName = EquipmentNameTextBox.Text;
-            string category = CategoryComboBox.SelectedItem.ToString();
-            string equipmentCondition = ConditionComboBox.SelectedItem.ToString();
             int quantity;
-
+            if (string.IsNullOrWhiteSpace(equipmentName))
+            {
+                MessageBox.Show("Equipment name is required.");
+                return;
+            }
+            if (!string.IsNullOrWhiteSpace(CategoryComboBox.SelectedItem?.ToString()))
+            {
+                category = CategoryComboBox.SelectedItem.ToString();
+            }
+            else
+            {
+                MessageBox.Show("Category is required.");
+                return;
+            }
+            if (!string.IsNullOrWhiteSpace(ConditionComboBox.SelectedItem?.ToString()))
+            {
+                equipmentCondition = ConditionComboBox.SelectedItem.ToString();
+            }
+            else
+            {
+                MessageBox.Show("Condition is required.");
+                return;
+            }
             try
             {
                 quantity = int.Parse(QuantityTextBox.Text);
@@ -83,17 +106,41 @@ namespace Presentationlayer.Views.CoachesView
         {
             if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
             {
-                selectedEquipment.EquipmentName = EquipmentNameTextBox.Text;
-                selectedEquipment.Category = CategoryComboBox.SelectedItem.ToString();
-                selectedEquipment.EquipmentCondition = ConditionComboBox.SelectedItem.ToString();
-                if (int.TryParse(QuantityTextBox.Text, out int quantity))
+                if (!string.IsNullOrWhiteSpace(selectedEquipment.EquipmentName))
                 {
-                    selectedEquipment.Quantity = quantity;
+                    selectedEquipment.EquipmentName = EquipmentNameTextBox.Text;
                 }
                 else
                 {
-                    MessageBox.Show("Quantity must be a valid number.");
-                    return; // Avbryt uppdateringen om konverteringen misslyckas
+                    MessageBox.Show("Equipment name is required.");
+                    return;
+                }
+                if (!string.IsNullOrWhiteSpace(CategoryComboBox.SelectedItem?.ToString()))
+                {
+                    selectedEquipment.Category = CategoryComboBox.SelectedItem.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Category is required.");
+                    return;
+                }
+                if (!string.IsNullOrWhiteSpace(ConditionComboBox.SelectedItem?.ToString()))
+                {
+                    selectedEquipment.EquipmentCondition = ConditionComboBox.SelectedItem.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Category is required.");
+                    return;
+                }
+                try
+                {
+                    selectedEquipment.Quantity = int.Parse(QuantityTextBox.Text);
+                }
+                catch (FormatException)
+                {
+                    MessageBox.Show("Quantity must be a number");
+                    return;
                 }
                 _dataLoaderService.AddOrUpdateOrRemove<Equipment>(selectedEquipment, true);
                 _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
@@ -124,16 +171,34 @@ namespace Presentationlayer.Views.CoachesView
         #endregion
 
         #region "View Equipment Report"
-        private void ViewReportOfUnavailableEquipment_Click(object sender, RoutedEventArgs e)
+        private void FilterReportEquipmentComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             try
             {
-                IEnumerable<Equipment> unavailableEquipment = _equipmentController.GetUnavailableEquipment();
-                EquipmentDataGrid.ItemsSource = unavailableEquipment;
+                IEnumerable<Equipment> filteredEquipment = null;
+                switch (FilterReportEquipmentComboBox.SelectedItem.ToString())
+                {
+                    case "Alla":
+                        filteredEquipment = _equipmentController.GetAllEquipment();
+                        break;
+                    case "Trasig":
+                        filteredEquipment = _equipmentController.GetBrokenEquipment();
+                        break;
+                    case "Saknad":
+                        filteredEquipment = _equipmentController.GetUnavailableEquipment();
+                        break;
+                    case "Ny":
+                        filteredEquipment = _equipmentController.GetNewEquipment();
+                        break;
+                    case "Använd":
+                        filteredEquipment = _equipmentController.GetUsedEquipment();
+                        break;
+                }
+                EquipmentDataGrid.ItemsSource = filteredEquipment;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fel vid filtrering av data: {ex.Message}");
+                MessageBox.Show($"Error filtering data: {ex.Message}");
             }
         }
         #endregion

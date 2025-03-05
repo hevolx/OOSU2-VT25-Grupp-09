@@ -24,5 +24,15 @@ namespace Datalayer.Repositories
         {
             get { return Context as SportsystemContext; }
         }
+
+        public User AuthenticateMember(string username, string password)
+        {
+            return SportsystemContext.Members.FirstOrDefault(m => m.UserName == username && m.Password == password);
+        }
+
+        public IEnumerable<Member> GetActiveMembers()
+        {
+            return SportsystemContext.Members.Where(m => m.PaymentStatus).ToList();
+        }
     }
 }
