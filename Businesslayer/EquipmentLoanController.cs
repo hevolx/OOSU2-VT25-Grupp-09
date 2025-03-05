@@ -11,6 +11,10 @@ namespace Businesslayer
             _unitOfWork = new UnitOfWork();
         }
 
+        /// <summary>
+        /// Klasspecifik metod som hämtar alla utrustningslån
+        /// </summary>
+        /// <returns></returns>
         public IEnumerable<EquipmentLoan> GetAllEquipmentLoan()
         {
             return _unitOfWork.EquipmentLoan.GetAllEquipmentLoansWithMember();

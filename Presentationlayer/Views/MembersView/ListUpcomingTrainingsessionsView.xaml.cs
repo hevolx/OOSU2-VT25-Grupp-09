@@ -18,7 +18,8 @@ using System.Windows.Shapes;
 namespace Presentationlayer.Views.MembersView
 {
     /// <summary>
-    /// Interaction logic for ListUpcomingTrainingsessionsView.xaml
+    /// Vy för att att kunna se kommande träningspass
+    /// Liknande kod som i ManageTrainingSessionsView
     /// </summary>
     public partial class ListUpcomingTrainingsessionsView : Window
     {

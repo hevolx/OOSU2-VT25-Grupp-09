@@ -5,7 +5,7 @@ using System.Windows;
 namespace Presentationlayer.Views.CoachesView
 {
     /// <summary>
-    /// Interaction logic for ViewMember.xaml
+    /// Vy för hantering av utrustning
     /// </summary>
     public partial class ManageEquipmentView : Window
     {
@@ -28,7 +28,7 @@ namespace Presentationlayer.Views.CoachesView
             _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null, null, null);
 
             // Ladda in data
-            _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+            _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentDataGrid);
 
             // Sätter ItemSource, dvs. fyller comboboxarna med data.
             CategoryComboBox.ItemsSource = Categories;
@@ -37,9 +37,7 @@ namespace Presentationlayer.Views.CoachesView
 
         #region "Add equipment"
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
-        {
-            Categories.ToList();
-            EquipmentCondition.ToList();
+        {           
             string equipmentName = EquipmentNameTextBox.Text;
             string category = CategoryComboBox.SelectedItem.ToString();
             string equipmentCondition = ConditionComboBox.SelectedItem.ToString();
@@ -57,11 +55,12 @@ namespace Presentationlayer.Views.CoachesView
             //kallar på metod och lagrar i "existingEquipment" för att kolla om den redan finns en rad med utrustningen som ska läggas till
             Equipment existingEquipment = _equipmentController.GetEquipmentByNameAndCategory(equipmentName, category, equipmentCondition);
 
+            // Om utrustningen redan finns i samma kategori och slitage, uppdatera kvantiteten, annars lägg till ny utrustning
             if (existingEquipment != null)
             {
                 existingEquipment.Quantity += quantity;
                 _equipmentController.UpdateEquipmentWhenAdding(existingEquipment);
-                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+                _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentDataGrid);
             }
             else
             {
@@ -72,8 +71,8 @@ namespace Presentationlayer.Views.CoachesView
                     EquipmentCondition = equipmentCondition,
                     Quantity = quantity
                 };
-                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(equipment);
-                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(equipment);
+                _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentDataGrid);
             }
         }
         #endregion
@@ -95,8 +94,8 @@ namespace Presentationlayer.Views.CoachesView
                     MessageBox.Show("Quantity must be a valid number.");
                     return; // Avbryt uppdateringen om konverteringen misslyckas
                 }
-                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(selectedEquipment, true);
-                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(selectedEquipment, true);
+                _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentDataGrid);
             }
             else
             {
@@ -113,8 +112,8 @@ namespace Presentationlayer.Views.CoachesView
             // är en Member. (Undviker 'as' och använder 'is' istället)
             if (EquipmentDataGrid.SelectedItem is Equipment selectedEquipment)
             {
-                _dataLoaderService.AddOrUpdateOrRemove<Equipment>(selectedEquipment, false, 1);
-                _dataLoaderService.LoadData<Equipment>(_equipmentController.GetAllEquipment, EquipmentDataGrid);
+                _dataLoaderService.AddOrUpdateOrRemove(selectedEquipment, false, 1);
+                _dataLoaderService.LoadData(_equipmentController.GetAllEquipment, EquipmentDataGrid);
             }
             else
             {

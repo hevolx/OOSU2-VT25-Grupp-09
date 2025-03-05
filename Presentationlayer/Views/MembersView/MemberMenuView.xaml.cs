@@ -4,7 +4,7 @@ using System.Windows;
 namespace Presentationlayer.Views.MembersView
 {
     /// <summary>
-    /// Interaction logic for MemberMenuView.xaml
+    /// Vy för medlemsmeny
     /// </summary>
     public partial class MemberMenuView : Window
     {
@@ -14,7 +14,7 @@ namespace Presentationlayer.Views.MembersView
             InitializeComponent();
             member = currentMember;
         }
-
+        //Metoder som öppnar nya fönster
         private void UpcommingTrainingSessionButton_Click(object sender, RoutedEventArgs e)
         {
             ListUpcomingTrainingsessionsView listUpcomingTrainingsessionsView = new ListUpcomingTrainingsessionsView();
