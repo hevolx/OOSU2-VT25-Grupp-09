@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Entities
+namespace Entities.Model
 {
     public class Member : User
     {
-        [Key]
+        [Key]      
         public int MemberId { get; set; }
 
         [DataType(DataType.Date)]

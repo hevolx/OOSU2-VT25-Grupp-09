@@ -1,5 +1,5 @@
 ﻿using Businesslayer;
-using Entities;
+using Entities.Model;
 using Presentationlayer.Views.CoachesView;
 using System;
 using System.Collections.Generic;

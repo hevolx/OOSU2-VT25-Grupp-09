@@ -1,12 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Entities
+namespace Entities.Model
 {
     public class TrainingSession
     {
 
-        [Key]      
+        [Key]
         public int TrainingSessionId { get; set; }
 
         public string ActivityName { get; set; }

@@ -1,5 +1,5 @@
 ﻿using Businesslayer;
-using Entities;
+using Entities.Model;
 using Presentationlayer.Views.CoachesView;
 using Presentationlayer.Views.MembersView;
 using System.Windows;

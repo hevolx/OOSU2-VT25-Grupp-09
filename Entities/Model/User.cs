@@ -1,4 +1,4 @@
-﻿namespace Entities
+﻿namespace Entities.Model
 {
     public abstract class User
     {

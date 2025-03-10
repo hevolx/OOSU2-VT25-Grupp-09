@@ -1,0 +1,30 @@
+﻿<Window x:Class="MemberPresentationLayer.View.LogInView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:MemberPresentationLayer.ViewModel"
+        xmlns:local="clr-namespace:MemberPresentationLayer.View"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}" Height="450" Width="1000">
+    <Window.DataContext>
+        <viewmodels:LogInViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <StackPanel Width="300" VerticalAlignment="Center">
+            <TextBlock Text="Användarnamn" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Lösenord" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,0,0,10"/>
+            <TextBox x:Name="HiddenPasswordBox" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Visibility="Collapsed"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                <Button Content="Logga in" Command="{Binding LoginCommand}" Width="100" Height="30" Margin="0,0,10,0"/>
+                <Button Content="Visa meddelande" Command="{Binding ShowMessageCommand}" Width="100" Height="30"/>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Foreground="Red" TextAlignment="Center" Margin="0,10"/>
+        </StackPanel>
+    </Grid>
+</Window>
