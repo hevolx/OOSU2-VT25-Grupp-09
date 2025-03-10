@@ -7,12 +7,16 @@ using System.Windows;
 using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Entities.Model;
+using MemberPresentationLayer.View;
+
 
 namespace MemberPresentationLayer.ViewModel
 {
     public partial class LogInViewModel: ObservableObject
     {
-        private readonly MemberController _memberController;
+        //private readonly MemberController _memberController;
+        private readonly LogInController _logInController;
 
         [ObservableProperty]
         private string windowTitle;
@@ -28,7 +32,8 @@ namespace MemberPresentationLayer.ViewModel
 
         public LogInViewModel()
         {
-            _memberController = new MemberController(); // Temporär lösning
+            _logInController = new LogInController();
+            //_memberController = new MemberController(); // Temporär lösning
             WindowTitle = "Logga in";
         }
 
@@ -41,18 +46,18 @@ namespace MemberPresentationLayer.ViewModel
                 return;
             }
 
-            var member = _memberController.Login(Username, Password);
-            if (member != null)
+            User user = _logInController.AuthenticateUser(Username, Password);
+            if (user is Member member)
             {
                 Message = $"Välkommen, {member.FullName}!";
                 WindowTitle = $"Inloggad som {member.UserName}";
-                // Inspirerat av din tidigare kod: Öppna en ny vy här om så önskas
-                // MemberMenuView memberMenuView = new MemberMenuView(member);
-                // memberMenuView.ShowDialog();
+
+                MemberMenuView memberMenuView = new MemberMenuView(member);
+                memberMenuView.Show();
             }
             else
             {
-                Message = "Fel användarnamn eller lösenord.";
+                Message = "Fel användarnamn eller lösenord!";
             }
         }
 
