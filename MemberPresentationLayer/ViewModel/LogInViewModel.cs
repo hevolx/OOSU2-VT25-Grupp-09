@@ -24,6 +24,7 @@ namespace MemberPresentationLayer.ViewModel
     public partial class LogInViewModel: ViewModelBase
     {
         private readonly LogInController _logInController;
+        private MemberMenuView? _memberMenuView; // Track the opened window
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
 

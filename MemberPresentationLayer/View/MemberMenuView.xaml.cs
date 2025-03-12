@@ -20,7 +20,7 @@ namespace MemberPresentationLayer.View
     /// </summary>
     public partial class MemberMenuView : Window
     {
-        public MemberMenuView(Member user)
+        public MemberMenuView()
         {
             InitializeComponent();
             
