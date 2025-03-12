@@ -56,14 +56,14 @@ namespace MemberPresentationLayer.ViewModel
             //Istället för att använda MessageBox direkt så använder vi oss av IMessageService
             //Istället för att öppna ett nytt fönster direkt så använder vi oss av INavigationService
             //Detta för att separera presentation från logik
-            if (authenticatedUser != null && authenticatedUser is Member)
+            if (authenticatedUser != null && authenticatedUser is Member member)
             {
 
                 IsLoggedIn = true;
-                _messageService.ShowSuccessMessage($"Logged in successfully as {authenticatedUser.UserName}");
+                _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
 
                 // Navigera vidare här
-                _navigationService.NavigateToMemberMeny((Member)authenticatedUser);
+                _navigationService.NavigateToMemberMeny(member);
                 
             }
             else
