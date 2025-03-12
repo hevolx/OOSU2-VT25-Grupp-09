@@ -1,5 +1,5 @@
 using Businesslayer;
-using Entities;
+using Entities.Model;
 using System.Windows;
 using System.Windows.Controls;
 

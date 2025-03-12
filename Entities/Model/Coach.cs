@@ -1,12 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Entities.Model.Entities.Model;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Entities
+namespace Entities.Model
 {
-    public class Coach : User
+    public partial class Coach : User
     {
         [Key]
         public int CoachId { get; set; }
+
         public required string Specialization { get; set; }
 
         // Direkt relation till TrainingSession om du vill hålla reda på coachens pass

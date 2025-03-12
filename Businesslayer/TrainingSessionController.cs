@@ -1,5 +1,5 @@
 ﻿using Datalayer;
-using Entities;
+using Entities.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;

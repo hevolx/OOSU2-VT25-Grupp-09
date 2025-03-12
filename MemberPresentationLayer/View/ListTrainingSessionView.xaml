@@ -1,0 +1,39 @@
+﻿<Window x:Class="MemberPresentationLayer.View.ListTrainingSessionView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:MemberPresentationLayer.ViewModel"
+        xmlns:local="clr-namespace:MemberPresentationLayer.View"
+        mc:Ignorable="d"
+        Title="ListTrainingSessionView" Height="450" Width="800">
+    <Window.DataContext>
+        <viewmodels:ListTrainingSessionViewModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <Style TargetType="DataGridRow">
+            <Setter Property="ToolTip" Value="Double click to see the participants"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.9*"/>
+            <RowDefinition Height="0.1*"/>
+        </Grid.RowDefinitions>
+
+        <!-- #region "DataGrid to display the training sessions" -->
+        <DataGrid x:Name="ListTrainingSessionDataGrid" AutoGenerateColumns="False"
+        Height="435" VerticalAlignment="Top" ItemsSource="{Binding TrainingSessions}" IsReadOnly="True" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Activity" Binding="{Binding ActivityName}" Width="*"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding StartDate}" Width="*"/>
+                <DataGridTextColumn Header="Time" Binding="{Binding StartTime}" Width="*"/>
+                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
+                <DataGridTextColumn Header="Coach Name" Binding="{Binding Coach.FullName}" Width="*"/>
+            </DataGrid.Columns>
+            
+        </DataGrid>
+        <!--#endregion-->
+    </Grid>
+</Window>

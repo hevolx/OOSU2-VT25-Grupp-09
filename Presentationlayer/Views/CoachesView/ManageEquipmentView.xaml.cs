@@ -1,5 +1,5 @@
 ﻿using Businesslayer;
-using Entities;
+using Entities.Model;
 using System.Windows;
 
 namespace Presentationlayer.Views.CoachesView

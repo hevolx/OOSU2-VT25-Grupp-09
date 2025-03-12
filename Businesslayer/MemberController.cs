@@ -1,5 +1,5 @@
 ﻿using Datalayer;
-using Entities;
+using Entities.Model;
 
 namespace Businesslayer
 {
@@ -48,6 +48,12 @@ namespace Businesslayer
         {
             // testa om det fungerar
             return _unitOfWork.Members.GetActiveMembers();
+        }
+
+        //Metod för att logga in en användare, kan senare flyttas till en egen controller
+        public Member Login(string username, string password)
+        {
+            return _unitOfWork.Members.Find(m => m.UserName == username && m.Password == password).FirstOrDefault();
         }
     }
 }

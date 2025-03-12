@@ -1,4 +1,4 @@
-﻿using Entities;
+﻿using Entities.Model;
 
 namespace Datalayer.Repositories.Interfaces
 {
@@ -6,5 +6,6 @@ namespace Datalayer.Repositories.Interfaces
     {
         public User AuthenticateMember(string username, string password);
         public IEnumerable<Member> GetActiveMembers();
+
     }
 }

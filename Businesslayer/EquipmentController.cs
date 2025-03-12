@@ -1,5 +1,5 @@
 ﻿using Datalayer;
-using Entities;
+using Entities.Model;
 namespace Businesslayer
 {
     public class EquipmentController

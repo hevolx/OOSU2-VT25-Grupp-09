@@ -1,4 +1,4 @@
-﻿using Entities;
+﻿using Entities.Model;
 using Microsoft.EntityFrameworkCore;
 
 namespace Datalayer

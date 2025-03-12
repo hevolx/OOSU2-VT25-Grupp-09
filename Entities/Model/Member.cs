@@ -1,17 +1,21 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Entities.Model.Entities.Model;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Entities
+namespace Entities.Model
 {
-    public class Member : User
+    public partial class Member : User
     {
         [Key]
         public int MemberId { get; set; }
 
         [DataType(DataType.Date)]
         public DateTime DateOfBirth { get; set; }
+
         public required string PhoneNumber { get; set; }
+
         public required string Email { get; set; }
+
         public bool PaymentStatus { get; set; }
 
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
