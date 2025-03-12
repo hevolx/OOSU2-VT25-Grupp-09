@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,58 +14,36 @@ using MemberPresentationLayer.View;
 
 namespace MemberPresentationLayer.ViewModel
 {
-    public partial class LogInViewModel: ObservableObject
+    public partial class LogInViewModel: ViewModelBase
     {
-        //private readonly MemberController _memberController;
-        private readonly LogInController _logInController;
-
-        [ObservableProperty]
-        private string windowTitle;
-
-        [ObservableProperty]
-        private string username;
-
-        [ObservableProperty]
-        private string password;
-
-        [ObservableProperty]
-        private string message;
+        private Member member;
+        public ICommand LoginCommand { get; }
 
         public LogInViewModel()
         {
-            _logInController = new LogInController();
-            //_memberController = new MemberController(); // Temporär lösning
-            WindowTitle = "Logga in";
+            // Initiera member med alla required properties
+            member = new Member
+            {
+                UserName = string.Empty,
+                Password = string.Empty,
+                FirstName = string.Empty,
+                LastName = string.Empty,
+                PhoneNumber = string.Empty,
+                Email = string.Empty
+            };
+            LoginCommand = new MemberPresentationLayer.Commands.RelayCommand(parameter => LogIn(parameter));
         }
+        [ObservableProperty]
+        private string userName;
 
-        [RelayCommand]
-        private void Login()
+        [ObservableProperty]
+        public string password;
+        
+
+        private void LogIn(object parameter)
         {
-            if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
-            {
-                Message = "Vänligen fyll i både användarnamn och lösenord.";
-                return;
-            }
-
-            User user = _logInController.AuthenticateUser(Username, Password);
-            if (user is Member member)
-            {
-                Message = $"Välkommen, {member.FullName}!";
-                WindowTitle = $"Inloggad som {member.UserName}";
-
-                MemberMenuView memberMenuView = new MemberMenuView(member);
-                memberMenuView.Show();
-            }
-            else
-            {
-                Message = "Fel användarnamn eller lösenord!";
-            }
-        }
-
-        [RelayCommand]
-        private void ShowMessage()
-        {
-            MessageBox.Show("Hej från ViewModel", "MVVM Demo", MessageBoxButton.OK, MessageBoxImage.Information);
+            string username = parameter as string;
+            MessageBox.Show($"Logged in successfully as {username}");
         }
     }
 }
