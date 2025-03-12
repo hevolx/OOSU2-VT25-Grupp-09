@@ -62,9 +62,9 @@ namespace MemberPresentationLayer.ViewModel
 
                 IsLoggedIn = true;
                 _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
-
+                SessionManager.Instance.CurrentUser = member;
                 // Navigera vidare här
-                _navigationService.NavigateToMemberMeny(member);
+                _navigationService.NavigateToMemberMeny();
                 
             }
             else
@@ -72,6 +72,7 @@ namespace MemberPresentationLayer.ViewModel
                 IsLoggedIn = false;
                 _messageService.ShowErrorMessage("Invalid username or password. Please try again.");
             }
+            
         }
     }
 }

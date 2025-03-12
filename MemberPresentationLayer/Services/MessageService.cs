@@ -19,6 +19,9 @@ namespace MemberPresentationLayer.Services
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
-        
+        public void ShowWelcomeMessage(string message)
+        {
+            
+        }
     }
 }

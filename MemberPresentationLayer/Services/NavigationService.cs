@@ -10,9 +10,9 @@ namespace MemberPresentationLayer.Services
 {
     public class NavigationService : INavigationService
     {
-        public void NavigateToMemberMeny(Member member)
+        public void NavigateToMemberMeny()
         {
-            MemberMenuView memberMenuView = new MemberMenuView(member);
+            MemberMenuView memberMenuView = new MemberMenuView();
             memberMenuView.ShowDialog();
         }
     }

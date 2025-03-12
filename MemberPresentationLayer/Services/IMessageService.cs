@@ -10,5 +10,7 @@ namespace MemberPresentationLayer.Services
     {
         void ShowSuccessMessage(string message);
         void ShowErrorMessage(string message);
+
+        void ShowWelcomeMessage(string message);
     }
 }

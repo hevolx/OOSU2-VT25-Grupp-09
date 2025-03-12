@@ -8,6 +8,8 @@ namespace MemberPresentationLayer.Services
 {
     public interface INavigationService
     {
-        void NavigateToMemberMeny(Entities.Model.Member user);
+        void NavigateToMemberMeny();
+
+        
     }
 }
