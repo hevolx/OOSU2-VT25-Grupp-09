@@ -13,7 +13,7 @@
     <Grid>
         <StackPanel Width="300" VerticalAlignment="Center">
             <TextBlock Text="Användarnamn" Margin="0,0,0,5"/>
-            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+            <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
 
             <TextBlock Text="Lösenord" Margin="0,0,0,5"/>
             <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" 
