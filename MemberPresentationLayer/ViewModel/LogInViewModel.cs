@@ -25,36 +25,51 @@ namespace MemberPresentationLayer.ViewModel
     {
         private readonly LogInController _logInController;
         private readonly INavigationService _navigationService;
+        private readonly IMessageService _messageService;
 
-        public ICommand LoginCommand { get; }
+        //public ICommand LoginCommand { get; }
 
         public LogInViewModel()
         {
             _logInController = new LogInController();
             _navigationService = new NavigationService();
-            LoginCommand = new Commands.RelayCommand(LogIn);
+            _messageService = new MessageService();
+            //LoginCommand = new Commands.RelayCommand(LogIn);
         }
 
+        //ObservableProperty används för att notifiera vyn om att en property har ändrats
         [ObservableProperty]
         private string userName = string.Empty;
 
         [ObservableProperty]
         private string password = string.Empty;
 
-        private void LogIn(object parameter)
+        [ObservableProperty]
+        private bool isLoggedIn;
+
+        //Istället för att manuellt implementera relaycommand så använder vi oss av CommunityToolkit.Mvvm.Input
+        [RelayCommand]
+        private void LogIn()
         {
             User authenticatedUser = _logInController.AuthenticateUser(UserName, Password);
 
+            //Istället för att använda MessageBox direkt så använder vi oss av IMessageService
+            //Istället för att öppna ett nytt fönster direkt så använder vi oss av INavigationService
+            //Detta för att separera presentation från logik
             if (authenticatedUser != null && authenticatedUser is Member)
             {
-                MessageBox.Show($"Logged in successfully as {authenticatedUser.UserName}");
-                // Navigera vidare här om nödvändigt
+
+                IsLoggedIn = true;
+                _messageService.ShowSuccessMessage($"Logged in successfully as {authenticatedUser.UserName}");
+
+                // Navigera vidare här
                 _navigationService.NavigateToMemberMeny((Member)authenticatedUser);
                 
             }
             else
             {
-                MessageBox.Show("Invalid username or password. Please try again.");
+                IsLoggedIn = false;
+                _messageService.ShowErrorMessage("Invalid username or password. Please try again.");
             }
         }
     }
