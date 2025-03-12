@@ -9,6 +9,7 @@ using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
+using MemberPresentationLayer.Services;
 using MemberPresentationLayer.View;
 
 
@@ -16,34 +17,39 @@ namespace MemberPresentationLayer.ViewModel
 {
     public partial class LogInViewModel: ViewModelBase
     {
-        private Member member;
+        private readonly LogInController _logInController;
+        private readonly INavigationService _navigationService;
+
         public ICommand LoginCommand { get; }
 
         public LogInViewModel()
         {
-            // Initiera member med alla required properties
-            member = new Member
-            {
-                UserName = string.Empty,
-                Password = string.Empty,
-                FirstName = string.Empty,
-                LastName = string.Empty,
-                PhoneNumber = string.Empty,
-                Email = string.Empty
-            };
-            LoginCommand = new MemberPresentationLayer.Commands.RelayCommand(parameter => LogIn(parameter));
+            _logInController = new LogInController();
+            _navigationService = new NavigationService();
+            LoginCommand = new MemberPresentationLayer.Commands.RelayCommand(LogIn);
         }
-        [ObservableProperty]
-        private string userName;
 
         [ObservableProperty]
-        public string password;
-        
+        private string userName = string.Empty;
+
+        [ObservableProperty]
+        private string password = string.Empty;
 
         private void LogIn(object parameter)
         {
-            string username = parameter as string;
-            MessageBox.Show($"Logged in successfully as {username}");
+            User authenticatedUser = _logInController.AuthenticateUser(UserName, Password);
+
+            if (authenticatedUser != null && authenticatedUser is Member)
+            {
+                MessageBox.Show($"Logged in successfully as {authenticatedUser.UserName}");
+                // Navigera vidare här om nödvändigt
+                _navigationService.NavigateToMemberMeny((Member)authenticatedUser);
+                
+            }
+            else
+            {
+                MessageBox.Show("Invalid username or password. Please try again.");
+            }
         }
     }
 }
