@@ -33,10 +33,9 @@ namespace Businesslayer
         /// <returns></returns>
         public Equipment GetEquipmentByNameAndCategory(string name, string category, string condition)
         {
-            return _unitOfWork.Equipment.GetAll()
-                .FirstOrDefault(e => e.EquipmentName == name
-                                  && e.Category == category
-                                  && e.EquipmentCondition == condition);
+
+            // test if this works
+            return _unitOfWork.Equipment.GetEquipmentByNameAndCategory(name, category, condition);
         }
         public void UpdateEquipmentWhenAdding(Equipment equipment)
         {
@@ -44,7 +43,7 @@ namespace Businesslayer
             _unitOfWork.Save();
         }
         public void UpdateEquipment(Equipment updateEquipment)
-        {         
+        {
             _unitOfWork.Members.Get(updateEquipment.EquipmentId);
             _unitOfWork.Save();
         }
@@ -60,9 +59,19 @@ namespace Businesslayer
         /// <returns></returns>
         public IEnumerable<Equipment> GetUnavailableEquipment()
         {
-            return _unitOfWork.Equipment.GetAll()
-                .Where(e => e.EquipmentCondition == "Trasig" || e.EquipmentCondition == "Saknad")
-                .ToList();
+            return _unitOfWork.Equipment.GetUnavailableEquipment();
+        }
+        public IEnumerable<Equipment> GetBrokenEquipment()
+        {
+            return _unitOfWork.Equipment.GetBrokenEquipment();
+        }
+        public IEnumerable<Equipment> GetNewEquipment()
+        {
+            return _unitOfWork.Equipment.GetNewEquipment();
+        }
+        public IEnumerable<Equipment> GetUsedEquipment()
+        {
+            return _unitOfWork.Equipment.GetUsedEquipment();
         }
     }
 }

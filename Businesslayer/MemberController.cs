@@ -46,9 +46,8 @@ namespace Businesslayer
         }
         public IEnumerable<Member> GetActiveMembers()
         {
-            return _unitOfWork.Members.GetAll()
-            .Where(m => m.PaymentStatus)
-            .ToList();
+            // testa om det fungerar
+            return _unitOfWork.Members.GetActiveMembers();
         }
 
         //Metod för att logga in en användare, kan senare flyttas till en egen controller

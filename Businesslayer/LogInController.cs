@@ -27,6 +27,7 @@ namespace Businesslayer
         /// <returns>Returns a <see cref="User"/> object if authentication is successful; otherwise, null.</returns>
         public User AuthenticateUser(string username, string password)
         {
+
             Coach coach = _unitOfWork.Coaches.GetAll()
                 .FirstOrDefault(c => c.UserName == username && c.Password == password);
 
@@ -40,6 +41,7 @@ namespace Businesslayer
                .FirstOrDefault(m => m.UserName == username && m.Password == password);
                 return member;
             }
+
         }
     }
 }

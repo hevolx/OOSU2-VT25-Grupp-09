@@ -9,10 +9,15 @@ namespace Datalayer.Repositories
             : base(context)
         {
         }
-        
+
         public SportsystemContext SportsystemContext
         {
             get { return Context as SportsystemContext; }
+        }
+
+        public User AuthenticateCoach(string username, string password)
+        {
+            return SportsystemContext.Coaches.FirstOrDefault(c => c.UserName == username && c.Password == password);
         }
     }
 }

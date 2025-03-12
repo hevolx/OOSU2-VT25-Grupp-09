@@ -80,35 +80,41 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="1">
+                    <ComboBox Name="FilterReportEquipmentComboBox"
+                              Grid.Row="0"
+                              Width="120" Height="35"
+                              ItemsSource="{Binding EquipmentCondition}"
+                              SelectedItem="{Binding SelectedItem.EquipmentCondition, Mode=OneWay}"
+                              SelectionChanged="FilterReportEquipmentComboBox_SelectionChanged"/>       
+                    <Button Name="AddEquipment" Content="Add"
+                            Grid.Row="1"
+                            Width="120" Height="35" Background="DarkOliveGreen" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                            Click="AddEquipment_Click" Margin="5"/>
 
-                <Button Name="AddEquipment" Content="Add"
-                        Grid.Row="0" Grid.Column="0"
-                        Width="120" Height="35" Background="DarkOliveGreen" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                        Click="AddEquipment_Click" Margin="5"/>
+                    <Button Name="RemoveEquipment" Content="Remove"
+                            Grid.Row="2"
+                            Width="120" Height="35" Background="Gray" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                            Click="RemoveEquipment_Click" Margin="5"/>
 
-                <Button Name="RemoveEquipment" Content="Remove"
-                        Grid.Row="0" Grid.Column="1"
-                        Width="120" Height="35" Background="Gray" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                        Click="RemoveEquipment_Click" Margin="5"/>
-
-                <Button Name="UpdateEquipment" Content="Update"
-                        Grid.Row="1" Grid.Column="0"
-                        Width="120" Height="35" Background="SteelBlue" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                        Click="UpdateEquipment_Click" Margin="5"/>
-
-                <Button Name="ViewReportOfUnavailableEquipment" Content="View Report"
-                        Grid.Row="1" Grid.Column="1"
-                        Width="120" Height="35" Background="DarkSlateGray" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                        Click="ViewReportOfUnavailableEquipment_Click" Margin="5"/>
+                    <Button Name="UpdateEquipment" Content="Update"
+                            Grid.Row="3"
+                            Width="120" Height="35" Background="SteelBlue" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                            Click="UpdateEquipment_Click" Margin="5"/>
+                </StackPanel>
+                <StackPanel Grid.Column="0">
+                    <Label Content="Filter reports" Margin="0,5,0,0" />
+                </StackPanel>
             </Grid>
         </Grid>
     </Grid>
