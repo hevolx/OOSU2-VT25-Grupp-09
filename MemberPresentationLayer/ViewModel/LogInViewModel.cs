@@ -19,11 +19,13 @@ namespace MemberPresentationLayer.ViewModel
     {
         private readonly LogInController _logInController;
         private readonly INavigationService _navigationService;
+        private readonly IMessageService _messageService;
 
         public LogInViewModel()
         {
             _logInController = new LogInController();
             _navigationService = new NavigationService();
+            _messageService = new MessageService();
         }
 
         [ObservableProperty]
@@ -41,14 +43,15 @@ namespace MemberPresentationLayer.ViewModel
             {
                 // Set the user in SessionManager
                 SessionManager.Instance.CurrentUser = member;
-                MessageBox.Show($"Logged in successfully as {member.FullName}");
+                _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
+                
                 // Navigera vidare här om nödvändigt
                 _navigationService.NavigateToMemberMeny();
 
             }
             else
             {
-                MessageBox.Show("Invalid username or password. Please try again.");
+                _messageService.ShowErrorMessage("Invalid username or password");
             }
         }
     }
