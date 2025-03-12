@@ -15,6 +15,12 @@ using MemberPresentationLayer.View;
 
 namespace MemberPresentationLayer.ViewModel
 {
+    /// <summary>
+    /// Hanterar logiken för inloggning och binder till vyn
+    /// </summary>
+    /// 
+
+    // ViewModelBase är en klass som ärver från ObservableObject och implementerar INotifyPropertyChanged
     public partial class LogInViewModel: ViewModelBase
     {
         private readonly LogInController _logInController;
@@ -26,7 +32,7 @@ namespace MemberPresentationLayer.ViewModel
         {
             _logInController = new LogInController();
             _navigationService = new NavigationService();
-            LoginCommand = new MemberPresentationLayer.Commands.RelayCommand(LogIn);
+            LoginCommand = new Commands.RelayCommand(LogIn);
         }
 
         [ObservableProperty]

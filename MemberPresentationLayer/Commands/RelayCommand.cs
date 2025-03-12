@@ -7,6 +7,9 @@ using System.Windows.Input;
 
 namespace MemberPresentationLayer.Commands
 {
+    /// <summary>
+    /// RelayCommand implementerar ICommand och används för att binda UI-aktioner till metoder i ViewModel.
+    /// </summary>
     public class RelayCommand : ICommand
     {
         private readonly Action<object> _executeAction;
