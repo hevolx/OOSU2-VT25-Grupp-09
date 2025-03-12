@@ -6,17 +6,13 @@
     {
         public abstract partial class User : ObservableValidator
         {
-            [ObservableProperty]
-            private string firstName;
+            public required string FirstName;
 
-            [ObservableProperty]
-            private string lastName;
+            public required string LastName;
 
-            [ObservableProperty]
-            private string userName;
+            public required string UserName;
 
-            [ObservableProperty]
-            private string password;
+            public required string Password;
         }
     }
 }

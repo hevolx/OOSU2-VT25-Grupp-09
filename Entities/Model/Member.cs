@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using Entities.Model.Entities.Model;
+﻿using Entities.Model.Entities.Model;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -10,18 +9,14 @@ namespace Entities.Model
         [Key]
         public int MemberId { get; set; }
 
-        [ObservableProperty]
         [DataType(DataType.Date)]
-        private DateTime dateOfBirth;
+        public DateTime DateOfBirth;
 
-        [ObservableProperty]
-        private string phoneNumber;
+        public required string PhoneNumber;
 
-        [ObservableProperty]
-        private string email;
+        public required string Email;
 
-        [ObservableProperty]
-        private bool paymentStatus;
+        public bool PaymentStatus;
 
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
         public string FullName => $"{FirstName} {LastName}";

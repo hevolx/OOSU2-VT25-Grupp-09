@@ -2,9 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using Entities.Model.Entities.Model;
 using MemberPresentationLayer.View;
-using System.Windows;
 
 namespace MemberPresentationLayer.ViewModel
 {
@@ -14,6 +12,7 @@ namespace MemberPresentationLayer.ViewModel
     public partial class LogInViewModel : ObservableObject
     {
         private readonly LogInController _logInController;
+        private MemberMenuView? _memberMenuView; // Track the opened window
 
         /// <summary>
         /// Gets or sets the title of the window.
@@ -26,12 +25,6 @@ namespace MemberPresentationLayer.ViewModel
         /// </summary>
         [ObservableProperty]
         private string message;
-
-        /// <summary>
-        /// Gets or sets the current user.
-        /// </summary>
-        [ObservableProperty]
-        private User? currentUser;
 
         /// <summary>
         /// Gets or sets the username.
@@ -66,28 +59,21 @@ namespace MemberPresentationLayer.ViewModel
                 return;
             }
 
-            CurrentUser = _logInController.AuthenticateUser(UserName, Password);
-            if (CurrentUser is Member member)
+            var user = _logInController.AuthenticateUser(UserName, Password);
+            if (user is Member member)
             {
+                // Set the user in SessionManager
+                SessionManager.Instance.CurrentUser = member;
                 Message = $"Välkommen, {member.FullName}!";
                 WindowTitle = $"Inloggad som {member.UserName}";
 
-                MemberMenuView memberMenuView = new MemberMenuView(member);
-                memberMenuView.Show();
+                _memberMenuView = new MemberMenuView();
+                _memberMenuView.Show();
             }
             else
             {
                 Message = "Fel användarnamn eller lösenord!";
             }
-        }
-
-        /// <summary>
-        /// Command to show a message box.
-        /// </summary>
-        [RelayCommand]
-        private void ShowMessage()
-        {
-            MessageBox.Show("Hej från ViewModel", "MVVM Demo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
