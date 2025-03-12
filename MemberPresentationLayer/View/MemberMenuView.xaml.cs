@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Entities.Model;
+using System.Windows;
 
 namespace MemberPresentationLayer.View
 {
@@ -7,7 +8,7 @@ namespace MemberPresentationLayer.View
     /// </summary>
     public partial class MemberMenuView : Window
     {
-        public MemberMenuView()
+        public MemberMenuView(Member member)
         {
             InitializeComponent();
         }

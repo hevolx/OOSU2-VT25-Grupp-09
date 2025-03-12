@@ -55,7 +55,7 @@
                     Foreground="White"
                     Background="Black"
                     Margin="0,25"
-                    Command="{Binding LoginCommand}"
+                    Command="{Binding LogInCommand}"
                     CommandParameter="{Binding UserName}"
                     Height="35"
                     Width="250"/>

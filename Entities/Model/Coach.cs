@@ -7,7 +7,7 @@ namespace Entities.Model
     public partial class Coach : User
     {
         [Key]
-        public int CoachId;
+        public int CoachId { get; set; }
 
         public required string Specialization;
 

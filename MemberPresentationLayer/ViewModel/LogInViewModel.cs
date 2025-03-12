@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
-using Businesslayer;
+﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
+using Entities.Model.Entities.Model;
 using MemberPresentationLayer.Services;
-using MemberPresentationLayer.View;
+using System.Windows;
 
 
 namespace MemberPresentationLayer.ViewModel
@@ -21,18 +15,15 @@ namespace MemberPresentationLayer.ViewModel
     /// 
 
     // ViewModelBase är en klass som ärver från ObservableObject och implementerar INotifyPropertyChanged
-    public partial class LogInViewModel: ViewModelBase
+    public partial class LogInViewModel : ViewModelBase
     {
         private readonly LogInController _logInController;
         private readonly INavigationService _navigationService;
-
-        public ICommand LoginCommand { get; }
 
         public LogInViewModel()
         {
             _logInController = new LogInController();
             _navigationService = new NavigationService();
-            LoginCommand = new Commands.RelayCommand(LogIn);
         }
 
         [ObservableProperty]
@@ -41,16 +32,19 @@ namespace MemberPresentationLayer.ViewModel
         [ObservableProperty]
         private string password = string.Empty;
 
-        private void LogIn(object parameter)
+        [RelayCommand]
+        private void LogIn()
         {
             User authenticatedUser = _logInController.AuthenticateUser(UserName, Password);
 
-            if (authenticatedUser != null && authenticatedUser is Member)
+            if (authenticatedUser != null && authenticatedUser is Member member)
             {
-                MessageBox.Show($"Logged in successfully as {authenticatedUser.UserName}");
+                // Set the user in SessionManager
+                SessionManager.Instance.CurrentUser = member;
+                MessageBox.Show($"Logged in successfully as {member.Email}");
                 // Navigera vidare här om nödvändigt
                 _navigationService.NavigateToMemberMeny((Member)authenticatedUser);
-                
+
             }
             else
             {
