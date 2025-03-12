@@ -1,19 +1,18 @@
-﻿using Entities.Model;
-using MemberPresentationLayer.View;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MemberPresentationLayer.View;
 
 namespace MemberPresentationLayer.Services
 {
     public class NavigationService : INavigationService
     {
-        public void NavigateToMemberMeny(Member member)
+        public void NavigateToMemberMeny()
         {
-            MemberMenuView memberMenuView = new MemberMenuView(member);
+            MemberMenuView memberMenuView = new MemberMenuView();
             memberMenuView.ShowDialog();
+        }
+        public void NavigateToTrainingSession()
+        {
+            ListTrainingSessionView listTrainingSessionView = new ListTrainingSessionView();
+            listTrainingSessionView.ShowDialog();
         }
     }
 }

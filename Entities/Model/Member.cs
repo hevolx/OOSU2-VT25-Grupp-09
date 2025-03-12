@@ -10,13 +10,13 @@ namespace Entities.Model
         public int MemberId { get; set; }
 
         [DataType(DataType.Date)]
-        public DateTime DateOfBirth;
+        public DateTime DateOfBirth { get; set; }
 
-        public required string PhoneNumber;
+        public required string PhoneNumber { get; set; }
 
-        public required string Email;
+        public required string Email { get; set; }
 
-        public bool PaymentStatus;
+        public bool PaymentStatus { get; set; }
 
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
         public string FullName => $"{FirstName} {LastName}";

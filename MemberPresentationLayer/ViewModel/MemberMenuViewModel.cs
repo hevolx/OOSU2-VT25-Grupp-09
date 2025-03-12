@@ -1,20 +1,27 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
+using MemberPresentationLayer.Services;
 
 namespace MemberPresentationLayer.ViewModel
 {
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class MemberMenuViewModel : ObservableObject
+    public partial class MemberMenuViewModel : ViewModelBase
     {
-        [ObservableProperty]
-        private string welcomeMessage;
+        private readonly INavigationService _navigationService;
 
         public MemberMenuViewModel()
         {
             Member currentMember = SessionManager.Instance.CurrentUser as Member;
-            WelcomeMessage = currentMember != null ? $"Hello, {currentMember.FullName}" : "No user logged in";
+            _navigationService = new NavigationService();
+
+        }
+
+        [RelayCommand]
+        private void NavigateToTrainingSession()
+        {
+            _navigationService.NavigateToTrainingSession();
         }
     }
 }

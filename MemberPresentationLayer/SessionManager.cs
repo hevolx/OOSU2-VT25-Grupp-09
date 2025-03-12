@@ -4,6 +4,10 @@ namespace MemberPresentationLayer
 {
     public class SessionManager
     {
+        /// <summary>
+        /// Singleton instance of the SessionManager.
+        /// Lazy Initialization with Lazy<T>
+        /// </summary>
         private static readonly Lazy<SessionManager> _instance = new Lazy<SessionManager>(() => new SessionManager());
         private User? _currentUser;
 
@@ -20,5 +24,7 @@ namespace MemberPresentationLayer
             get => _currentUser;
             set => _currentUser = value;
         }
+
+        public bool IsLoggedIn => _currentUser != null;
     }
 }

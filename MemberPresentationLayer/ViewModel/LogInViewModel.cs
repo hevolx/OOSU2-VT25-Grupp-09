@@ -41,9 +41,9 @@ namespace MemberPresentationLayer.ViewModel
             {
                 // Set the user in SessionManager
                 SessionManager.Instance.CurrentUser = member;
-                MessageBox.Show($"Logged in successfully as {member.Email}");
+                MessageBox.Show($"Logged in successfully as {member.FullName}");
                 // Navigera vidare här om nödvändigt
-                _navigationService.NavigateToMemberMeny((Member)authenticatedUser);
+                _navigationService.NavigateToMemberMeny();
 
             }
             else

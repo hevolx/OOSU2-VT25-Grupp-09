@@ -9,7 +9,7 @@ namespace Entities.Model
         [Key]
         public int CoachId { get; set; }
 
-        public required string Specialization;
+        public required string Specialization { get; set; }
 
         // Direkt relation till TrainingSession om du vill hålla reda på coachens pass
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
