@@ -1,5 +1,7 @@
 ﻿
 
+using Entities.Model.Entities.Model;
+
 namespace MemberPresentationLayer
 {
     public class SessionManager
