@@ -1,4 +1,5 @@
 ﻿using Entities.Model;
+using Entities.Model.Entities.Model;
 
 namespace Datalayer.Repositories.Interfaces
 {
