@@ -2,18 +2,18 @@
 using Entities.Model;
 using System.Windows;
 
-namespace Presentationlayer.Views.MembersView
+namespace MemberPresentationLayer.Views
 {
     /// <summary>
     /// Vy för att se vilka medlemmar som deltar i ett träningspass
     /// </summary>
-    public partial class ParticipationMemberView : Window
+    public partial class ParticipationView : Window
     {
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
         private TrainingSession trainingSession;
-        public ParticipationMemberView(TrainingSession selectedTrainingSession)
+        public ParticipationView()
         {
             InitializeComponent();
             trainingSession = selectedTrainingSession;
@@ -24,6 +24,6 @@ namespace Presentationlayer.Views.MembersView
 
             // Ladda deltagare för den valda träningssessionen
             _dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId, ParticipationDataGrid);
-        }       
+        }
     }
 }
