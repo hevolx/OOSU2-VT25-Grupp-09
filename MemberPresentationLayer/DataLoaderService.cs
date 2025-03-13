@@ -29,6 +29,12 @@ namespace MemberPresentationLayer
             return getData();
         }
 
+        public IEnumerable<T> LoadData<T>(Func<int, IEnumerable<T>> getData, int Id)
+        {
+            return getData(Id);
+        }
+
+
         /// <summary>
         /// Operation för att ladda in data i datagriden
         /// </summary>

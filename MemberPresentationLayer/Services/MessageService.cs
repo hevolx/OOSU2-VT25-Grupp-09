@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 
 namespace MemberPresentationLayer.Services
 {
@@ -21,7 +16,17 @@ namespace MemberPresentationLayer.Services
 
         public void ShowWelcomeMessage(string message)
         {
-            
+
+        }
+
+        public void MemberAlreadyBookedMessage(string message)
+        {
+            MessageBox.Show(message, "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        public void MemberNotBookedMessage(string message)
+        {
+            MessageBox.Show(message, "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

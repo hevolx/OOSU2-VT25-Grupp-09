@@ -1,4 +1,4 @@
-﻿
+﻿using Entities.Model.Entities.Model;
 
 namespace MemberPresentationLayer
 {

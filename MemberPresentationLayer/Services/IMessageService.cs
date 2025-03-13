@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MemberPresentationLayer.Services
+﻿namespace MemberPresentationLayer.Services
 {
     public interface IMessageService
     {
@@ -12,5 +6,9 @@ namespace MemberPresentationLayer.Services
         void ShowErrorMessage(string message);
 
         void ShowWelcomeMessage(string message);
+
+        void MemberAlreadyBookedMessage(string message);
+
+        void MemberNotBookedMessage(string message);
     }
 }

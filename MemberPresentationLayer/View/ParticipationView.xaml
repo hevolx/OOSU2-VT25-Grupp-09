@@ -22,7 +22,7 @@
         <!-- #region "DataGrid to display the training sessions" -->
         <DataGrid Grid.Column="0" 
               x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
-              Height="435" VerticalAlignment="Top" IsReadOnly="True">
+              Height="435" VerticalAlignment="Top" ItemsSource="{Binding Participations}" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Participants" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
             </DataGrid.Columns>
@@ -39,20 +39,28 @@
                     Name="Back" 
                     Content="&#11013;" 
                     FontSize="15px"
-                    Margin="5" Width="30" Height="30"/>
+                    Margin="5" Width="30" Height="30"
+                    Command="{Binding NavigateToTrainingSessionCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
                 <Grid Grid.Column="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Column="1" Grid.Row="0"
-                           Text="Träningspassnamn" 
+                           Text="{Binding ActivityName}"
                            FontSize="16" TextAlignment="Center" FontWeight="Bold"
                            Width="auto" Height="30px" Margin="0,5,30,0"/>
-                    <TextBlock Grid.Column="1" Grid.Row="1"
-                           Text="2023/11/02"
-                           FontSize="16" TextAlignment="Center" FontWeight="Bold"
-                           Width="auto" Height="auto" Margin="0,0,30,0"/>
+                    <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="{Binding StartDate}"
+                                   FontSize="16" TextAlignment="Center" FontWeight="Bold"
+                                   Width="auto" Height="auto" Margin="20,0,10,0"/>
+                        <TextBlock Text="|"/>
+                        <TextBlock Text="{Binding StartTime}"
+                                   FontSize="16" TextAlignment="Center" FontWeight="Bold"
+                                   Width="auto" Height="auto" Margin="10,0,0,0"/>
+                    </StackPanel>
+                   
                 </Grid>
             </Grid>
 
@@ -70,11 +78,13 @@
         HorizontalAlignment="Center" 
         VerticalAlignment="Center" 
         Grid.Column="1">
-            <Button Name="AddParticipant" 
+            <Button Name="AddCurrentMemberToParticipation" 
                 Content="Book trainingsession" 
+                Command="{Binding AddCurrentMemberToParticipationCommand}"
                 Margin="5" Width="150" Height="50"/>
-            <Button Name="RemoveParticipant"         
+            <Button Name="RemoveCurrentMemberFromParticipation"         
                 Content="Unbook trainingsession" 
+                Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
                 Margin="5" Width="150" Height="50"/>
 
         </StackPanel>
