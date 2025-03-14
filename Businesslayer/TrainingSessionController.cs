@@ -1,10 +1,5 @@
 ﻿using Datalayer;
 using Entities.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Businesslayer
 {
@@ -19,7 +14,17 @@ namespace Businesslayer
 
         public IEnumerable<TrainingSession> GetAllTrainingSessions()
         {
-            return _unitOfWork.TrainingSessions.GetAllWithCoach();
+            return _unitOfWork.TrainingSessions.GetAllTrainingSessions();
+        }
+
+        public IEnumerable<TrainingSession> GetTrainingSessionsByMemberId(int memberId)
+        {
+            return _unitOfWork.TrainingSessions.GetTrainingSessionsByMemberId(memberId);
+        }
+
+        public IEnumerable<TrainingSession> GetAvailableTrainingSessions(int maxParticipants)
+        {
+            return _unitOfWork.TrainingSessions.GetAvailableTrainingSessions(maxParticipants);
         }
 
         #region "CRUD"
