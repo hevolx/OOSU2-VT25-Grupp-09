@@ -21,5 +21,8 @@ namespace Entities.Model
 
         public ICollection<Participation>? Participations { get; set; }
 
+        // #TODO fixa detta
+        //[NotMapped] // Detta gör att egenskapen inte lagras i databasen
+        //public string StartDateTimeFormatted => $"{StartDate} {StartTime}";
     }
 }

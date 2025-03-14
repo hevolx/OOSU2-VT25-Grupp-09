@@ -6,19 +6,39 @@
         xmlns:viewmodels="clr-namespace:MemberPresentationLayer.ViewModel"
         xmlns:local="clr-namespace:MemberPresentationLayer.View"
         mc:Ignorable="d"
-            Height="450" 
-    Width="1000"
-    ResizeMode="NoResize"
-    WindowStartupLocation="CenterScreen">
+        Height="450" 
+        Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <viewmodels:ParticipationViewModel/>
     </Window.DataContext>
     <Grid>
+        
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.7*"/>
             <ColumnDefinition Width="0.3*"/>
         </Grid.ColumnDefinitions>
 
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Rad för tillbaka knappen-->
+                <RowDefinition Height="*"/> <!-- Rad för existerande kod -->
+            </Grid.RowDefinitions>
+
+            <!-- Tillbaka knapp i vänstra hörnet-->
+            <Button Grid.Row="0" Grid.Column="0"
+                    Name="Back" 
+                    Content="⬅" 
+                    HorizontalAlignment="Left"
+                    Background="Transparent"
+                    FontSize="15px"
+                    Margin="5" Width="30" Height="30"
+                    BorderThickness="0"
+                    Command="{Binding NavigateToTrainingSessionCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+        </Grid>
+        
         <!-- #region "DataGrid to display the training sessions" -->
         <DataGrid Grid.Column="0" 
               x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
@@ -29,19 +49,100 @@
         </DataGrid>
         <!--#endregion-->
 
-        <StackPanel Grid.Column="1">
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="{Binding ActivityName}" 
+                       FontSize="20" FontWeight="Bold" 
+                       TextAlignment="Center" Margin="0,0,0,5"/>
+            <TextBlock Text="PASS" 
+                       FontSize="14" 
+                       TextAlignment="Center" Margin="0,0,0,5"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                <Ellipse Width="16" Height="16" Fill="Gray" Margin="0,0,5,0"/>
+                <TextBlock Text="Bokningsinformation" 
+                           FontSize="12" Foreground="Gray" 
+                           TextDecorations="Underline"/>
+        </StackPanel>
+
+            <!-- Separator -->
+            <Rectangle Fill="Gray" Height="1" Width="280" Margin="0,5"/>
+
+            <!-- About Section -->
+            <TextBlock Text="OM PASSET" 
+                       FontSize="12" FontWeight="Bold" 
+                       Margin="0,10,0,5"/>
+            <TextBlock Text="{Binding Description}" 
+                       TextWrapping="Wrap" 
+                       FontSize="12" 
+                       Width="180" Margin="0,0,0,10"/>
+
+            <!-- Separator -->
+            <Rectangle Fill="Gray" Height="1" Width="280" Margin="0,5"/>
+
+            <!-- Details Section -->
+            <TextBlock Text="ANLÄGGNING" 
+                       FontSize="12" FontWeight="Bold" 
+                       Margin="0,10,0,5"/>
+            <TextBlock Text="{Binding Facility}" 
+                       FontSize="12" 
+                       Margin="0,0,0,10"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <StackPanel>
+                    <TextBlock Text="INSTRUKTÖR" 
+                               FontSize="12" FontWeight="Bold" 
+                               Margin="0,0,0,5"/>
+                    <StackPanel>
+                        <Ellipse Width="40" Height="40" Fill="LightGray" Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding InstructorName}" 
+                                   FontSize="12" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="20,0,0,0">
+                    <TextBlock Text="DATUM &amp; TID" 
+                               FontSize="12" FontWeight="Bold" 
+                               Margin="0,0,0,5"/>
+                    <TextBlock Text="{Binding StartDateTimeFormatted}" 
+                               FontSize="12"/>
+                    <TextBlock Text="{Binding Duration}" 
+                               FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Book Button -->
+            <StackPanel Orientation="Horizontal" Margin="10" HorizontalAlignment="Center">
+                <Grid Width="100" Height="40" Margin="5">
+                    <Rectangle Fill="Gray" 
+                               RadiusX="20" RadiusY="20"/>
+                    <Button Content="BOOK" 
+                            Command="{Binding AddCurrentMemberToParticipationCommand}"
+                            Background="Transparent" 
+                            Foreground="White" 
+                            FontSize="16" FontWeight="Bold"
+                            BorderThickness="0"/>
+
+                </Grid>
+                <Grid Width="100" Height="40" Margin="5">
+                    <Rectangle Fill="Gray" 
+                               RadiusX="20" RadiusY="20"/>
+                    <Button Content="UNBOOK" 
+                            Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
+                            Background="Transparent" 
+                            Foreground="White" 
+                            FontSize="16" FontWeight="Bold"
+                            BorderThickness="0"/>
+
+                </Grid>
+            </StackPanel>
+
+
+            <!--Old code-->
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Button Grid.Column="0"
-                    Name="Back" 
-                    Content="&#11013;" 
-                    FontSize="15px"
-                    Margin="5" Width="30" Height="30"
-                    Command="{Binding NavigateToTrainingSessionCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                
                 <Grid Grid.Column="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
@@ -82,10 +183,10 @@
                 Content="Book trainingsession" 
                 Command="{Binding AddCurrentMemberToParticipationCommand}"
                 Margin="5" Width="150" Height="50"/>
-            <Button Name="RemoveCurrentMemberFromParticipation"         
+            <Button x:Name="RemoveCurrentMemberFromParticipation"         
                 Content="Unbook trainingsession" 
                 Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
-                Margin="5" Width="150" Height="50"/>
+                Width="150" Height="50"/>
 
         </StackPanel>
     </Grid>
