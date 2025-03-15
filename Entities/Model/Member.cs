@@ -18,6 +18,8 @@ namespace Entities.Model
 
         public bool PaymentStatus { get; set; }
 
+        public double Weight { get; set; }
+
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
         public string FullName => $"{FirstName} {LastName}";
         public ICollection<Participation>? Participations { get; set; }

@@ -49,6 +49,7 @@
                     <Label Content="Birthday*"/>
                     <Label Content="Phonenumber*"/>
                     <Label Content="Email*"/>
+                    <Label Content="Weight*"/>
                     <Label Content="Paying member"/>
                 </StackPanel>
 
@@ -78,6 +79,10 @@
                              VerticalContentAlignment="Center" 
                              Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PhoneNumber, Mode=OneWay}"/>
                     <TextBox Name="EmailTextBox" 
+                             Width="120" Height="25" Margin="0,1,0,0"
+                             VerticalContentAlignment="Center" 
+                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>
+                    <TextBox Name="WeightTextBox" 
                              Width="120" Height="25" Margin="0,1,0,0"
                              VerticalContentAlignment="Center" 
                              Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>

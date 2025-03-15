@@ -20,6 +20,9 @@ namespace Presentationlayer.Views.CoachesView
 
             _dataLoaderService.LoadData(_coachController.GetAllCoaches, CoachComboBox);
             _dataLoaderService.LoadData(_trainingSessionController.GetAllTrainingSessions, TrainingSessionsDataGrid);
+
+            IntensityComboBox.ItemsSource = Enum.GetValues(typeof(METValue)).Cast<METValue>();
+
         }
 
         #region "Add training session"
@@ -27,14 +30,19 @@ namespace Presentationlayer.Views.CoachesView
         private void AddTrainingSession_Click(object sender, RoutedEventArgs e)
         {
             if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime) &&
-                CoachComboBox.SelectedItem is Coach selectedCoach)
+                TimeOnly.TryParse(EndTimeTextBox.Text, out TimeOnly endTime) &&
+                CoachComboBox.SelectedItem is Coach selectedCoach &&
+                IntensityComboBox.SelectedItem is METValue selectedIntensity)
             {
                 TrainingSession trainingSession = new TrainingSession
                 {
                     ActivityName = ActivityNameTextBox.Text,
+                    Intensity = selectedIntensity,
                     StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value),
                     StartTime = startTime, // Konverterad tid
+                    EndTime = endTime,
                     Location = LocationTextBox.Text,
+                    Description = DescriptionTextBox.Text,
                     CoachId = selectedCoach.CoachId
                 };
 
@@ -57,14 +65,23 @@ namespace Presentationlayer.Views.CoachesView
             if (TrainingSessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
             {
                 selectedTrainingSession.ActivityName = ActivityNameTextBox.Text;
+                if (IntensityComboBox.SelectedItem is TrainingSession selectedIntensity)
+                {
+                    selectedTrainingSession.Intensity = selectedIntensity.Intensity;
+                }
                 if (StartDatePicker.SelectedDate.HasValue)
                 {
                     selectedTrainingSession.StartDate = DateOnly.FromDateTime(StartDatePicker.SelectedDate.Value);
                 }
                 selectedTrainingSession.Location = LocationTextBox.Text;
+                selectedTrainingSession.Description = DescriptionTextBox.Text;
                 if (TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly startTime))
                 {
                     selectedTrainingSession.StartTime = startTime; // Tilldelar korrekt typ
+                }
+                if (TimeOnly.TryParse(EndTimeTextBox.Text, out TimeOnly endTime))
+                {
+                    selectedTrainingSession.EndTime = endTime; // Tilldelar korrekt typ
                 }
 
                 _dataLoaderService.AddOrUpdateOrRemove(selectedTrainingSession, true);

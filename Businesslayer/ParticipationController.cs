@@ -24,6 +24,11 @@ namespace Businesslayer
         {
             return _unitOfWork.Participations.GetParticipationsByMemberId(memberId);
         }
+
+        public IEnumerable<Participation> GetParticipantByMemberIdAndTrainingSessionId(int memberId, int trainingSessionId)
+        {
+            return _unitOfWork.Participations.GetParticipantByMemberIdAndTrainingSessionId(memberId, trainingSessionId);
+        }
         public bool IsMemberAlreadyInSession(int memberId, int trainingSessionId)
         {
             return _unitOfWork.Participations.IsMemberAlreadyInSession(memberId, trainingSessionId);

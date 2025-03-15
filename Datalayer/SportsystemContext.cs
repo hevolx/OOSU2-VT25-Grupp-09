@@ -60,7 +60,8 @@ namespace Datalayer
                 DateOfBirth = new DateTime(1990, 1, 1),
                 PhoneNumber = "1234567890",
                 Email = "alice@example.com",
-                PaymentStatus = true
+                PaymentStatus = true,
+                Weight = 70.5
             };
             modelBuilder.Entity<Member>().HasData(member1);
 
@@ -69,9 +70,12 @@ namespace Datalayer
             {
                 TrainingSessionId = 1,
                 ActivityName = "Morning Yoga",
+                Intensity = METValue.Light,
                 StartDate = new DateOnly(2023, 10, 1),
                 StartTime = new TimeOnly(6, 0),
+                EndTime = new TimeOnly(7, 0),
                 Location = "Room A",
+                Description = "Wake up and start your day with a relaxing yoga session",
                 CoachId = coach1.CoachId // Use the seeded CoachId
             };
             modelBuilder.Entity<TrainingSession>().HasData(trainingSession1);

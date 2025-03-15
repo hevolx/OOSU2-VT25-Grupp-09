@@ -32,6 +32,16 @@ namespace Datalayer.Repositories
                 .Include(p => p.TrainingSession) // Inkluderar TrainingSession data
                 .ToList();
         }
+
+        public IEnumerable<Participation> GetParticipantByMemberIdAndTrainingSessionId(int memberId, int trainingSessionId)
+        {
+            return SportsystemContext.Participations
+                .Where(p => p.MemberId == memberId && p.TrainingSessionId == trainingSessionId)
+                .Include(p => p.Member) // Inkluderar Member data
+                .Include(p => p.TrainingSession) // Inkluderar TrainingSession data
+                .ToList();
+        }
+
         public bool IsMemberAlreadyInSession(int memberId, int trainingSessionId)
         {
             return SportsystemContext.Participations

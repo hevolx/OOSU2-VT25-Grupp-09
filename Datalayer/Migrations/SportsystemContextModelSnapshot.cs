@@ -181,6 +181,9 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
+
                     b.HasKey("MemberId");
 
                     b.ToTable("Members");
@@ -196,7 +199,8 @@ namespace Datalayer.Migrations
                             Password = "password123",
                             PaymentStatus = true,
                             PhoneNumber = "1234567890",
-                            UserName = "alicej"
+                            UserName = "alicej",
+                            Weight = 70.5
                         });
                 });
 
@@ -246,6 +250,16 @@ namespace Datalayer.Migrations
                     b.Property<int>("CoachId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("Intensity")
+                        .HasColumnType("int");
+
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -268,6 +282,9 @@ namespace Datalayer.Migrations
                             TrainingSessionId = 1,
                             ActivityName = "Morning Yoga",
                             CoachId = 1,
+                            Description = "Wake up and start your day with a relaxing yoga session",
+                            EndTime = new TimeOnly(7, 0, 0),
+                            Intensity = 3,
                             Location = "Room A",
                             StartDate = new DateOnly(2023, 10, 1),
                             StartTime = new TimeOnly(6, 0, 0)
