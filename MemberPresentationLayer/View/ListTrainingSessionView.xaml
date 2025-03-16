@@ -43,7 +43,13 @@
         <!--#endregion-->
 
         <StackPanel Grid.Column="1">
-            <ComboBox Width="100px" Height="30px" Margin="0,5,0,0"/>
+            <ComboBox Width="100px" Height="30px" Margin="0,5,0,0"
+                      SelectedValue="{Binding SelectedFilter, Mode=TwoWay}" 
+                      SelectedValuePath="Content">
+                <ComboBoxItem Content="All training sessions" />
+                <ComboBoxItem Content="My bookings" />
+                <ComboBoxItem Content="Available bookings" />
+            </ComboBox>
             <Button Content="View trainingpass" 
                     Width="100px" Height="30px" Margin="0,5,0,0" 
                     Command="{Binding NavigateToSpecificTrainingSessionCommand}"/>

@@ -16,10 +16,29 @@ namespace Datalayer.Repositories
             get { return Context as SportsystemContext; }
         }
 
-        public IEnumerable<TrainingSession> GetAllWithCoach()
+        public IEnumerable<TrainingSession> GetAllTrainingSessions()
         {
             return SportsystemContext.TrainingSessions
-                .Include(ts => ts.Coach) // Inkluderar Coach
+                .Include(ts => ts.Coach)
+                .Include(ts => ts.Participations)
+                .ToList();
+        }
+
+        public IEnumerable<TrainingSession> GetTrainingSessionsByMemberId(int memberId)
+        {
+            return SportsystemContext.TrainingSessions
+                .Include(ts => ts.Coach)
+                .Include(ts => ts.Participations)
+                .Where(ts => ts.Participations.Any(p => p.MemberId == memberId))
+                .ToList();
+        }
+
+        public IEnumerable<TrainingSession> GetAvailableTrainingSessions(int maxParticipants)
+        {
+            return SportsystemContext.TrainingSessions
+                .Include(ts => ts.Coach)
+                .Include(ts => ts.Participations)
+                .Where(ts => ts.Participations.Count < maxParticipants)
                 .ToList();
         }
     }
