@@ -65,7 +65,6 @@ namespace MemberPresentationLayer.ViewModel
             FilterByAvailableOrBookedTrainingSession();
         }
 
-        [RelayCommand]
         private void FilterByAvailableOrBookedTrainingSession()
         {
             TrainingSessions.Clear();
@@ -92,6 +91,7 @@ namespace MemberPresentationLayer.ViewModel
                 TrainingSessions.Add(session);
             }
         }
+
 
         [RelayCommand]
         private void NavigateToSpecificTrainingSession()

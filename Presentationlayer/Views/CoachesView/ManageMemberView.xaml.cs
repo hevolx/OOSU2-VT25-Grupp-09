@@ -38,7 +38,8 @@ namespace Presentationlayer.Views.CoachesView
                     DateOfBirth = DateOfBirthDatePicker.SelectedDate.Value,
                     Email = EmailTextBox.Text,
                     PhoneNumber = PhoneNumberTextBox.Text,
-                    PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false // Fix for CS8629
+                    PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false, // Fix for CS8629
+                    Weight = double.Parse(WeightTextBox.Text)
                 };
 
                 _dataLoaderService.AddOrUpdateOrRemove(member);
@@ -67,6 +68,7 @@ namespace Presentationlayer.Views.CoachesView
                 selectedMember.Email = EmailTextBox.Text;
                 selectedMember.PhoneNumber = PhoneNumberTextBox.Text;
                 selectedMember.PaymentStatus = PaymentStatusCheckBox.IsChecked ?? false;
+                selectedMember.Weight = double.Parse(WeightTextBox.Text);
 
                 _dataLoaderService.AddOrUpdateOrRemove(selectedMember, true);
                 _dataLoaderService.LoadData(_memberController.GetAllMembers, MemberDataGrid);

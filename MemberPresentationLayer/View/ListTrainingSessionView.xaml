@@ -38,7 +38,6 @@
                 <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
                 <DataGridTextColumn Header="Coach Name" Binding="{Binding Coach.FullName}" Width="*"/>
             </DataGrid.Columns>
-            
         </DataGrid>
         <!--#endregion-->
 

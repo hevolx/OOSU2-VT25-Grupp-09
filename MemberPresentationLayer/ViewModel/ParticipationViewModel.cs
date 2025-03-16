@@ -22,10 +22,14 @@ namespace MemberPresentationLayer.ViewModel
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
         private TrainingSession trainingSession;
+        private Participation participation;
         private Member currentMember;
 
         [ObservableProperty]
         private ObservableCollection<Participation> participations;
+
+        [ObservableProperty]
+        private int calories;
 
         public ParticipationViewModel()
         {
@@ -41,6 +45,7 @@ namespace MemberPresentationLayer.ViewModel
 
             Participations = new ObservableCollection<Participation>();
 
+
             // Ladda deltagare för den valda träningssessionen
             // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
             //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
@@ -51,6 +56,11 @@ namespace MemberPresentationLayer.ViewModel
         public string ActivityName => trainingSession.ActivityName;
         public DateOnly StartDate => trainingSession.StartDate;
         public TimeOnly StartTime => trainingSession.StartTime;
+        public TimeOnly EndTime => trainingSession.EndTime;
+        public string Duration => $"{trainingSession.Duration}min";
+        public string Location => trainingSession.Location;
+        public string Description => trainingSession.Description;
+        public string CoachFullName => trainingSession.Coach.FullName;
 
 
         private void LoadParticipations()
@@ -62,6 +72,24 @@ namespace MemberPresentationLayer.ViewModel
             foreach (Participation participants in currentTrainingSession)
             {
                 Participations.Add(participants);
+            }
+            UpdateCaloriesForCurrentMember();
+        }
+
+        private void UpdateCaloriesForCurrentMember()
+        {
+
+            IEnumerable<Participation> participations = _participationController.GetParticipantByMemberIdAndTrainingSessionId(currentMember.MemberId, trainingSession.TrainingSessionId);
+            Participation currentMemberParticipation = participations.FirstOrDefault();
+
+            if (currentMemberParticipation == null)
+            {
+                Calories = 0;
+                return;
+            }
+            else
+            {
+                Calories = currentMemberParticipation.Calories;
             }
         }
 
@@ -93,7 +121,7 @@ namespace MemberPresentationLayer.ViewModel
             if (participation != null)
             {
                 _participationController.RemoveParticipation(participation);
-                LoadParticipations();
+
             }
             else
             {

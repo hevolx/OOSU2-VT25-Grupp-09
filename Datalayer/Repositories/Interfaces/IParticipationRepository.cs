@@ -6,6 +6,7 @@ namespace Datalayer.Repositories.Interfaces
     {
         IEnumerable<Participation> GetParticipationsByTrainingSessionId(int trainingSessionId);
         IEnumerable<Participation> GetParticipationsByMemberId(int memberId);
+        IEnumerable<Participation> GetParticipantByMemberIdAndTrainingSessionId(int memberId, int trainingSessionId);
         bool IsMemberAlreadyInSession(int memberId, int trainingSessionId);
     }
 }

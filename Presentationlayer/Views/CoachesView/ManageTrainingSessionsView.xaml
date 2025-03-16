@@ -47,10 +47,13 @@
 
                 <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
                     <Label Content="Activity Name*"/>
+                    <Label Content="Intensity*"/>
                     <Label Content="Date*"/>
-                    <Label Content="Time*"/>
+                    <Label Content="Start time*"/>
+                    <Label Content="End time*"/>
                     <Label Content="Location*"/>
                     <Label Content="Coach*"/>
+                    <Label Content="Description"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Vertical" 
@@ -61,6 +64,9 @@
                              Width="120" Height="25"
                              VerticalContentAlignment="Center" 
                              Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.ActivityName, Mode=OneWay}"/>
+                    <ComboBox Name="IntensityComboBox" 
+                              Width="120" Height="25" Margin="0,1,0,0"
+                              SelectedValue="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Intensity, Mode=OneWay}"/>
                     <DatePicker Name="StartDatePicker" 
                         Width="120" Height="25" Margin="0,1,0,0" 
                         Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartDate, Mode=OneWay}"/>
@@ -68,14 +74,23 @@
                         Width="120" Height="25" Margin="0,1,0,0" 
                         VerticalContentAlignment="Center" 
                         Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.StartTime, Mode=OneWay}"/>
+                    <TextBox Name="EndTimeTextBox" 
+                        Width="120" Height="25" Margin="0,1,0,0" 
+                        VerticalContentAlignment="Center" 
+                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.EndTime, Mode=OneWay}"/>
                     <TextBox Name="LocationTextBox" 
                         Width="120" Height="25" Margin="0,1,0,0" 
                         VerticalContentAlignment="Center" 
                         Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Location, Mode=OneWay}"/>
                     <ComboBox Name="CoachComboBox" 
-                        Width="120" Height="25" Margin="0,1,0,0"
-                        DisplayMemberPath="FullName" SelectedValuePath="CoachId"
-                        Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId, Mode=OneWay}"      />
+                              Width="120" Height="25" Margin="0,1,0,0"
+                              DisplayMemberPath="FullName" SelectedValuePath="CoachId"
+                              Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.CoachId,    Mode=OneWay}"/>
+                    <TextBox Name="DescriptionTextBox" 
+                             Width="120" Height="100" Margin="0,1,0,0" 
+                             VerticalContentAlignment="Top" 
+                             TextWrapping="Wrap"
+                             Text="{Binding ElementName=TrainingSessionsDataGrid, Path=SelectedItem.Description, Mode=OneWay}"/>
                 </StackPanel>
             </Grid>
             <StackPanel Orientation="Vertical"
