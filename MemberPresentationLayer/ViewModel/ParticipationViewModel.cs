@@ -1,0 +1,111 @@
+﻿using Businesslayer;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Entities.Model;
+using MemberPresentationLayer.Services;
+using System.Collections.ObjectModel;
+
+namespace MemberPresentationLayer.ViewModel
+{
+    /// <summary>
+    /// ViewModel for handling the login functionality.
+    /// </summary>
+    public partial class ParticipationViewModel : ViewModelBase
+    {
+        // This static property holds the current training session.
+        // It can be accessed from anywhere in the application without needing an instance of ParticipationViewModel.
+        public static TrainingSession CurrentTrainingSession { get; set; }
+        private readonly INavigationService _navigationService;
+        private readonly IMessageService _messageService;
+        private readonly IWindowService _windowService;
+        private readonly ParticipationController _participationController;
+        private readonly MemberController _memberController;
+        private readonly DataLoaderService _dataLoaderService;
+        private TrainingSession trainingSession;
+        private Member currentMember;
+
+        [ObservableProperty]
+        private ObservableCollection<Participation> participations;
+
+        public ParticipationViewModel()
+        {
+            trainingSession = CurrentTrainingSession;
+            currentMember = SessionManager.Instance.CurrentUser as Member;
+
+            _navigationService = new NavigationService();
+            _messageService = new MessageService();
+            _windowService = new WindowService();
+            _participationController = new ParticipationController();
+            _memberController = new MemberController();
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
+
+            Participations = new ObservableCollection<Participation>();
+
+            // Ladda deltagare för den valda träningssessionen
+            // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
+            //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
+
+            LoadParticipations();
+        }
+
+        public string ActivityName => trainingSession.ActivityName;
+        public DateOnly StartDate => trainingSession.StartDate;
+        public TimeOnly StartTime => trainingSession.StartTime;
+
+
+        private void LoadParticipations()
+        {
+            // Rensar listan på deltagare för att undvika dubbletter när en ny bokning görs.
+            Participations.Clear();
+
+            IEnumerable<Participation> currentTrainingSession = _dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
+            foreach (Participation participants in currentTrainingSession)
+            {
+                Participations.Add(participants);
+            }
+        }
+
+        [RelayCommand]
+        private void AddCurrentMemberToParticipation()
+        {
+            if (_participationController.IsMemberAlreadyInSession(currentMember.MemberId, trainingSession.TrainingSessionId))
+            {
+                _messageService.MemberAlreadyBookedMessage("You are already booked to this training session");
+                return;
+            }
+            else
+            {
+                Participation participation = new Participation
+                {
+                    MemberId = currentMember.MemberId,
+                    TrainingSessionId = trainingSession.TrainingSessionId
+                };
+                _participationController.AddParticipation(participation);
+            }
+            LoadParticipations();
+        }
+
+        [RelayCommand]
+        private void RemoveCurrentMemberFromParticipation()
+        {
+            IEnumerable<Participation> participations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+            Participation participation = participations.FirstOrDefault();
+            if (participation != null)
+            {
+                _participationController.RemoveParticipation(participation);
+                LoadParticipations();
+            }
+            else
+            {
+                _messageService.MemberNotBookedMessage("You are not booked to this training session");
+            }
+        }
+
+        [RelayCommand]
+        private void NavigateToTrainingSession()
+        {
+            _navigationService.NavigateToTrainingSession();
+            _windowService.CloseWindow(); // Denna kod fungerar inte! #HELPNEEDED
+        }
+    }
+}

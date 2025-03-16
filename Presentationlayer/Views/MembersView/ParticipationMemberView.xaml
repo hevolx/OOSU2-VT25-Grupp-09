@@ -11,20 +11,68 @@
     WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="0.7*"/>
+            <ColumnDefinition Width="0.3*"/>
         </Grid.ColumnDefinitions>
 
         <!-- #region "DataGrid to display the training sessions" -->
-        <DataGrid x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
+        <DataGrid Grid.Column="0" 
+                  x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
                   Height="435" VerticalAlignment="Top" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Email" Binding="{Binding Member.Email}" Width="*" IsReadOnly="True"/>
-                <DataGridTextColumn Header="Phonenumber" Binding="{Binding Member.PhoneNumber}" Width="*" IsReadOnly="True"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--#endregion-->
-        
+
+        <StackPanel Grid.Column="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0"
+                        Name="Back" 
+                        Content="&#11013;" 
+                        FontSize="15px"
+                        Margin="5" Width="30" Height="30"/>
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Column="1" Grid.Row="0"
+                               Text="Träningspassnamn" 
+                               FontSize="16" TextAlignment="Center" FontWeight="Bold"
+                               Width="auto" Height="30px" Margin="0,5,30,0"/>
+                    <TextBlock Grid.Column="1" Grid.Row="1"
+                               Text="2023/11/02"
+                               FontSize="16" TextAlignment="Center" FontWeight="Bold"
+                               Width="auto" Height="auto" Margin="0,0,30,0"/>
+                </Grid>
+            </Grid>
+            
+            <Rectangle Grid.Row="1"
+                        Fill="Black" 
+                        Height="1" Width="280px" Margin="0,5,0,0"/>
+            <TextBlock Text="Detta pass innehåller massor utav roliga aktiviteter som styrker din överkropp" 
+                        Name="InfoSession"
+                        TextWrapping="Wrap"
+                        Width="180px" Height="auto" Margin="0,5,0,0"/>
+            <Rectangle Fill="Black" 
+                        Height="1" Width="280px" Margin="0,5,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical"
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center" 
+            Grid.Column="1">
+            <Button Name="AddParticipant" 
+                    Content="Book trainingsession" 
+                    Margin="5" Width="150" Height="50"/>
+            <Button Name="RemoveParticipant"         
+                    Content="Unbook trainingsession" 
+                    Margin="5" Width="150" Height="50"/>
+            
+        </StackPanel>
     </Grid>
 </Window>

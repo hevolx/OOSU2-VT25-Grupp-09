@@ -1,4 +1,6 @@
-﻿using MemberPresentationLayer.View;
+﻿using Entities.Model;
+using MemberPresentationLayer.View;
+using MemberPresentationLayer.ViewModel;
 
 namespace MemberPresentationLayer.Services
 {
@@ -13,6 +15,13 @@ namespace MemberPresentationLayer.Services
         {
             ListTrainingSessionView listTrainingSessionView = new ListTrainingSessionView();
             listTrainingSessionView.ShowDialog();
+        }
+
+        public void NavigateToSpecificTrainingSession(TrainingSession trainingSession)
+        {
+            ParticipationViewModel.CurrentTrainingSession = trainingSession;
+            ParticipationView participationView = new ParticipationView();
+            participationView.ShowDialog();
         }
     }
 }

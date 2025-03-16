@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
+using MemberPresentationLayer.Services;
 using System.Collections.ObjectModel;
 
 namespace MemberPresentationLayer.ViewModel
@@ -11,6 +12,7 @@ namespace MemberPresentationLayer.ViewModel
     /// </summary>
     public partial class ListTrainingSessionViewModel : ViewModelBase
     {
+        private readonly INavigationService _navigationService;
         private readonly TrainingSessionController _trainingSessionController;
         private readonly CoachController _coachController;
 
@@ -21,10 +23,17 @@ namespace MemberPresentationLayer.ViewModel
         private ObservableCollection<TrainingSession> trainingSessions;
 
         /// <summary>
+        /// The selected training session.
+        /// </summary>
+        [ObservableProperty]
+        private TrainingSession selectedTrainingSession;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ListTrainingSessionViewModel"/> class.
         /// </summary>
         public ListTrainingSessionViewModel()
         {
+            _navigationService = new NavigationService();
             _trainingSessionController = new TrainingSessionController();
             _coachController = new CoachController();
             TrainingSessions = new ObservableCollection<TrainingSession>(); // Initialize empty
@@ -34,7 +43,6 @@ namespace MemberPresentationLayer.ViewModel
         /// <summary>
         /// Loads the training sessions from the controller.
         /// </summary>
-        [RelayCommand]
         private void LoadTrainingSessions()
         {
             IEnumerable<TrainingSession> trainingSessions = _trainingSessionController.GetAllTrainingSessions();
@@ -45,18 +53,12 @@ namespace MemberPresentationLayer.ViewModel
         }
 
         [RelayCommand]
-        private void DoubleClickTrainingSession()
+        private void NavigateToSpecificTrainingSession()
         {
-            throw new NotImplementedException();
+            if (SelectedTrainingSession != null)
+            {
+                _navigationService.NavigateToSpecificTrainingSession(SelectedTrainingSession);
+            }
         }
-        //private void TrainingSessionsDataGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        //{
-        //    if (ListUpcomingTrainingsessionsDataGrid.SelectedItem is TrainingSession selectedTrainingSession)
-        //    {
-        //        // Create and show the new dialog
-        //        ParticipationMemberView participationMemberView = new ParticipationMemberView(selectedTrainingSession);
-        //        participationMemberView.ShowDialog();
-        //    }
-        //}
     }
 }

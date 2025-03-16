@@ -10,6 +10,7 @@
     <Window.DataContext>
         <viewmodels:ListTrainingSessionViewModel/>
     </Window.DataContext>
+    
     <Window.Resources>
         <Style TargetType="DataGridRow">
             <Setter Property="ToolTip" Value="Double click to see the participants"/>
@@ -17,14 +18,19 @@
         </Style>
     </Window.Resources>
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="0.9*"/>
-            <RowDefinition Height="0.1*"/>
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.85*"/>
+            <ColumnDefinition Width="0.15*"/>
+        </Grid.ColumnDefinitions>
 
         <!-- #region "DataGrid to display the training sessions" -->
-        <DataGrid x:Name="ListTrainingSessionDataGrid" AutoGenerateColumns="False"
-        Height="435" VerticalAlignment="Top" ItemsSource="{Binding TrainingSessions}" IsReadOnly="True" >
+        <DataGrid x:Name="ListTrainingSessionDataGrid" 
+                  AutoGenerateColumns="False"
+                  Height="435" 
+                  VerticalAlignment="Top" 
+                  ItemsSource="{Binding TrainingSessions}" 
+                  SelectedItem="{Binding SelectedTrainingSession}" 
+                  IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Activity" Binding="{Binding ActivityName}" Width="*"/>
                 <DataGridTextColumn Header="Date" Binding="{Binding StartDate}" Width="*"/>
@@ -35,5 +41,12 @@
             
         </DataGrid>
         <!--#endregion-->
+
+        <StackPanel Grid.Column="1">
+            <ComboBox Width="100px" Height="30px" Margin="0,5,0,0"/>
+            <Button Content="View trainingpass" 
+                    Width="100px" Height="30px" Margin="0,5,0,0" 
+                    Command="{Binding NavigateToSpecificTrainingSessionCommand}"/>
+        </StackPanel>
     </Grid>
 </Window>

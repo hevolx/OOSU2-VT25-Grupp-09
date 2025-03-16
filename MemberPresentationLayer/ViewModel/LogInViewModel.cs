@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using Entities.Model.Entities.Model;
 using MemberPresentationLayer.Services;
-using System.Windows;
 
 
 namespace MemberPresentationLayer.ViewModel
@@ -21,18 +20,18 @@ namespace MemberPresentationLayer.ViewModel
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
 
+        [ObservableProperty]
+        private string userName = string.Empty;
+
+        [ObservableProperty]
+        private string password = string.Empty;
+
         public LogInViewModel()
         {
             _logInController = new LogInController();
             _navigationService = new NavigationService();
             _messageService = new MessageService();
         }
-
-        [ObservableProperty]
-        private string userName = string.Empty;
-
-        [ObservableProperty]
-        private string password = string.Empty;
 
         [RelayCommand]
         private void LogIn()
@@ -44,7 +43,7 @@ namespace MemberPresentationLayer.ViewModel
                 // Set the user in SessionManager
                 SessionManager.Instance.CurrentUser = member;
                 _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
-                
+
                 // Navigera vidare här om nödvändigt
                 _navigationService.NavigateToMemberMeny();
 
