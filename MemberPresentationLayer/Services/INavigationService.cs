@@ -1,6 +1,6 @@
 ﻿using Entities.Model;
 
-namespace MemberPresentationLayer.Services
+namespace MemberPresentation.Services
 {
     public interface INavigationService
     {

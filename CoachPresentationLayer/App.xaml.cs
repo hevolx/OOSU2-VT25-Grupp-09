@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace Presentationlayer
+namespace CoachPresentation
 {
     /// <summary>
     /// Interaction logic for App.xaml

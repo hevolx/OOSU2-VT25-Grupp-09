@@ -1,8 +1,9 @@
 ﻿using Businesslayer;
 using Entities.Model;
+using PresentationLayer.Services;
 using System.Windows;
 
-namespace Presentationlayer.Views.MembersView
+namespace CoachPresentation.View.MembersView
 {
     /// <summary>
     /// Interaction logic for EquipmentLoanView.xaml
@@ -13,7 +14,7 @@ namespace Presentationlayer.Views.MembersView
         private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
         //Lagrar den inloggade medlemmen som ska låna utrustningen
-        private Member member; 
+        private Member member;
         public EquipmentLoanView(Member currentMember)
         {
             InitializeComponent();
@@ -56,7 +57,7 @@ namespace Presentationlayer.Views.MembersView
         #region "Remove equipment loan"
         private void RemoveEquipmentLoan_Click(object sender, RoutedEventArgs e)
         {
-            
+
             if (EquipmentLoanDataGrid.SelectedItem is EquipmentLoan selectedEquipmentLoan)
             {
                 _dataLoaderService.AddOrUpdateOrRemove(selectedEquipmentLoan, false, 1);

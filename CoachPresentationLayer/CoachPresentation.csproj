@@ -5,7 +5,8 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
+	 <RootNamespace>PresentationLayer</RootNamespace>
+	 <UseWPF>true</UseWPF>
   </PropertyGroup>
 
   <ItemGroup>
@@ -34,6 +35,10 @@
     <Page Update="Views\LogInView.xaml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Page>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="ViewModel\" />
   </ItemGroup>
 
 </Project>

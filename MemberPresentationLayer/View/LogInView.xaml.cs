@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace MemberPresentationLayer.View
+namespace MemberPresentation.View
 {
     /// <summary>
     /// Interaction logic for LogInView.xaml

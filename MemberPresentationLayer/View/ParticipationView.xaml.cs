@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace MemberPresentationLayer.View
+namespace MemberPresentation.View
 {
     /// <summary>
     /// Vy för att se vilka medlemmar som deltar i ett träningspass

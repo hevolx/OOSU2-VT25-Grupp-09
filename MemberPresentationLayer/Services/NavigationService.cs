@@ -1,8 +1,8 @@
 ﻿using Entities.Model;
-using MemberPresentationLayer.View;
-using MemberPresentationLayer.ViewModel;
+using MemberPresentation.View;
+using MemberPresentation.ViewModel;
 
-namespace MemberPresentationLayer.Services
+namespace MemberPresentation.Services
 {
     public class NavigationService : INavigationService
     {

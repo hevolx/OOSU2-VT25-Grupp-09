@@ -1,9 +1,9 @@
-﻿<Window x:Class="Presentationlayer.Views.LogInView"
+﻿<Window x:Class="CoachPresentation.View.LogInView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Presentationlayer.Views"
+        xmlns:local="clr-namespace:CoachPresentation.View"
         mc:Ignorable="d"
         Title="LogInView"
         Height="450" 
@@ -30,11 +30,10 @@
                 Margin="20,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
                 CornerRadius="8" Width="244">
             <StackPanel>
-                <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning:"/>
+                <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning: Coach"/>
                 <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
                 <Separator Height="2" Background="Black"/>
-                <TextBlock FontSize="13" Text="Coach:  johndoe  | test"/>
-                <TextBlock FontSize="13" Text="Member: alicej | password123"/>
+                <TextBlock FontSize="13" Text="johndoe        | test"/>
             </StackPanel>
         </Border>
 

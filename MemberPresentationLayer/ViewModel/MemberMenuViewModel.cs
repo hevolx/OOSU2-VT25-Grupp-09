@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using MemberPresentationLayer.Services;
+using MemberPresentation.Services;
 
-namespace MemberPresentationLayer.ViewModel
+namespace MemberPresentation.ViewModel
 {
     /// <summary>
     /// ViewModel for handling the login functionality.
@@ -13,7 +13,7 @@ namespace MemberPresentationLayer.ViewModel
 
         public MemberMenuViewModel()
         {
-            Member currentMember = SessionManager.Instance.CurrentUser as Member;
+            Member currentMember = SessionManagerService.Instance.CurrentUser as Member;
             _navigationService = new NavigationService();
 
         }

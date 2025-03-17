@@ -3,7 +3,7 @@ using Entities.Model;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Presentationlayer
+namespace CoachPresentation.Services
 {
     public class DataLoaderService
     {

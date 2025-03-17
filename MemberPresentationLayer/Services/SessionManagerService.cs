@@ -1,23 +1,23 @@
 ﻿using Entities.Model.Entities.Model;
 
-namespace MemberPresentationLayer
+namespace MemberPresentation.Services
 {
-    public class SessionManager
+    public class SessionManagerService
     {
         /// <summary>
         /// Singleton instance of the SessionManager.
         /// Lazy Initialization with Lazy<T>
         /// </summary>
-        private static readonly Lazy<SessionManager> _instance = new Lazy<SessionManager>(() => new SessionManager());
+        private static readonly Lazy<SessionManagerService> _instance = new Lazy<SessionManagerService>(() => new SessionManagerService());
         private User? _currentUser;
 
         // Private constructor to enforce Singleton
-        private SessionManager()
+        private SessionManagerService()
         {
             _currentUser = null;
         }
 
-        public static SessionManager Instance => _instance.Value;
+        public static SessionManagerService Instance => _instance.Value;
 
         public User? CurrentUser
         {

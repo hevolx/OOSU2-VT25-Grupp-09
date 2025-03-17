@@ -1,11 +1,9 @@
 ﻿using Businesslayer;
 using Entities.Model;
 using Entities.Model.Entities.Model;
-using Presentationlayer.Views.CoachesView;
-using Presentationlayer.Views.MembersView;
 using System.Windows;
 
-namespace Presentationlayer.Views
+namespace CoachPresentation.View
 {
     /// <summary>
     /// Interaction logic for LogInViewxaml.xaml
@@ -33,11 +31,6 @@ namespace Presentationlayer.Views
             {
                 CoachMenuView coachMenuView = new CoachMenuView(user as Coach);
                 coachMenuView.ShowDialog();
-            }
-            else if (user is Member)
-            {
-                MemberMenuView memberMenuView = new MemberMenuView(user as Member);
-                memberMenuView.ShowDialog();
             }
             else
             {

@@ -1,8 +1,8 @@
-﻿<Application x:Class="Presentationlayer.App"
+﻿<Application x:Class="CoachPresentation.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Presentationlayer"
-             StartupUri="Views/LogInView.xaml">
+             xmlns:local="clr-namespace:CoachPresentation"
+             StartupUri="View/LogInView.xaml">
     <Application.Resources>
          
     </Application.Resources>

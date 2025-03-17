@@ -1,7 +1,7 @@
 ﻿using Entities.Model;
 using System.Windows;
 
-namespace Presentationlayer.Views.CoachesView
+namespace CoachPresentation.View
 {
     /// <summary>
     /// Vy för coach meny

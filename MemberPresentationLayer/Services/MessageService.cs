@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace MemberPresentationLayer.Services
+namespace MemberPresentation.Services
 {
     public class MessageService : IMessageService
     {

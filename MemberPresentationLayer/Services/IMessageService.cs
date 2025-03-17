@@ -1,4 +1,4 @@
-﻿namespace MemberPresentationLayer.Services
+﻿namespace MemberPresentation.Services
 {
     public interface IMessageService
     {

@@ -1,8 +1,9 @@
 ﻿using Businesslayer;
 using Entities.Model;
+using PresentationLayer.Services;
 using System.Windows;
 
-namespace Presentationlayer.Views.CoachesView
+namespace CoachPresentation.View
 {
     /// <summary>
     /// Interaction logic for ViewMember.xaml

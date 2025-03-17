@@ -3,10 +3,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using Entities.Model.Entities.Model;
-using MemberPresentationLayer.Services;
+using MemberPresentation.Services;
 
-
-namespace MemberPresentationLayer.ViewModel
+namespace MemberPresentation.ViewModel
 {
     /// <summary>
     /// Hanterar logiken för inloggning och binder till vyn
@@ -41,7 +40,7 @@ namespace MemberPresentationLayer.ViewModel
             if (authenticatedUser != null && authenticatedUser is Member member)
             {
                 // Set the user in SessionManager
-                SessionManager.Instance.CurrentUser = member;
+                SessionManagerService.Instance.CurrentUser = member;
                 _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
 
                 // Navigera vidare här om nödvändigt

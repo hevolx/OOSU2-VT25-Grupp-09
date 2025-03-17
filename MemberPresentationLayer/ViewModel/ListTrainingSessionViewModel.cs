@@ -2,10 +2,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using MemberPresentationLayer.Services;
+using MemberPresentation.Services;
 using System.Collections.ObjectModel;
 
-namespace MemberPresentationLayer.ViewModel
+namespace MemberPresentation.ViewModel
 {
     /// <summary>
     /// ViewModel for listing training sessions.
@@ -43,7 +43,7 @@ namespace MemberPresentationLayer.ViewModel
             _navigationService = new NavigationService();
             _trainingSessionController = new TrainingSessionController();
             TrainingSessions = new ObservableCollection<TrainingSession>(); // Initialize empty
-            currentMember = SessionManager.Instance.CurrentUser as Member;
+            currentMember = SessionManagerService.Instance.CurrentUser as Member;
             SelectedFilter = "All training sessions";
             //LoadTrainingSessions();
         }

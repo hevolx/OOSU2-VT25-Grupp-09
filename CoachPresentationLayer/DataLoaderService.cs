@@ -3,7 +3,7 @@ using Entities.Model;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace MemberPresentationLayer
+namespace PresentationLayer.Services
 {
     public class DataLoaderService
     {
@@ -23,17 +23,6 @@ namespace MemberPresentationLayer
             _trainingSessionController = trainingSessionController;
             _participationController = participationController;
         }
-
-        public IEnumerable<T> LoadData<T>(Func<IEnumerable<T>> getData)
-        {
-            return getData();
-        }
-
-        public IEnumerable<T> LoadData<T>(Func<int, IEnumerable<T>> getData, int Id)
-        {
-            return getData(Id);
-        }
-
 
         /// <summary>
         /// Operation för att ladda in data i datagriden
@@ -217,6 +206,10 @@ namespace MemberPresentationLayer
                 }
             }
             #endregion
+            else
+            {
+                throw new InvalidOperationException("Unsupported entity type");
+            }
         }
     }
 }
