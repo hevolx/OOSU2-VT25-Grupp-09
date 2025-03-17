@@ -127,6 +127,7 @@ namespace MemberPresentationLayer.ViewModel
             {
                 _messageService.MemberNotBookedMessage("You are not booked to this training session");
             }
+            LoadParticipations();
         }
 
         [RelayCommand]

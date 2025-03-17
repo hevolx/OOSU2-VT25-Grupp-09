@@ -42,6 +42,8 @@ namespace Presentationlayer.Views.CoachesView
         private void AddEquipment_Click(object sender, RoutedEventArgs e)
         {
             string equipmentName = EquipmentNameTextBox.Text;
+            string category;
+            string equipmentCondition;
             int quantity;
             if (string.IsNullOrWhiteSpace(equipmentName))
             {
