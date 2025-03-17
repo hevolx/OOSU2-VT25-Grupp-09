@@ -19,6 +19,7 @@ namespace Datalayer.Repositories
         {
             return SportsystemContext.EquipmentLoans
                 .Include(el => el.Member) // Inkluderar Member
+                .Include(el => el.Equipment) // Inkluderar Equipment
                 .ToList();
         }
     }

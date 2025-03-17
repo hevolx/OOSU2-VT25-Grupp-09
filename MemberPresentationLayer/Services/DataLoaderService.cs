@@ -1,5 +1,6 @@
 using Businesslayer;
 using Entities.Model;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -24,16 +25,25 @@ namespace MemberPresentation.Services
             _participationController = participationController;
         }
 
-        public IEnumerable<T> LoadData<T>(Func<IEnumerable<T>> getData)
+        public ObservableCollection<T> LoadData<T>(Func<IEnumerable<T>> getData)
         {
-            return getData();
+            return new ObservableCollection<T>(getData());
         }
 
-        public IEnumerable<T> LoadData<T>(Func<int, IEnumerable<T>> getData, int Id)
+        public ObservableCollection<T> LoadData<T>(Func<int, IEnumerable<T>> getData, int Id)
         {
-            return getData(Id);
+            return new ObservableCollection<T>(getData(Id));
         }
 
+        public ObservableCollection<EquipmentLoan> GetAllEquipmentLoans()
+        {
+            return new ObservableCollection<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan());
+        }
+
+        public ObservableCollection<Equipment> GetAllEquipments()
+        {
+            return new ObservableCollection<Equipment>(_equipmentController.GetAllEquipment());
+        }
 
         /// <summary>
         /// Operation för att ladda in data i datagriden

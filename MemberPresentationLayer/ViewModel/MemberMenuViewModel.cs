@@ -23,5 +23,11 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.NavigateToTrainingSession();
         }
+
+        [RelayCommand]
+        private void NavigateToEquipmentLoan()
+        {
+            _navigationService.NavigateToEquipmentLoan();
+        }
     }
 }

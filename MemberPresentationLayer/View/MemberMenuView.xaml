@@ -39,7 +39,7 @@
                         Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
                         BorderThickness="0" Cursor="Hand"
                         Name="LoanEquipmentButton"
-                        Command="{Binding NavigateToTrainingSessionCommand}"/>
+                        Command="{Binding NavigateToEquipmentLoanCommand}"/>
             </StackPanel>
         </Border>
     </Grid>
