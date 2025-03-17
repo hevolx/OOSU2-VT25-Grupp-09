@@ -1,3 +1,6 @@
+# Weekly and daily standup
+## -> [Sprint meeting](https://github.com/hevolx/OOSU2-VT25-Grupp-09/wiki/Sprint-meeting)
+
 # Sportmanagement System
 Laboration in 
 [Objectoriented Programming 2](https://hb.instructure.com/courses/9315)
