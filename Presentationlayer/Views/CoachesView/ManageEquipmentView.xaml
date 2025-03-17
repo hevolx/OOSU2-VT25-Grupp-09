@@ -4,12 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Presentationlayer.Views.CoachesView" 
+        xmlns:viewmodels="clr-namespace:Presentationlayer.ViewModel"
         mc:Ignorable="d"
         Title="Manage Equipment" 
         Height="450" 
         Width="1000"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <viewmodels:ManageEquipmentViewModel/>
+    </Window.DataContext>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -17,7 +21,9 @@
         </Grid.ColumnDefinitions>
 
         <!-- DataGrid for Equipment -->
-        <DataGrid x:Name="EquipmentDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
+        <DataGrid ItemsSource="{Binding EquipmentList}" 
+                  SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
+                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Equipment Name" Binding="{Binding EquipmentName}" Width="*"/>
                 <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
@@ -53,24 +59,22 @@
                 <Label Content="Quantity*" Grid.Row="3" Grid.Column="0" FontWeight="Bold" Padding="5"/>
 
                 <!-- Inputs -->
-                <TextBox Name="EquipmentNameTextBox"
-                         Grid.Row="0" Grid.Column="1"
+                <TextBox Grid.Row="0" Grid.Column="1"
+                         Text="{Binding EquipmentName, UpdateSourceTrigger=PropertyChanged}"
                          Width="200" Height="25" VerticalContentAlignment="Center"/>
 
-                <ComboBox Name="CategoryComboBox"
-                          Grid.Row="1" Grid.Column="1"
-                          Width="200" Height="25"
+                <ComboBox Grid.Row="1" Grid.Column="1"
                           ItemsSource="{Binding Categories}"
-                          SelectedItem="{Binding SelectedItem.Category, Mode=TwoWay}"/>
+                          SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                          Width="200" Height="25"/>
 
-                <ComboBox Name="ConditionComboBox"
-                          Grid.Row="2" Grid.Column="1"
-                          Width="200" Height="25"
-                          ItemsSource="{Binding EquipmentCondition}"
-                          SelectedItem="{Binding SelectedItem.EquipmentCondition, Mode=TwoWay}"/>
+                <ComboBox Grid.Row="2" Grid.Column="1"
+                          ItemsSource="{Binding EquipmentConditions}"
+                          SelectedItem="{Binding SelectedCondition, Mode=TwoWay}"
+                          Width="200" Height="25"/>
 
-                <TextBox Name="QuantityTextBox"
-                         Grid.Row="3" Grid.Column="1"
+                <TextBox Grid.Row="3" Grid.Column="1"
+                         Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
                          Width="200" Height="25"
                          VerticalContentAlignment="Center"/>
             </Grid>
@@ -87,33 +91,27 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <Label Content="Filter reports" Margin="0,5,0,0"/>
+                </StackPanel>
+
                 <StackPanel Grid.Column="1">
-                    <ComboBox Name="FilterReportEquipmentComboBox"
-                              Grid.Row="0"
-                              Width="120" Height="35"
-                              ItemsSource="{Binding EquipmentCondition}"
-                              SelectedItem="{Binding SelectedItem.EquipmentCondition, Mode=OneWay}"
-                              SelectionChanged="FilterReportEquipmentComboBox_SelectionChanged"/>       
-                    <Button Name="AddEquipment" Content="Add"
-                            Grid.Row="1"
+                    <ComboBox ItemsSource="{Binding ViewReports}"
+                              SelectedItem="{Binding SelectedFilter, Mode=TwoWay}"
+                              Width="120" Height="35"/>
+                    <Button Content="Add"
                             Width="120" Height="35" Background="DarkOliveGreen" Foreground="White"
                             FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                            Click="AddEquipment_Click" Margin="5"/>
-
-                    <Button Name="RemoveEquipment" Content="Remove"
-                            Grid.Row="2"
+                            Command="{Binding AddEquipmentCommand}" Margin="5"/>
+                    <Button Content="Remove"
                             Width="120" Height="35" Background="Gray" Foreground="White"
                             FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                            Click="RemoveEquipment_Click" Margin="5"/>
-
-                    <Button Name="UpdateEquipment" Content="Update"
-                            Grid.Row="3"
+                            Command="{Binding RemoveEquipmentCommand}" Margin="5"/>
+                    <Button Content="Update"
                             Width="120" Height="35" Background="SteelBlue" Foreground="White"
                             FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                            Click="UpdateEquipment_Click" Margin="5"/>
-                </StackPanel>
-                <StackPanel Grid.Column="0">
-                    <Label Content="Filter reports" Margin="0,5,0,0" />
+                            Command="{Binding UpdateEquipmentCommand}" Margin="5"/>
                 </StackPanel>
             </Grid>
         </Grid>

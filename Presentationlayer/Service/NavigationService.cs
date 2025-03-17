@@ -1,0 +1,36 @@
+﻿using Presentationlayer.Views.CoachesView;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Presentationlayer.Service
+{
+    public class NavigationService : INavigationService
+    {
+        public void NavigateToEquipment()
+        {
+            ManageEquipmentView equipmentView = new ManageEquipmentView();
+            equipmentView.Show();
+        }
+
+        public void NavigateToMembers()
+        {
+            ManageMemberView memberView = new ManageMemberView();
+            memberView.Show();
+        }
+
+        public void NavigateToTrainingSessions()
+        {
+            ManageTrainingSessionsView trainingView = new ManageTrainingSessionsView();
+            trainingView.ShowDialog();
+        }
+
+        public void NavigateToCoachMenu()
+        {
+            CoachMenuView coachMenuView = new CoachMenuView();
+            coachMenuView.Show();
+        }
+    }
+}
