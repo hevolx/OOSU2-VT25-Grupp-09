@@ -12,5 +12,6 @@ namespace Presentationlayer.Service
         void NavigateToMembers();
         void NavigateToTrainingSessions();
         void NavigateToCoachMenu(); 
+        void NavigateToParticipations();
     }
 }

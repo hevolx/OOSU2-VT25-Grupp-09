@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:Presentationlayer.ViewModel"
         xmlns:local="clr-namespace:Presentationlayer.Views.CoachesView" 
         mc:Ignorable="d"
         Title="Manage Member" 
@@ -10,14 +11,19 @@
         Width="1000"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <viewmodels:ManageMemberViewModel/>
+    </Window.DataContext>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- #region "DataGrid to display the members" -->
-        <DataGrid x:Name="MemberDataGrid" AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
+        <!-- DataGrid to display the members -->
+        <DataGrid ItemsSource="{Binding MemberList}" 
+                  SelectedItem="{Binding SelectedMember, Mode=TwoWay}"
+                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
                 <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
@@ -29,7 +35,7 @@
                 <DataGridCheckBoxColumn Header="Payment status" Binding="{Binding PaymentStatus}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
-        <!--#endregion-->
+
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"/>
@@ -41,7 +47,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center"  Width="auto">
+                <StackPanel Orientation="Vertical" Grid.Column="1" HorizontalAlignment="Center" Width="auto">
                     <Label Content="First name*"/>
                     <Label Content="Last name*"/>
                     <Label Content="Username*"/>
@@ -53,45 +59,28 @@
                     <Label Content="Paying member"/>
                 </StackPanel>
 
-                <StackPanel Orientation="Vertical" 
-                            Grid.Column="0" 
-                            HorizontalAlignment="Right" 
-                            Width="auto">
-                    <TextBox Name="FirstNameTextBox" 
-                             Width="120" Height="25" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.FirstName, Mode=OneWay}"/>
-                    <TextBox Name="LastNameTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.LastName, Mode=OneWay}"/>
-                    <TextBox Name="UserNameTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.UserName, Mode=OneWay}"/>
-                    <PasswordBox Name="PasswordTextBox" 
+                <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right" Width="auto">
+                    <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" VerticalContentAlignment="Center"/>
+                    <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" Margin="0,1,0,0" VerticalContentAlignment="Center"/>
+                    <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" Margin="0,1,0,0" VerticalContentAlignment="Center"/>
+                    <PasswordBox x:Name="PasswordBox" 
+                                 PasswordChanged="PasswordBox_PasswordChanged"
                                  Width="120" Height="25" Margin="0,1,0,0"/>
-                    <DatePicker Name="DateOfBirthDatePicker" 
-                                Width="120" Height="25" Margin="0,1,0,0" 
-                                Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.DateOfBirth, Mode=OneWay}"/>
-                    <TextBox Name="PhoneNumberTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0" 
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PhoneNumber, Mode=OneWay}"/>
-                    <TextBox Name="EmailTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0"
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>
-                    <TextBox Name="WeightTextBox" 
-                             Width="120" Height="25" Margin="0,1,0,0"
-                             VerticalContentAlignment="Center" 
-                             Text="{Binding ElementName=MemberDataGrid, Path=SelectedItem.Email, Mode=OneWay}"/>
+                    <DatePicker SelectedDate="{Binding DateOfBirth, Mode=TwoWay}" 
+                                Width="120" Height="25" Margin="0,1,0,0"/>
+                    <TextBox Text="{Binding PhoneNumber, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" Margin="0,1,0,0" VerticalContentAlignment="Center"/>
+                    <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" Margin="0,1,0,0" VerticalContentAlignment="Center"/>
+                    <TextBox Text="{Binding Weight, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="120" Height="25" Margin="0,1,0,0" VerticalContentAlignment="Center"/>
                     <Grid>
                         <Rectangle Width="120" Height="25" Stroke="#abadb3" Margin="0,1,0,0" StrokeThickness="0.9" Fill="White"/>
-                        <CheckBox Name="PaymentStatusCheckBox"
-                                  Margin="0,6,0,0"
-                                  HorizontalAlignment="Center"
-                                  IsChecked="{Binding ElementName=MemberDataGrid, Path=SelectedItem.PaymentStatus, Mode=OneWay}"/>
+                        <CheckBox IsChecked="{Binding PaymentStatus, Mode=TwoWay}" 
+                                  Margin="0,6,0,0" HorizontalAlignment="Center"/>
                     </Grid>
                 </StackPanel>
             </Grid>
@@ -99,17 +88,13 @@
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
                         Grid.Row="1">
-                <Button Name="AddMember" Content="Add" 
-                        Click="AddMember_Click" 
+                <Button Content="Add" Command="{Binding AddMemberCommand}" 
                         Margin="5" Width="100" Height="30"/>
-                <Button Name="RemoveMember" Content="Remove" 
-                        Click="RemoveMember_Click"  
+                <Button Content="Remove" Command="{Binding RemoveMemberCommand}" 
                         Margin="5" Width="100" Height="30"/>
-                <Button Name="UpdateMember" Content="Update" 
-                        Click="UpdateMember_Click"  
+                <Button Content="Update" Command="{Binding UpdateMemberCommand}" 
                         Margin="5" Width="100" Height="30"/>
-                <Button Name="ViewActiveMembers" Content="Active" 
-                        Click="ActiveMembers_Click"  
+                <Button Content="Active" Command="{Binding ViewActiveMembersCommand}" 
                         Margin="5" Width="100" Height="30"/>
             </StackPanel>
         </Grid>

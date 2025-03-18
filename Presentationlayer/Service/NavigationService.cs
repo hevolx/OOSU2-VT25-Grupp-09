@@ -32,5 +32,11 @@ namespace Presentationlayer.Service
             CoachMenuView coachMenuView = new CoachMenuView();
             coachMenuView.Show();
         }
+
+        public void NavigateToParticipations()
+        {
+            //ParticipationView participationView = new ParticipationView();
+            //participationView.Show();
+        }
     }
 }
