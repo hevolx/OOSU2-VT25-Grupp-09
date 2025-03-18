@@ -31,6 +31,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -58,9 +59,24 @@
                     Width="250" Height="60" FontSize="16"
                     Background="DarkSlateGray" Foreground="White"
                     FontWeight="Bold" Cursor="Hand"
-                    Margin="135,10,155,10"
-                    Command="{Binding NavigateToTrainingSessionsCommand}"
-                    Grid.ColumnSpan="2"/>
+                    Margin="10"
+                    Command="{Binding NavigateToTrainingSessionsCommand}"/>
+
+            <Button Content="Add Random Coach"
+                    Grid.Row="1" Grid.Column="1"
+                    Width="250" Height="60" FontSize="16"
+                    Background="DarkGoldenrod" Foreground="White"
+                    FontWeight="Bold" Cursor="Hand"
+                    Margin="10"
+                    Command="{Binding AddRandomCoachAsyncCommand}"/>
+
+            <Button Content="Add Random Member"
+                    Grid.Row="2" Grid.Column="0"
+                    Width="250" Height="60" FontSize="16"
+                    Background="DarkCyan" Foreground="White"
+                    FontWeight="Bold" Cursor="Hand"
+                    Margin="10"
+                    Command="{Binding AddRandomMemberAsyncCommand}"/>
         </Grid>
     </Grid>
 </Window>

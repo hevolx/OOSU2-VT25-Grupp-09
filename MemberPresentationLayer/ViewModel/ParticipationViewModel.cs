@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
+using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
@@ -31,6 +32,9 @@ namespace MemberPresentation.ViewModel
         [ObservableProperty]
         private int calories;
 
+        [ObservableProperty]
+        private BitmapImage coachImageSource;
+
         public ParticipationViewModel()
         {
             trainingSession = CurrentTrainingSession;
@@ -51,6 +55,7 @@ namespace MemberPresentation.ViewModel
             //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
 
             LoadParticipations();
+            LoadCoachImage();
         }
 
         public string ActivityName => trainingSession.ActivityName;
@@ -135,6 +140,14 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.NavigateToTrainingSession();
             _windowService.CloseWindow(); // Denna kod fungerar inte! #HELPNEEDED
+        }
+
+        private void LoadCoachImage()
+        {
+            if (trainingSession.Coach.UserPicture != null)
+            {
+                CoachImageSource = new BitmapImage(new Uri(trainingSession.Coach.UserPicture));
+            }
         }
     }
 }

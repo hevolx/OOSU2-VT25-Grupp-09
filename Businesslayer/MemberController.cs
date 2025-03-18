@@ -1,4 +1,5 @@
-﻿using Datalayer;
+﻿using Businesslayer.Services;
+using Datalayer;
 using Entities.Model;
 
 namespace Businesslayer
@@ -7,6 +8,7 @@ namespace Businesslayer
     {
         // En instans av IUnitOfWork skapas för att nå data
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ApiService _apiService;
 
         /// <summary>
         /// Konstruktor som instansierar UnitOfWork via dependency injection, [detta stämmer inte!!!]
@@ -14,6 +16,7 @@ namespace Businesslayer
         public MemberController()
         {
             _unitOfWork = new UnitOfWork();
+            _apiService = new ApiService();
         }
 
         /// <summary>
