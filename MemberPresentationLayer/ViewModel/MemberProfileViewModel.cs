@@ -30,6 +30,15 @@ namespace MemberPresentation.ViewModel
         [ObservableProperty]
         private int calories;
 
+        [ObservableProperty]
+        private int dailyCalories;
+
+        [ObservableProperty]
+        private int weeklyCalories;
+
+        [ObservableProperty]
+        private int monthlyCalories;
+
         public MemberProfileViewModel()
         {
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
@@ -43,11 +52,11 @@ namespace MemberPresentation.ViewModel
 
             Participations = new ObservableCollection<Participation>();
 
-
             // Ladda deltagare för den valda träningssessionen
             // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
             //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
 
+            LoadCalorieData();
         }
 
         public string FullName => currentMember.FullName;
@@ -74,6 +83,45 @@ namespace MemberPresentation.ViewModel
         //    {
         //        Calories = currentMemberParticipation.Calories;
         //    }
+        //}
+
+        private void LoadCalorieData()
+        {
+            // IEnumerable<Participation>
+            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+
+            // Calculate daily calories
+            DailyCalories = allParticipations
+                .Where(p => p.TrainingSession.StartDate == DateOnly.FromDateTime(DateTime.Today))
+                .Sum(p => p.Calories);
+
+            // Calculate weekly calories 
+            DateOnly startOfWeek = DateOnly.FromDateTime(DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek));
+            WeeklyCalories = allParticipations
+                .Where(p => p.TrainingSession.StartDate >= startOfWeek)
+                .Sum(p => p.Calories);
+
+            // Calculate monthly calories
+            DateOnly startOfMonth = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1);
+            MonthlyCalories = allParticipations
+                .Where(p => p.TrainingSession.StartDate >= startOfMonth)
+                .Sum(p => p.Calories);
+        }
+
+        //public void UpdatePlots()
+        //{
+        //    var allParticipations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+
+        //    // Update daily plot
+        //    var dailyData = allParticipations
+        //        .Where(p => p.TrainingSession.StartDate == DateOnly.FromDateTime(DateTime.Today))
+        //        .GroupBy(p => p.TrainingSession.StartTime.Hour)
+        //        .OrderBy(g => g.Key)
+        //        .Select(g => new { Hour = g.Key, Calories = g.Sum(p => p.Calories) })
+        //        .ToList();
+
+        //    // Similar updates for weekly and monthly plots...
+        //    // Implementation depends on how you want to visualize the data
         //}
     }
 }
