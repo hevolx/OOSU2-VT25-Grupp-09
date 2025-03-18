@@ -7,6 +7,7 @@ namespace MemberPresentation.Services
         void NavigateToMemberMeny();
         void NavigateToTrainingSession();
         void NavigateToEquipmentLoan();
+        void NavigateToMemberProfile();
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
     }
 }

@@ -21,6 +21,11 @@ namespace MemberPresentation.Services
             EquipmentLoanView equipmentLoanView = new EquipmentLoanView();
             equipmentLoanView.ShowDialog();
         }
+        public void NavigateToMemberProfile()
+        {
+            MemberProfileView memberProfileView = new MemberProfileView();
+            memberProfileView.ShowDialog();
+        }
         public void NavigateToSpecificTrainingSession(TrainingSession trainingSession)
         {
             ParticipationViewModel.CurrentTrainingSession = trainingSession;

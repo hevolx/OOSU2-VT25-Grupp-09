@@ -22,14 +22,14 @@
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
         <!-- Menu Options -->
-        <Border Grid.Row="1" Background="White" Padding="20"
-                Width="400" HorizontalAlignment="Center" VerticalAlignment="Center"
+        <Border Grid.Row="1" Background="White" Padding="20" Height="200px"
+                Width="350" HorizontalAlignment="Center" VerticalAlignment="Center"
                 BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
 
                 <!-- Upcoming Training Session Button -->
                 <Button Content="List Upcoming Training Sessions" Width="300" Height="50" Margin="0,0,0,2"
-                        Background="DarkOliveGreen" Foreground="White" FontSize="16" FontWeight="Bold"
+                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
                         BorderThickness="0" Cursor="Hand"
                         x:Name="UpcommingTrainingSessionButton"
                         Command="{Binding NavigateToTrainingSessionCommand}"/>
@@ -40,6 +40,12 @@
                         BorderThickness="0" Cursor="Hand"
                         Name="LoanEquipmentButton"
                         Command="{Binding NavigateToEquipmentLoanCommand}"/>
+                <!-- Member Profile Button-->
+                <Button Content="Member Profile" Width="300" Height="50" Margin="0,2,0,0"
+                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
+                        BorderThickness="0" Cursor="Hand"
+                        Name="MemberProfileButton"
+                        Command="{Binding NavigateToMemberProfileCommand}"/>
             </StackPanel>
         </Border>
     </Grid>
