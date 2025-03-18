@@ -9,5 +9,6 @@ namespace MemberPresentation.Services
         void NavigateToEquipmentLoan();
         void NavigateToMemberProfile();
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
+        void ViewTrainingHistory();
     }
 }

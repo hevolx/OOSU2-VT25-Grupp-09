@@ -1,5 +1,6 @@
 ﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
@@ -75,5 +76,11 @@ namespace MemberPresentation.ViewModel
         //        Calories = currentMemberParticipation.Calories;
         //    }
         //}
+
+        [RelayCommand]
+        private void ViewTrainingHistory()
+        {
+          _navigationService.ViewTrainingHistory();
+        }
     }
 }

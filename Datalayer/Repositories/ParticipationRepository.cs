@@ -47,5 +47,16 @@ namespace Datalayer.Repositories
             return SportsystemContext.Participations
                 .Any(p => p.MemberId == memberId && p.TrainingSessionId == trainingSessionId);
         }
+        public IEnumerable<Participation> GetPastParticipationsByMemberId(int memberId)
+        {
+            var now = DateTime.Now;
+            return SportsystemContext.Participations
+                .Include(p => p.TrainingSession) // Säkerställer att TrainingSession laddas
+                .Where(p => p.MemberId == memberId && p.TrainingSession != null)
+                .Where(p => p.TrainingSession.StartDate.ToDateTime(p.TrainingSession.StartTime) <= now)
+                .OrderByDescending(p => p.TrainingSession.StartDate)
+                .ThenByDescending(p => p.TrainingSession.StartTime)
+                .ToList();
+        }
     }
 }
