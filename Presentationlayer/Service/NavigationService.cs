@@ -35,8 +35,8 @@ namespace Presentationlayer.Service
 
         public void NavigateToParticipations()
         {
-            //ParticipationView participationView = new ParticipationView();
-            //participationView.Show();
+            ParticipationView participationView = new ParticipationView();
+            participationView.Show();
         }
     }
 }

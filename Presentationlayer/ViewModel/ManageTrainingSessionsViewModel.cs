@@ -160,8 +160,11 @@ namespace Presentationlayer.ViewModel
                 return;
             }
 
-            //Fixa
-            //_navigationService.NavigateToParticipants();
+            else
+            {
+                _navigationService.NavigateToParticipations();
+            }
+                
         }
 
         private bool ValidateInput()
