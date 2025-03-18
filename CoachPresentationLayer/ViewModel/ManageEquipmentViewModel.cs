@@ -1,17 +1,11 @@
 ﻿using Businesslayer;
+using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using Presentationlayer.Service;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 
-namespace Presentationlayer.ViewModel
+namespace CoachPresentation.ViewModel
 {
     public partial class ManageEquipmentViewModel : ViewModelBase
     {
@@ -53,7 +47,7 @@ namespace Presentationlayer.ViewModel
             _messageService = new MessageService();
             SelectedFilter = "Alla";
             // Ladda initial data
-            
+
         }
         partial void OnSelectedFilterChanged(string value)
         {
@@ -158,7 +152,7 @@ namespace Presentationlayer.ViewModel
 
             _dataLoaderService.AddOrUpdateOrRemove(SelectedEquipment, false, 1);
             LoadEquipment();
-        }      
+        }
 
         private bool ValidateInput()
         {

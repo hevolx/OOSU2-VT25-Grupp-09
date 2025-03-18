@@ -1,16 +1,11 @@
 ﻿using Businesslayer;
+using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using Entities.Model.Entities.Model;
-using Presentationlayer.Service;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Presentationlayer.ViewModel
+namespace CoachPresentation.ViewModel
 {
     public partial class LogInViewModel : ViewModelBase
     {

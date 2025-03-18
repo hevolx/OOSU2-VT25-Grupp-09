@@ -1,16 +1,11 @@
 ﻿using Businesslayer;
+using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using Presentationlayer.Service;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Presentationlayer.ViewModel
+namespace CoachPresentation.ViewModel
 {
     public partial class ParticipationViewModel : ViewModelBase
     {
@@ -78,7 +73,7 @@ namespace Presentationlayer.ViewModel
         private void AddParticipant()
         {
 
-            
+
             if (SelectedMember == null)
             {
                 _messageService.ShowErrorMessage("Please select a participant to add.");
@@ -112,7 +107,7 @@ namespace Presentationlayer.ViewModel
             {
                 _messageService.ShowErrorMessage($"Error adding participant: {ex.Message}");
             }
-            
+
         }
 
         [RelayCommand]

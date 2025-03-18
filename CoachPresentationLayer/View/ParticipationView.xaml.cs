@@ -1,7 +1,4 @@
-﻿using Businesslayer;
-using Entities.Model;
-using PresentationLayer.Services;
-using System.Windows;
+﻿using System.Windows;
 
 namespace CoachPresentation.View
 {
@@ -10,13 +7,9 @@ namespace CoachPresentation.View
     /// </summary>
     public partial class ParticipationView : Window
     {
-        
         public ParticipationView()
         {
             InitializeComponent();
-            
         }
-
-        
     }
 }

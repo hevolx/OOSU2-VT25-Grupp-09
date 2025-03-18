@@ -1,18 +1,13 @@
 ﻿using Entities.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Presentationlayer.Service
+namespace CoachPresentation.Services
 {
     public interface INavigationService
     {
         void NavigateToEquipment();
         void NavigateToMembers();
         void NavigateToTrainingSessions();
-        void NavigateToCoachMenu(); 
+        void NavigateToCoachMenu();
         void NavigateToParticipations(TrainingSession trainingSession);
     }
 }

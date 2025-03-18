@@ -1,14 +1,9 @@
-﻿using Entities.Model;
-using Presentationlayer.ViewModel;
-using Presentationlayer.Views.CoachesView;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CoachPresentation.View;
+using CoachPresentation.ViewModel;
+using Entities.Model;
 using System.Windows;
 
-namespace Presentationlayer.Service
+namespace CoachPresentation.Services
 {
     public class NavigationService : INavigationService
     {

@@ -1,20 +1,11 @@
 ﻿using Businesslayer;
+using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using Presentationlayer.Service;
-using Presentationlayer.Views.CoachesView;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Media.Media3D;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace Presentationlayer.ViewModel
+namespace CoachPresentation.ViewModel
 {
     public partial class ManageMemberViewModel : ViewModelBase
     {
@@ -217,7 +208,7 @@ namespace Presentationlayer.ViewModel
                 Weight = value.Weight.ToString();
                 PaymentStatus = value.PaymentStatus;
 
-                
+
             }
         }
     }

@@ -1,20 +1,18 @@
-﻿using Businesslayer;
-using Entities.Model;
-using Presentationlayer.ViewModel;
+﻿using CoachPresentation.ViewModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Presentationlayer.Views.CoachesView
+namespace CoachPresentation.View
 {
     /// <summary>
     /// Interaction logic for ViewMember.xaml
     /// </summary>
     public partial class ManageMemberView : Window
-    {       
+    {
         public ManageMemberView()
         {
             InitializeComponent();
-            
+
         }
         private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
         {

@@ -1,5 +1,4 @@
-﻿using Entities.Model;
-using System.Windows;
+﻿using System.Windows;
 
 namespace CoachPresentation.View
 {
@@ -11,10 +10,6 @@ namespace CoachPresentation.View
         public CoachMenuView()
         {
             InitializeComponent();
-            
         }
-
-
-
     }
 }

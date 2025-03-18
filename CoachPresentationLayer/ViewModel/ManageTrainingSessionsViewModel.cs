@@ -1,16 +1,11 @@
 ﻿using Businesslayer;
+using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using Presentationlayer.Service;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Presentationlayer.ViewModel
+namespace CoachPresentation.ViewModel
 {
     public partial class ManageTrainingSessionsViewModel : ViewModelBase
     {
@@ -164,7 +159,7 @@ namespace Presentationlayer.ViewModel
             {
                 _navigationService.NavigateToParticipations(SelectedTrainingSession);
             }
-                
+
         }
 
         private bool ValidateInput()
