@@ -21,6 +21,7 @@ namespace MemberPresentation.ViewModel
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
         private Participation participation;
+
         private Member currentMember;
 
         [ObservableProperty]
@@ -49,7 +50,7 @@ namespace MemberPresentation.ViewModel
 
         }
 
-        //public string ActivityName => trainingSession.ActivityName;
+        public string FullName => currentMember.FullName;
         //public DateOnly StartDate => trainingSession.StartDate;
         //public TimeOnly StartTime => trainingSession.StartTime;
         //public TimeOnly EndTime => trainingSession.EndTime;
@@ -58,21 +59,21 @@ namespace MemberPresentation.ViewModel
         //public string Description => trainingSession.Description;
         //public string CoachFullName => trainingSession.Coach.FullName;
 
-        private void UpdateCaloriesForCurrentMember()
-        {
+        //private void UpdateCaloriesForCurrentMember()
+        //{
 
-            IEnumerable<Participation> participations = _participationController.GetParticipantByMemberIdAndTrainingSessionId(currentMember.MemberId, trainingSession.TrainingSessionId);
-            Participation currentMemberParticipation = participations.FirstOrDefault();
+        //    IEnumerable<Participation> participations = _participationController.GetParticipantByMemberIdAndTrainingSessionId(currentMember.MemberId, trainingSession.TrainingSessionId);
+        //    Participation currentMemberParticipation = participations.FirstOrDefault();
 
-            if (currentMemberParticipation == null)
-            {
-                Calories = 0;
-                return;
-            }
-            else
-            {
-                Calories = currentMemberParticipation.Calories;
-            }
-        }
+        //    if (currentMemberParticipation == null)
+        //    {
+        //        Calories = 0;
+        //        return;
+        //    }
+        //    else
+        //    {
+        //        Calories = currentMemberParticipation.Calories;
+        //    }
+        //}
     }
 }
