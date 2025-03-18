@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Entities.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +13,6 @@ namespace Presentationlayer.Service
         void NavigateToMembers();
         void NavigateToTrainingSessions();
         void NavigateToCoachMenu(); 
-        void NavigateToParticipations();
+        void NavigateToParticipations(TrainingSession trainingSession);
     }
 }

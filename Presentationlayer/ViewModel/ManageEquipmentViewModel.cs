@@ -184,7 +184,16 @@ namespace Presentationlayer.ViewModel
             }
             return true;
         }
-
+        partial void OnSelectedEquipmentChanged(Equipment value)
+        {
+            if (value != null)
+            {
+                EquipmentName = value.EquipmentName;
+                SelectedCategory = value.Category;
+                SelectedCondition = value.EquipmentCondition;
+                Quantity = value.Quantity.ToString();
+            }
+        }
         private void ClearInputs()
         {
             EquipmentName = string.Empty;

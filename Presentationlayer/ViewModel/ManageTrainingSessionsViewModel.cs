@@ -162,7 +162,7 @@ namespace Presentationlayer.ViewModel
 
             else
             {
-                _navigationService.NavigateToParticipations();
+                _navigationService.NavigateToParticipations(SelectedTrainingSession);
             }
                 
         }

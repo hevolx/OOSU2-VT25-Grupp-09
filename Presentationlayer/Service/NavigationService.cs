@@ -1,9 +1,12 @@
-﻿using Presentationlayer.Views.CoachesView;
+﻿using Entities.Model;
+using Presentationlayer.ViewModel;
+using Presentationlayer.Views.CoachesView;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace Presentationlayer.Service
 {
@@ -33,10 +36,20 @@ namespace Presentationlayer.Service
             coachMenuView.Show();
         }
 
-        public void NavigateToParticipations()
+        public void NavigateToParticipations(TrainingSession trainingSession)
         {
-            ParticipationView participationView = new ParticipationView();
-            participationView.Show();
+            if (trainingSession == null)
+            {
+                MessageBox.Show("No training session selected.");
+                return;
+            }
+
+            var participationView = new ParticipationView();
+            if (participationView.DataContext is ParticipationViewModel viewModel)
+            {
+                viewModel.LoadParticipations(trainingSession);
+            }
+            participationView.ShowDialog();
         }
     }
 }
