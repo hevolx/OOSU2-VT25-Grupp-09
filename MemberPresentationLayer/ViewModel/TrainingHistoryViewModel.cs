@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
 using MemberPresentation.ViewModel;
+using PresentationLayer.View;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -18,6 +19,7 @@ namespace MemberPresentation.ViewModel
     {
         private readonly ParticipationController _participationController;
         private readonly SessionManagerService _sessionManager;
+        private bool _isClosing;
 
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
@@ -26,11 +28,17 @@ namespace MemberPresentation.ViewModel
         {
             _participationController = new ParticipationController();
             _sessionManager = SessionManagerService.Instance; // Hämta Singleton-instansen
+            _pastTrainingSessions = new ObservableCollection<TrainingSession>();
             LoadPastTrainingSessions();
         }
 
         private void LoadPastTrainingSessions()
         {
+            if (_isClosing)
+            {
+                return;
+            }
+
             if (!_sessionManager.IsLoggedIn || _sessionManager.CurrentUser is not Member currentMember)
             {
                 MessageBox.Show("No member is logged in or the current user is not a member.");
@@ -40,26 +48,29 @@ namespace MemberPresentation.ViewModel
             try
             {
                 var pastParticipations = _participationController.GetPastParticipationsByMemberId(currentMember.MemberId);
-                var sessions = new ObservableCollection<TrainingSession>();
+                PastTrainingSessions.Clear(); // Rensa befintliga objekt
                 foreach (var participation in pastParticipations)
                 {
                     if (participation.TrainingSession != null)
                     {
-                        sessions.Add(participation.TrainingSession);
+                        PastTrainingSessions.Add(participation.TrainingSession); // Lägg till ett i taget
                     }
                 }
-                PastTrainingSessions = sessions;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading past training sessions: {ex.Message}");
+                if (!_isClosing) // Only show the message box if the application is not closing
+                {
+                    MessageBox.Show($"Error loading past training sessions: {ex.Message}");
+                }
             }
         }
 
         [RelayCommand]
         private void Close()
         {
-            var window = Application.Current.Windows.OfType<TrainingHistoryViewModel>().FirstOrDefault();
+            _isClosing = true;
+            var window = Application.Current.Windows.OfType<TrainingHistoryView>().FirstOrDefault();
             window?.Close();
         }
     }

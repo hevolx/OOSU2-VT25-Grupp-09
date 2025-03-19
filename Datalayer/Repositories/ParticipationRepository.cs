@@ -50,10 +50,13 @@ namespace Datalayer.Repositories
         public IEnumerable<Participation> GetPastParticipationsByMemberId(int memberId)
         {
             var now = DateTime.Now;
+            var nowDate = DateOnly.FromDateTime(now);
+            var nowTime = TimeOnly.FromDateTime(now);
             return SportsystemContext.Participations
-                .Include(p => p.TrainingSession) // Säkerställer att TrainingSession laddas
+                .Include(p => p.TrainingSession)
                 .Where(p => p.MemberId == memberId && p.TrainingSession != null)
-                .Where(p => p.TrainingSession.StartDate.ToDateTime(p.TrainingSession.StartTime) <= now)
+                .Where(p => p.TrainingSession.StartDate < nowDate ||
+                            (p.TrainingSession.StartDate == nowDate && p.TrainingSession.StartTime <= nowTime))
                 .OrderByDescending(p => p.TrainingSession.StartDate)
                 .ThenByDescending(p => p.TrainingSession.StartTime)
                 .ToList();
