@@ -139,8 +139,8 @@
                         FontSize="16"                               
                         FontWeight="Bold"
                         BorderThickness="0"
-                        Margin="5"
-                        Width="100"
+                        Margin="2"
+                        Width="70"
                         Height="30"/>
                 <Button Content="UNBOOK" 
                         Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
@@ -149,9 +149,20 @@
                         FontSize="16" 
                         FontWeight="Bold"
                         BorderThickness="0"
-                        Margin="5"
-                        Width="100"
+                        Margin="2"
+                        Width="70"
                         Height="30"/>
+                <Button Content="Log Out" 
+                        Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
+                        Background="LightGray" 
+                        Foreground="Gray" 
+                        FontSize="16" 
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Margin="2"
+                        Width="70"
+                        Height="30"/>       
+
             </StackPanel>
         </StackPanel>
     </Grid>
