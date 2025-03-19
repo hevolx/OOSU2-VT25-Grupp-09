@@ -1,8 +1,10 @@
 ﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
+using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
@@ -13,16 +15,25 @@ namespace MemberPresentation.ViewModel
     {
         // This static property holds the current training session.
         // It can be accessed from anywhere in the application without needing an instance of ParticipationViewModel.
-        public static TrainingSession CurrentTrainingSession { get; set; }
-        private readonly INavigationService _navigationService;
-        private readonly IMessageService _messageService;
-        private readonly IWindowService _windowService;
+        #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
-        private readonly DataLoaderService _dataLoaderService;
-        private Participation participation;
+        #endregion
 
+        //private readonly INavigationService _navigationService;
+        //private readonly IMessageService _messageService;
+        //private readonly IWindowService _windowService;
+        //private readonly MemberController _memberController;
+
+        #region "Properties"
+        [ObservableProperty]
         private Member currentMember;
+
+        [ObservableProperty]
+        private bool isEditMode;
+
+        [ObservableProperty]
+        private BitmapImage memberImageSource;
 
         [ObservableProperty]
         private ObservableCollection<Participation> participations;
@@ -38,17 +49,36 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private int monthlyCalories;
+        #endregion
 
+        #region "Edit Mode Properties"
+        [ObservableProperty]
+        private Member editMember;
+        #endregion
+
+
+        #region "Constructor"
         public MemberProfileViewModel()
         {
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
-
-            _navigationService = new NavigationService();
-            _messageService = new MessageService();
-            _windowService = new WindowService();
+            editMember = new Member
+            {
+                FirstName = currentMember.FirstName,
+                LastName = currentMember.LastName,
+                UserName = currentMember.UserName,
+                Password = currentMember.Password,
+                UserPicture = currentMember.UserPicture,
+                PhoneNumber = currentMember.PhoneNumber,
+                Email = currentMember.Email,
+                Weight = currentMember.Weight
+            };
+            //_navigationService = new NavigationService();
+            //_messageService = new MessageService();
+            //_windowService = new WindowService();
             _participationController = new ParticipationController();
             _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
+            //_memberController = new MemberController();
+            //_dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
             Participations = new ObservableCollection<Participation>();
 
@@ -57,38 +87,20 @@ namespace MemberPresentation.ViewModel
             //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
 
             LoadCalorieData();
+            LoadMemberImage();
         }
+        #endregion
 
-        public string FullName => currentMember.FullName;
-        //public DateOnly StartDate => trainingSession.StartDate;
-        //public TimeOnly StartTime => trainingSession.StartTime;
-        //public TimeOnly EndTime => trainingSession.EndTime;
-        //public string Duration => $"{trainingSession.Duration}min";
-        //public string Location => trainingSession.Location;
-        //public string Description => trainingSession.Description;
-        //public string CoachFullName => trainingSession.Coach.FullName;
+        #region "Helper Properties"
+        public string FullName => CurrentMember.FullName;
+        #endregion
 
-        //private void UpdateCaloriesForCurrentMember()
-        //{
-
-        //    IEnumerable<Participation> participations = _participationController.GetParticipantByMemberIdAndTrainingSessionId(currentMember.MemberId, trainingSession.TrainingSessionId);
-        //    Participation currentMemberParticipation = participations.FirstOrDefault();
-
-        //    if (currentMemberParticipation == null)
-        //    {
-        //        Calories = 0;
-        //        return;
-        //    }
-        //    else
-        //    {
-        //        Calories = currentMemberParticipation.Calories;
-        //    }
-        //}
-
+        #region "Helper Methods"
+        private bool IsMemberValid() => CurrentMember != null;
         private void LoadCalorieData()
         {
             // IEnumerable<Participation>
-            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
 
             // Calculate daily calories
             DailyCalories = allParticipations
@@ -108,20 +120,61 @@ namespace MemberPresentation.ViewModel
                 .Sum(p => p.Calories);
         }
 
-        //public void UpdatePlots()
-        //{
-        //    var allParticipations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+        private void LoadMemberImage()
+        {
+            if (CurrentMember.UserPicture != null)
+            {
+                MemberImageSource = new BitmapImage(new Uri(CurrentMember.UserPicture));
+            }
+        }
+        #endregion
 
-        //    // Update daily plot
-        //    var dailyData = allParticipations
-        //        .Where(p => p.TrainingSession.StartDate == DateOnly.FromDateTime(DateTime.Today))
-        //        .GroupBy(p => p.TrainingSession.StartTime.Hour)
-        //        .OrderBy(g => g.Key)
-        //        .Select(g => new { Hour = g.Key, Calories = g.Sum(p => p.Calories) })
-        //        .ToList();
+        #region "Commands"
+        [RelayCommand(CanExecute = nameof(IsMemberValid))]
+        private void Edit()
+        {
+            IsEditMode = !IsEditMode;
+        }
 
-        //    // Similar updates for weekly and monthly plots...
-        //    // Implementation depends on how you want to visualize the data
-        //}
+        [RelayCommand(CanExecute = nameof(IsMemberValid))]
+        private void Save()
+        {
+            if (CurrentMember == null)
+            {
+                return;
+            }
+
+            // Update current member with edited values
+            CurrentMember.FirstName = EditMember.FirstName;
+            CurrentMember.LastName = EditMember.LastName;
+            CurrentMember.UserName = EditMember.UserName;
+            CurrentMember.Password = EditMember.Password;
+            CurrentMember.UserPicture = EditMember.UserPicture;
+            CurrentMember.PhoneNumber = EditMember.PhoneNumber;
+            CurrentMember.Email = EditMember.Email;
+            CurrentMember.Weight = EditMember.Weight;
+
+            // Save changes to the database
+            _memberController.UpdateMember(CurrentMember);
+
+            IsEditMode = false;
+        }
+
+        [RelayCommand(CanExecute = nameof(IsMemberValid))]
+        private void Cancel()
+        {
+            // Revert changes
+            EditMember.FirstName = CurrentMember.FirstName;
+            EditMember.LastName = CurrentMember.LastName;
+            EditMember.UserName = CurrentMember.UserName;
+            EditMember.Password = CurrentMember.Password;
+            EditMember.UserPicture = CurrentMember.UserPicture;
+            EditMember.PhoneNumber = CurrentMember.PhoneNumber;
+            EditMember.Email = CurrentMember.Email;
+            EditMember.Weight = CurrentMember.Weight;
+
+            IsEditMode = false;
+        }
+        #endregion
     }
 }
