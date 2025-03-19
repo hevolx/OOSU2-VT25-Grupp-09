@@ -18,6 +18,7 @@ namespace MemberPresentation.ViewModel
         #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
+        private readonly IFileDialogService _fileDialogService;
         #endregion
 
         //private readonly INavigationService _navigationService;
@@ -60,6 +61,8 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public MemberProfileViewModel()
         {
+            _fileDialogService = new FileDialogService();
+
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
             editMember = new Member
             {
@@ -88,6 +91,7 @@ namespace MemberPresentation.ViewModel
 
             LoadCalorieData();
             LoadMemberImage();
+            LoadMemberData();
         }
         #endregion
 
@@ -97,6 +101,23 @@ namespace MemberPresentation.ViewModel
 
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
+        private void LoadMemberData()
+        {
+            if (CurrentMember == null)
+            {
+                return;
+            }
+
+            // Load member participations
+            Participations = new ObservableCollection<Participation>(
+                _participationController.GetParticipationsByMemberId(CurrentMember.MemberId));
+
+            // Load member image
+            LoadMemberImage();
+
+            // Load calorie data
+            LoadCalorieData();
+        }
         private void LoadCalorieData()
         {
             // IEnumerable<Participation>
@@ -158,6 +179,7 @@ namespace MemberPresentation.ViewModel
             _memberController.UpdateMember(CurrentMember);
 
             IsEditMode = false;
+            LoadMemberData();
         }
 
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
@@ -174,6 +196,18 @@ namespace MemberPresentation.ViewModel
             EditMember.Weight = CurrentMember.Weight;
 
             IsEditMode = false;
+        }
+
+        [RelayCommand(CanExecute = nameof(IsMemberValid))]
+        private void UploadImage()
+        {
+            string filePath = _fileDialogService.OpenFileDialog("Image files (*.png;*.jpg)|*.png;*.jpg", "Select a profile picture");
+
+            if (!string.IsNullOrEmpty(filePath))
+            {
+                EditMember.UserPicture = filePath;
+                MemberImageSource = _fileDialogService.LoadImage(filePath);
+            }
         }
         #endregion
     }

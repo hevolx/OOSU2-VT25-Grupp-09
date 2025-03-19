@@ -37,9 +37,11 @@ namespace Businesslayer
             _unitOfWork.Members.Add(member);
             _unitOfWork.Save();
         }
+
         public void UpdateMember(Member updateMember)
         {
-            _unitOfWork.Members.Get(updateMember.MemberId);
+            // Mark the entity as modified
+            _unitOfWork.Members.Update(updateMember);
             _unitOfWork.Save();
         }
         public void RemoveMember(Member member)
