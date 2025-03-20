@@ -37,6 +37,12 @@ namespace MemberPresentation.ViewModel
         }
 
         [RelayCommand]
+
+        private void NavigateToViewMembers()
+        {
+            _navigationService.NavigateToViewMembers();
+        }
+
         private void GoBack()
         {
             _navigationService.GoBack();

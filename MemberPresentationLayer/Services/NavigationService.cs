@@ -40,6 +40,13 @@ namespace MemberPresentation.Services
             trainingHistoryView.ShowDialog();
         }
 
+
+        public void NavigateToViewMembers()
+        {
+            ViewMembersView viewMembersView = new ViewMembersView();
+            viewMembersView.ShowDialog();
+        }
+
         public void GoBack()
         {
             // Get active window (if any)
