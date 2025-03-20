@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using Entities.Model.Entities.Model;
 using MemberPresentation.Services;
+using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
@@ -19,6 +20,7 @@ namespace MemberPresentation.ViewModel
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly MemberController _memberController;
+        private readonly IFileDialogService _fileDialogService;
 
         [ObservableProperty]
         private string userName = string.Empty;
@@ -35,12 +37,16 @@ namespace MemberPresentation.ViewModel
         [ObservableProperty]
         private Member registerMember;
 
+        [ObservableProperty]
+        private BitmapImage memberImageSource;
+
         public LogInViewModel()
         {
             _logInController = new LogInController();
             _memberController = new MemberController();
             _navigationService = new NavigationService();
             _messageService = new MessageService();
+            _fileDialogService = new FileDialogService();
             RegisterMember = new Member
             {
                 FirstName = string.Empty,
@@ -107,6 +113,7 @@ namespace MemberPresentation.ViewModel
                 PhoneNumber = string.Empty,
                 Email = string.Empty
             };
+            MemberImageSource = null;
         }
 
         [RelayCommand]
@@ -122,13 +129,26 @@ namespace MemberPresentation.ViewModel
                 Password = RegisterMember.Password,
                 PhoneNumber = RegisterMember.PhoneNumber,
                 Email = RegisterMember.Email,
-                Weight = RegisterMember.Weight
+                Weight = RegisterMember.Weight,
+                UserPicture = RegisterMember.UserPicture
             };
 
             _memberController.AddMember(RegisterMember);
             _messageService.ShowSuccessMessage("Member registered successfully");
             IsRegisterMode = false;
             WindowTitle = "Login";
+        }
+
+        [RelayCommand]
+        private void UploadImage()
+        {
+            string filePath = _fileDialogService.OpenFileDialog("Image files (*.png;*.jpg)|*.png;*.jpg", "Select a profile picture");
+
+            if (!string.IsNullOrEmpty(filePath))
+            {
+                RegisterMember.UserPicture = filePath;
+                MemberImageSource = new BitmapImage(new Uri(filePath));
+            }
         }
     }
 }

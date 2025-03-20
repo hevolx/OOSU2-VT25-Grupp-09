@@ -25,6 +25,11 @@
                        FontWeight="Bold"
                        Padding="10"
                        />
+            <Ellipse Width="80" Height="80" Margin="10,0,0,0" Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                </Ellipse.Fill>
+            </Ellipse>
             <Grid VerticalAlignment="Center"
                   HorizontalAlignment="Center"
                   Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}">
