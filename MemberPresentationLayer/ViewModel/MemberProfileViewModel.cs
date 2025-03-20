@@ -83,6 +83,7 @@ namespace MemberPresentation.ViewModel
             //_messageService = new MessageService();
             //_windowService = new WindowService();
             _participationController = new ParticipationController();
+            _navigationService = new NavigationService();
             _memberController = new MemberController();
             //_memberController = new MemberController();
             //_dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
