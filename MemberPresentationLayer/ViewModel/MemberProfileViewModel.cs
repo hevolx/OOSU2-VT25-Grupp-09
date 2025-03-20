@@ -203,6 +203,12 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
+
+        [RelayCommand]
+        private void ShowPoints()
+        {
+
+        }
         #endregion
 
     }

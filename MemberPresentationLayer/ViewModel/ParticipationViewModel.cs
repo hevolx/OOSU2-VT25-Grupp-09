@@ -114,6 +114,7 @@ namespace MemberPresentation.ViewModel
                     TrainingSessionId = trainingSession.TrainingSessionId
                 };
                 _participationController.AddParticipation(participation);
+                currentMember.Points += 1;
             }
             LoadParticipations();
         }
