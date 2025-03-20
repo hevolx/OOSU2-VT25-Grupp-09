@@ -101,5 +101,11 @@ namespace MemberPresentation.ViewModel
                 _navigationService.NavigateToSpecificTrainingSession(SelectedTrainingSession);
             }
         }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
     }
 }

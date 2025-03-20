@@ -149,5 +149,11 @@ namespace MemberPresentation.ViewModel
                 CoachImageSource = new BitmapImage(new Uri(trainingSession.Coach.UserPicture));
             }
         }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
     }
 }

@@ -61,6 +61,12 @@ namespace MemberPresentation.ViewModel
             LoadEquipmentLoans();
         }
 
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
+
         /// <summary>
         /// Loads the training sessions from the controller.
         /// </summary>

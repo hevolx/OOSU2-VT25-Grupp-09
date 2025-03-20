@@ -22,7 +22,7 @@
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
         <!-- Menu Options -->
-        <Border Grid.Row="1" Background="White" Padding="20" Height="200px"
+        <Border Grid.Row="1" Background="White" Padding="20" Height="250px"
                 Width="350" HorizontalAlignment="Center" VerticalAlignment="Center"
                 BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
@@ -46,6 +46,15 @@
                         BorderThickness="0" Cursor="Hand"
                         Name="MemberProfileButton"
                         Command="{Binding NavigateToMemberProfileCommand}"/>
+
+                <!-- Doesnt work -->
+                <Button Content="Log Out" Width="100" Height="50" Margin="0,2,0,2"
+                        Background="Red" Foreground="White" FontSize="16" FontWeight="Bold"
+                        BorderThickness="0" Cursor="Hand"
+                        Name="GoBackButton" 
+                        Command="{Binding GoBackCommand}"/>
+                    
+                
             </StackPanel>
         </Border>
     </Grid>

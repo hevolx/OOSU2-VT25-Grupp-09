@@ -27,6 +27,18 @@
         <Label Grid.Row="0" Content="Equipment Loan Management" Foreground="White" FontSize="28" FontWeight="Bold"
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
+        <!-- Back button in the top left corner -->
+        <Button Grid.Row="0"
+         Name="Back" 
+         Content="⬅ Back" 
+         HorizontalAlignment="Left"
+         VerticalAlignment="Top"
+         Background="White"
+         FontSize="15px"
+         Margin="5,8,0,0" Width="auto" Height="auto"
+         BorderThickness="0"
+         Command="{Binding GoBackCommand}"/>
+
         <!-- Main Content -->
         <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
@@ -70,6 +82,7 @@
                               SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
                               ItemsSource="{Binding Equipments}"/>
 
+                    
                     <!-- Action Buttons -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                         <Button Name="AddEquipmentLoan" Content="Check In" Margin="0,0,2,0"
