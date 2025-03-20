@@ -51,6 +51,13 @@ namespace MemberPresentation.ViewModel
             {
                 _messageService.ShowErrorMessage("Invalid username or password");
             }
+
+        }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
         }
     }
 }

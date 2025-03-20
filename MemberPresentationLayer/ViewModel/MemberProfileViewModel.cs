@@ -197,6 +197,12 @@ namespace MemberPresentation.ViewModel
                 MemberImageSource = _fileDialogService.LoadImage(filePath);
             }
         }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
         #endregion
 
     }
