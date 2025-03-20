@@ -27,6 +27,21 @@ namespace Businesslayer
             return _unitOfWork.TrainingSessions.GetAvailableTrainingSessions(maxParticipants);
         }
 
+        public IEnumerable<TrainingSession> GetTrainingSessionDaily()
+        {
+            return _unitOfWork.TrainingSessions.GetTrainingSessionDaily();
+        }
+
+        public IEnumerable<TrainingSession> GetTrainingSessionWeekly()
+        {
+            return _unitOfWork.TrainingSessions.GetTrainingSessionWeekly();
+        }
+
+        public IEnumerable<TrainingSession> GetTrainingSessionMonthly()
+        {
+            return _unitOfWork.TrainingSessions.GetTrainingSessionMonthly();
+        }
+
         #region "CRUD"
         public void AddTrainingSessions(TrainingSession trainingSession)
         {

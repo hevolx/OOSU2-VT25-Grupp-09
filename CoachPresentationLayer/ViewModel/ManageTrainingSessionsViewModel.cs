@@ -45,8 +45,12 @@ namespace CoachPresentation.ViewModel
         [ObservableProperty]
         private string _description;
 
+        [ObservableProperty]
+        private string _selectedFilterOption;
+
         public ObservableCollection<METValue> IntensityOptions { get; } = new ObservableCollection<METValue>(Enum.GetValues(typeof(METValue)).Cast<METValue>());
         public ObservableCollection<Coach> Coaches { get; private set; }
+        public ObservableCollection<string> FilterOptions { get; } = new ObservableCollection<string> { "Daily", "Weekly", "Monthly" };
 
         public ManageTrainingSessionsViewModel()
         {
@@ -86,12 +90,39 @@ namespace CoachPresentation.ViewModel
             }
         }
 
+        partial void OnSelectedFilterOptionChanged(string value)
+        {
+            FilterTrainingSessions();
+        }
+
+        private void FilterTrainingSessions()
+        {
+            //if (string.IsNullOrEmpty(SelectedFilterOption)) return;
+
+            IEnumerable<TrainingSession> filteredSessions = Enumerable.Empty<TrainingSession>();
+
+            switch (SelectedFilterOption)
+            {
+                case "Daily":
+                    filteredSessions = _trainingSessionController.GetTrainingSessionDaily();
+                    break;
+                case "Weekly":
+                    filteredSessions = _trainingSessionController.GetTrainingSessionWeekly();
+                    break;
+                case "Monthly":
+                    filteredSessions = _trainingSessionController.GetTrainingSessionMonthly();
+                    break;
+            }
+
+            TrainingSessionList = new ObservableCollection<TrainingSession>(filteredSessions);
+        }
+
         [RelayCommand]
         private void AddTrainingSession()
         {
             if (!ValidateInput()) return;
 
-            var trainingSession = new TrainingSession
+            TrainingSession trainingSession = new TrainingSession
             {
                 ActivityName = ActivityName,
                 Intensity = SelectedIntensity,

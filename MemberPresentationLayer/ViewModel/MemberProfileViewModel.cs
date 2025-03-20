@@ -103,10 +103,6 @@ namespace MemberPresentation.ViewModel
         #region "Helper Properties"
         #endregion
 
-
-
-
-
         [RelayCommand]
         private void ViewTrainingHistory()
         {

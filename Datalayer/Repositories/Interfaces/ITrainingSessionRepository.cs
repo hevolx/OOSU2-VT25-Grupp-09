@@ -7,5 +7,8 @@ namespace Datalayer.Repositories.Interfaces
         IEnumerable<TrainingSession> GetAllTrainingSessions();
         IEnumerable<TrainingSession> GetTrainingSessionsByMemberId(int memberId);
         IEnumerable<TrainingSession> GetAvailableTrainingSessions(int maxParticipants);
+        IEnumerable<TrainingSession> GetTrainingSessionDaily();
+        IEnumerable<TrainingSession> GetTrainingSessionWeekly();
+        IEnumerable<TrainingSession> GetTrainingSessionMonthly();
     }
 }
