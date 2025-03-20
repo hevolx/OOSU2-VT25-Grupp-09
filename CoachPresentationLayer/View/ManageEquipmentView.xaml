@@ -92,6 +92,18 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
+
+                <!-- Back button in the top left corner -->
+                <Button Grid.Row="0"
+                 Name="Back" 
+                 Content="⬅ Back" 
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Bottom"
+                 Background="Gray"
+                 FontSize="15px"
+                 Margin="5,8,0,0" Width="auto" Height="auto"
+                 BorderThickness="0"
+                 Command="{Binding GoBackCommand}"/>
                 <StackPanel Grid.Column="0">
                     <Label Content="Filter reports" Margin="0,5,0,0"/>
                 </StackPanel>

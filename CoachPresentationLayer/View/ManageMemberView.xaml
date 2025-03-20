@@ -58,6 +58,8 @@
                     <Label Content="Weight*"/>
                     <Label Content="Paying member"/>
                 </StackPanel>
+                
+                
 
                 <StackPanel Orientation="Vertical" Grid.Column="0" HorizontalAlignment="Right" Width="auto">
                     <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" 
@@ -95,7 +97,11 @@
                 <Button Content="Update" Command="{Binding UpdateMemberCommand}" 
                         Margin="5" Width="100" Height="30"/>
                 <Button Content="Active" Command="{Binding ViewActiveMembersCommand}" 
-                        Margin="5" Width="100" Height="30"/>
+                        Margin="5" Width="100" Height="30"
+                        />
+                <Button Content="Back" Command="{Binding GoBackCommand}" 
+                        Margin="5" Width="100" Height="30"
+                        Background="Red"/>
             </StackPanel>
         </Grid>
     </Grid>

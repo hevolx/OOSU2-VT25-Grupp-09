@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using System.Collections.ObjectModel;
 
+
 namespace CoachPresentation.ViewModel
 {
     public partial class ManageEquipmentViewModel : ViewModelBase
@@ -12,6 +13,8 @@ namespace CoachPresentation.ViewModel
         private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
+        private readonly INavigationService _navigationService;
+
 
         // Observable collections och egenskaper
         [ObservableProperty]
@@ -45,6 +48,7 @@ namespace CoachPresentation.ViewModel
             _equipmentController = new EquipmentController();
             _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null, null, null);
             _messageService = new MessageService();
+            _navigationService = new NavigationService();
             SelectedFilter = "Alla";
             // Ladda initial data
 
@@ -154,6 +158,12 @@ namespace CoachPresentation.ViewModel
             LoadEquipment();
         }
 
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
         private bool ValidateInput()
         {
             if (string.IsNullOrWhiteSpace(EquipmentName))

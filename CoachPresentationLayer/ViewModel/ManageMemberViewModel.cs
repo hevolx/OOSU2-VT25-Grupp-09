@@ -12,6 +12,7 @@ namespace CoachPresentation.ViewModel
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
+        private readonly INavigationService _navigationService;
 
         [ObservableProperty]
         private ObservableCollection<Member> _memberList;
@@ -51,6 +52,7 @@ namespace CoachPresentation.ViewModel
             _memberController = new MemberController();
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
             _messageService = new MessageService();
+            _navigationService = new NavigationService();
             LoadMembers(); // Ladda initial data
         }
 
@@ -114,6 +116,13 @@ namespace CoachPresentation.ViewModel
             _dataLoaderService.AddOrUpdateOrRemove(SelectedMember, true);
             LoadMembers();
             ClearInputs();
+        }
+
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
         }
 
         [RelayCommand]

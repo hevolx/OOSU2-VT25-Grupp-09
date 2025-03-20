@@ -44,6 +44,12 @@ namespace CoachPresentation.ViewModel
             _navigationService.NavigateToTrainingSessions();
         }
 
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
+
         private async Task AddRandomCoachAsync()
         {
             try

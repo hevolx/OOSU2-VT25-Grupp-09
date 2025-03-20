@@ -80,6 +80,18 @@
                              VerticalContentAlignment="Top" TextWrapping="Wrap"/>
                 </StackPanel>
             </Grid>
+
+            <!-- Back button in the bottom right ish corner -->
+            <Button Grid.Row="0"
+                      Name="Back" 
+                      Content="⬅ Back" 
+                      HorizontalAlignment="right"
+                      VerticalAlignment="Bottom"
+                      Background="Transparent"
+                      FontSize="15px"
+                      Margin="5,8,0,0" Width="auto" Height="auto"
+                      BorderThickness="0"
+                      Command="{Binding GoBackCommand}"/>
             <Grid Grid.Row="1" Grid.ColumnSpan="2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

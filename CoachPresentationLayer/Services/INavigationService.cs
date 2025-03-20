@@ -9,5 +9,6 @@ namespace CoachPresentation.Services
         void NavigateToTrainingSessions();
         void NavigateToCoachMenu();
         void NavigateToParticipations(TrainingSession trainingSession);
+        void GoBack();
     }
 }

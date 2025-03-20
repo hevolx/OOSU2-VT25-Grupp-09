@@ -77,6 +77,13 @@
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
                     Command="{Binding AddRandomMemberAsyncCommand}"/>
+
+            <Button Content="Log Out" Width="250" Height="60" Margin="10,10,10,10"
+                     Background="Red" Foreground="White" FontSize="16" FontWeight="Bold"
+                     BorderThickness="0" Cursor="Hand"
+                     Name="GoBackButton" 
+                     Command="{Binding GoBackCommand}" Grid.Column="1" Grid.Row="2"/>
+
         </Grid>
     </Grid>
 </Window>

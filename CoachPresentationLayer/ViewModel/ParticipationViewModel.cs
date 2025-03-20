@@ -13,6 +13,7 @@ namespace CoachPresentation.ViewModel
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
+        private readonly INavigationService _navigationService;
         private TrainingSession _trainingSession;
 
         [ObservableProperty]
@@ -33,6 +34,7 @@ namespace CoachPresentation.ViewModel
             _memberController = new MemberController();
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
             _messageService = new MessageService();
+            _navigationService = new NavigationService();
 
             LoadInitialData();
         }
@@ -121,6 +123,13 @@ namespace CoachPresentation.ViewModel
 
             _dataLoaderService.AddOrUpdateOrRemove(SelectedParticipation, false, 1);
             LoadParticipations(_trainingSession);
+        }
+
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
         }
     }
 }

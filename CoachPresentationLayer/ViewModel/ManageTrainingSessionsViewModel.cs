@@ -193,6 +193,13 @@ namespace CoachPresentation.ViewModel
 
         }
 
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
+
         private bool ValidateInput()
         {
             if (string.IsNullOrWhiteSpace(ActivityName))
