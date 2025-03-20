@@ -84,7 +84,15 @@ namespace MemberPresentation.ViewModel
         {
             if (SelectedMember?.UserPicture != null)
             {
-                MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
+                try
+                {
+                    MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
+                }
+                catch (Exception ex)
+                {
+                    // Log or handle the exception
+                    MemberImageSource = null;
+                }
             }
             else
             {
