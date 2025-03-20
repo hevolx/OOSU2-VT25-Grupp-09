@@ -43,5 +43,9 @@ namespace Businesslayer
             _unitOfWork.Participations.Remove(participation);
             _unitOfWork.Save();
         }
+        public IEnumerable<Participation> GetPastParticipationsByMemberId(int memberId)
+        {
+            return _unitOfWork.Participations.GetPastParticipationsByMemberId(memberId);
+        }
     }
 }

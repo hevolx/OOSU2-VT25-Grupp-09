@@ -101,6 +101,16 @@ namespace MemberPresentation.ViewModel
         #region "Helper Properties"
         #endregion
 
+
+        
+        
+
+        [RelayCommand]
+        private void ViewTrainingHistory()
+        {
+          _navigationService.ViewTrainingHistory();
+        }
+
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
 
@@ -190,5 +200,6 @@ namespace MemberPresentation.ViewModel
             }
         }
         #endregion
+
     }
 }

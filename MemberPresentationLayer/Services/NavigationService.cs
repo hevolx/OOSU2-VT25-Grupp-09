@@ -1,6 +1,7 @@
 ﻿using Entities.Model;
 using MemberPresentation.View;
 using MemberPresentation.ViewModel;
+using PresentationLayer.View;
 
 namespace MemberPresentation.Services
 {
@@ -31,6 +32,11 @@ namespace MemberPresentation.Services
             ParticipationViewModel.CurrentTrainingSession = trainingSession;
             ParticipationView participationView = new ParticipationView();
             participationView.ShowDialog();
+        }
+        public void ViewTrainingHistory()
+        {
+            TrainingHistoryView trainingHistoryView = new TrainingHistoryView();
+            trainingHistoryView.ShowDialog();
         }
     }
 }
