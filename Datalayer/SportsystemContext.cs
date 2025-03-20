@@ -61,7 +61,8 @@ namespace Datalayer
                 PhoneNumber = "1234567890",
                 Email = "alice@example.com",
                 PaymentStatus = true,
-                Weight = 70.5
+                Weight = 70.5,
+                Points = 0  // Initialize points to 0
             };
             modelBuilder.Entity<Member>().HasData(member1);
 

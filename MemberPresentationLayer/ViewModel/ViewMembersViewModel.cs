@@ -1,18 +1,9 @@
 ﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
-using MemberPresentation.ViewModel;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 
 namespace MemberPresentation.ViewModel
 {
@@ -25,7 +16,13 @@ namespace MemberPresentation.ViewModel
 
         #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Member> members;        
+        private ObservableCollection<Member> members;
+
+        [ObservableProperty]
+        private Member currentMember;
+
+        [ObservableProperty]
+        private int points;
 
         [ObservableProperty]
         private Member selectedMember;
@@ -40,6 +37,7 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public ViewMembersViewModel()
         {
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             _memberController = new MemberController();
             _navigationService = new Services.NavigationService();
 
@@ -54,16 +52,16 @@ namespace MemberPresentation.ViewModel
                 }
             };
 
-
+            Points = CurrentMember.Points;
         }
         #endregion
 
         #region "Commands"
-        
+
         #endregion
 
         #region "Helper Methods"
-        
+
 
         private void LoadMemberData()
         {
@@ -71,12 +69,12 @@ namespace MemberPresentation.ViewModel
             {
                 LoadMemberImage();
                 IsMemberSelected = true;
-                
+
             }
             else
             {
                 MemberImageSource = null;
-                IsMemberSelected = false; 
+                IsMemberSelected = false;
             }
         }
 
@@ -90,7 +88,7 @@ namespace MemberPresentation.ViewModel
                 }
                 catch (Exception ex)
                 {
-                    
+
                     MemberImageSource = null;
                 }
             }
