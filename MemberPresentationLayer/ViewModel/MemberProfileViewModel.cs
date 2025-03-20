@@ -18,6 +18,7 @@ namespace MemberPresentation.ViewModel
         #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
+        private readonly INavigationService _navigationService;
         private readonly IFileDialogService _fileDialogService;
         #endregion
 
@@ -102,13 +103,13 @@ namespace MemberPresentation.ViewModel
         #endregion
 
 
-        
-        
+
+
 
         [RelayCommand]
         private void ViewTrainingHistory()
         {
-          _navigationService.ViewTrainingHistory();
+            _navigationService.ViewTrainingHistory();
         }
 
         #region "Helper Methods"
