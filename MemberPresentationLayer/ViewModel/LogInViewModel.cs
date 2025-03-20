@@ -91,12 +91,6 @@ namespace MemberPresentation.ViewModel
         }
 
         [RelayCommand]
-        private void GoBack()
-        {
-            _navigationService.GoBack();
-        }
-
-        [RelayCommand]
         private void Register()
         {
             if (IsRegisterMode)

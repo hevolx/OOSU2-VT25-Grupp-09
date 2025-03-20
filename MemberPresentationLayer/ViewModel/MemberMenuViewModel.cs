@@ -1,6 +1,8 @@
-﻿using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
+using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
@@ -13,12 +15,32 @@ namespace MemberPresentation.ViewModel
         private readonly INavigationService _navigationService;
         #endregion
 
+        [ObservableProperty]
+        private Member currentMember;
+
+        [ObservableProperty]
+        private string fullName;
+
+        [ObservableProperty]
+        private BitmapImage memberImageSource;
+
         #region "Constructor"
         public MemberMenuViewModel()
         {
-            Member currentMember = SessionManagerService.Instance.CurrentUser as Member;
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             _navigationService = new NavigationService();
 
+            LoadMemberImage();
+            FullName = CurrentMember.FullName;
+        }
+
+
+        private void LoadMemberImage()
+        {
+            if (CurrentMember.UserPicture != null)
+            {
+                MemberImageSource = new BitmapImage(new Uri(CurrentMember.UserPicture));
+            }
         }
         #endregion
 
