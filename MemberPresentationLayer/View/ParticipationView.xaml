@@ -88,8 +88,11 @@
                                Margin="0,0,0,5"/>
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                         <Ellipse Width="40" 
-                                 Height="40" 
-                                 Fill="LightGray"/>
+                                 Height="40">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{Binding CoachImageSource}" />
+                            </Ellipse.Fill>
+                        </Ellipse>
                         <TextBlock Text="{Binding CoachFullName}"
                                    TextAlignment="Center"
                                    FontSize="12"/>

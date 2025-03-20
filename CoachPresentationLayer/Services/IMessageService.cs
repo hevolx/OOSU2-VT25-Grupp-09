@@ -4,5 +4,6 @@
     {
         void ShowSuccessMessage(string message);
         void ShowErrorMessage(string message);
+        void AddUser(string message);
     }
 }

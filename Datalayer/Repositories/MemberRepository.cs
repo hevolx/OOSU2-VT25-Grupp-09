@@ -26,6 +26,12 @@ namespace Datalayer.Repositories
             get { return Context as SportsystemContext; }
         }
 
+        public void Update(Member member)
+        {
+            SportsystemContext.Members.Update(member);
+        }
+
+
         public User AuthenticateMember(string username, string password)
         {
             return SportsystemContext.Members.FirstOrDefault(m => m.UserName == username && m.Password == password);
