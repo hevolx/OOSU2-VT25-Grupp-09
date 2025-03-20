@@ -15,9 +15,9 @@ namespace Businesslayer
         /// Klasspecifik metod som hämtar alla utrustningslån
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<EquipmentLoan> GetAllEquipmentLoan()
+        public IEnumerable<EquipmentLoan> GetAllEquipmentLoan(Member currentMember)
         {
-            return _unitOfWork.EquipmentLoan.GetAllEquipmentLoansWithMember();
+            return _unitOfWork.EquipmentLoan.GetAllEquipmentLoansWithMember(currentMember);
         }
 
         // Tanken med denna metod är att i EquipmentLoanView

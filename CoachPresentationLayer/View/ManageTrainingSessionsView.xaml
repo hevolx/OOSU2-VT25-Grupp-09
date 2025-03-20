@@ -17,7 +17,7 @@
     
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="750"/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
 
@@ -80,19 +80,21 @@
                              VerticalContentAlignment="Top" TextWrapping="Wrap"/>
                 </StackPanel>
             </Grid>
-            <StackPanel Orientation="Vertical" 
-                        HorizontalAlignment="Center" 
-                        VerticalAlignment="Center" 
-                        Grid.Row="1">
-                <Button Content="Add" Command="{Binding AddTrainingSessionCommand}" 
-                        Margin="5" Width="100" Height="30"/>
-                <Button Content="Remove" Command="{Binding RemoveTrainingSessionCommand}" 
-                        Margin="5" Width="100" Height="30"/>
-                <Button Content="Update" Command="{Binding UpdateTrainingSessionCommand}" 
-                        Margin="5" Width="100" Height="30"/>
-                <Button Content="View Participants" Command="{Binding ViewParticipantsCommand}" 
-                        Margin="5" Width="100" Height="30"/>
-            </StackPanel>
+            <Grid Grid.Row="1" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+                    <Button Content="Add" Command="{Binding AddTrainingSessionCommand}" Margin="5" Width="100" Height="30"/>
+                    <Button Content="Remove" Command="{Binding RemoveTrainingSessionCommand}" Margin="5" Width="100" Height="30"/>
+                    <Button Content="Update" Command="{Binding UpdateTrainingSessionCommand}" Margin="5" Width="100" Height="30"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Column="1">
+                    <ComboBox ItemsSource="{Binding FilterOptions}" SelectedItem="{Binding SelectedFilterOption, Mode=TwoWay}" Width="100" Height="30" Margin="5"/>
+                    <Button Content="View Participants" Command="{Binding ViewParticipantsCommand}" Margin="5" Width="100" Height="30"/>
+                </StackPanel>
+            </Grid>
         </Grid>
     </Grid>
 </Window>

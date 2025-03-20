@@ -11,6 +11,10 @@ namespace MemberPresentation.Services
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
         void ViewTrainingHistory();
 
+
         void NavigateToViewMembers();
+
+        void GoBack();
+
     }
 }

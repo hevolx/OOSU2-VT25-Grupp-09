@@ -27,17 +27,31 @@
         <Label Grid.Row="0" Content="Equipment Loan Management" Foreground="White" FontSize="28" FontWeight="Bold"
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
+        <!-- Back button in the top left corner -->
+        <Button Grid.Row="0"
+         Name="Back" 
+         Content="⬅ Back" 
+         HorizontalAlignment="Left"
+         VerticalAlignment="Top"
+         Background="White"
+         FontSize="15px"
+         Margin="5,8,0,0" Width="auto" Height="auto"
+         BorderThickness="0"
+         Command="{Binding GoBackCommand}"/>
+
         <!-- Main Content -->
         <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2.5*"/>
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
+                
 
             <!-- DataGrid (Left Side) -->
             <Border Grid.Column="0" Background="White" Padding="10"
                     BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
-                <DataGrid x:Name="EquipmentLoanDataGrid" ItemsSource="{Binding EquipmentLoans}" AutoGenerateColumns="False" Height="Auto">
+                <DataGrid x:Name="EquipmentLoanDataGrid" ItemsSource="{Binding EquipmentLoans}" AutoGenerateColumns="False" Height="Auto" 
+                          SelectedItem="{Binding SelectedEquipmentLoan, Mode=TwoWay}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Loan ID" Binding="{Binding EquipmentLoanId}" Width="*"/>
                         <DataGridTextColumn Header="Start Date" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
@@ -70,6 +84,7 @@
                               SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
                               ItemsSource="{Binding Equipments}"/>
 
+                    
                     <!-- Action Buttons -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                         <Button Name="AddEquipmentLoan" Content="Check In" Margin="0,0,2,0"

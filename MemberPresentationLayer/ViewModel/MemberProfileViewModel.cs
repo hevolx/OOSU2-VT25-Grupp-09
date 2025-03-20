@@ -103,10 +103,6 @@ namespace MemberPresentation.ViewModel
         #region "Helper Properties"
         #endregion
 
-
-
-
-
         [RelayCommand]
         private void ViewTrainingHistory()
         {
@@ -200,6 +196,12 @@ namespace MemberPresentation.ViewModel
                 EditMember.UserPicture = filePath;
                 MemberImageSource = _fileDialogService.LoadImage(filePath);
             }
+        }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
         }
         #endregion
 

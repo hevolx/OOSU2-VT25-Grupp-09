@@ -15,9 +15,10 @@ namespace Datalayer.Repositories
             get { return Context as SportsystemContext; }
         }
 
-        public IEnumerable<EquipmentLoan> GetAllEquipmentLoansWithMember()
+        public IEnumerable<EquipmentLoan> GetAllEquipmentLoansWithMember(Member member)
         {
             return SportsystemContext.EquipmentLoans
+                .Where(el => el.MemberId == member.MemberId)
                 .Include(el => el.Member) // Inkluderar Member
                 .Include(el => el.Equipment) // Inkluderar Equipment
                 .ToList();

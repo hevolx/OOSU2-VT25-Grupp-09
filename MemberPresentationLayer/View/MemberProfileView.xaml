@@ -35,8 +35,7 @@
                 FontSize="15px"
                 Margin="5,8,0,0" Width="auto" Height="auto"
                 BorderThickness="0"
-                Command="{Binding NavigateToTrainingSessionCommand}"
-                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                Command="{Binding GoBackCommand}"/>
 
         <StackPanel Grid.Row="0" Margin="10">
             <!-- Profile Section -->
