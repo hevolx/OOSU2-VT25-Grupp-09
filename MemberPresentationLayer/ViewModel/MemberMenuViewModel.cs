@@ -35,5 +35,11 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.NavigateToMemberProfile();
         }
+
+        [RelayCommand]
+        private void NavigateToViewMembers()
+        {
+            _navigationService.NavigateToViewMembers();
+        }
     }
 }

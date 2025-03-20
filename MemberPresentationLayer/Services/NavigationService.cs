@@ -38,5 +38,11 @@ namespace MemberPresentation.Services
             TrainingHistoryView trainingHistoryView = new TrainingHistoryView();
             trainingHistoryView.ShowDialog();
         }
+
+        public void NavigateToViewMembers()
+        {
+            ViewMembersView viewMembersView = new ViewMembersView();
+            viewMembersView.ShowDialog();
+        }
     }
 }

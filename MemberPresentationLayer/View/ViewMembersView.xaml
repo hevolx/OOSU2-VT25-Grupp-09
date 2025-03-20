@@ -1,0 +1,78 @@
+﻿<Window x:Class="PresentationLayer.View.ViewMembersView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PresentationLayer.View"
+        xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
+        xmlns:converters="clr-namespace:PresentationLayer.Converter"
+        mc:Ignorable="d"
+        Title="ViewMembersView" 
+        Height="600" 
+        Width="350"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Window.DataContext>
+        <viewmodels:ViewMembersViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Row for back button and search -->
+            <RowDefinition Height="*"/>
+            <!-- Row for main content -->
+        </Grid.RowDefinitions>
+
+        <!-- ComboBox Section -->
+        <StackPanel Grid.Row="0" Margin="10">
+                <ComboBox ItemsSource="{Binding Members}"  
+                      SelectedItem="{Binding SelectedMember}"
+                      DisplayMemberPath="FullName"
+                      Width="300" 
+                      Margin="0,10,0,10"
+                      FontSize="14"/>
+            
+            <!--för felsökning -->
+            
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- Image -->
+            <Ellipse Grid.Row="0" Width="80" Height="80">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- Firstname -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Firstname:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedMember.FirstName}" Margin="2,0,0,5"/>
+            <!-- Lastname -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Lastname:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedMember.LastName}" Margin="2,0,0,5"/>
+            <!-- Username -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Username:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedMember.UserName}" Margin="2,0,0,5"/>
+            <!-- Phonenumber -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Phonenumber:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedMember.PhoneNumber}" Margin="2,0,0,5"/>
+            <!-- Email -->
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Email:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedMember.Email}" Margin="2,0,0,5"/>
+        </Grid>
+    </Grid>
+</Window>
