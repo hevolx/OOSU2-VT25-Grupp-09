@@ -35,16 +35,6 @@ namespace MemberPresentation.Services
             return new ObservableCollection<T>(getData(Id));
         }
 
-        public ObservableCollection<EquipmentLoan> GetAllEquipmentLoans()
-        {
-            return new ObservableCollection<EquipmentLoan>(_equipmentLoanController.GetAllEquipmentLoan());
-        }
-
-        public ObservableCollection<Equipment> GetAllEquipments()
-        {
-            return new ObservableCollection<Equipment>(_equipmentController.GetAllEquipment());
-        }
-
         /// <summary>
         /// Operation för att ladda in data i datagriden
         /// </summary>

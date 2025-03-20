@@ -17,6 +17,8 @@ namespace MemberPresentation.ViewModel
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
+
+        [ObservableProperty]
         private Member _currentMember;
 
         [ObservableProperty]
@@ -55,7 +57,7 @@ namespace MemberPresentation.ViewModel
             _dataLoaderService = new DataLoaderService(_equipmentController, null, _equipmentLoanController, null, null, null);
             EquipmentLoans = new ObservableCollection<EquipmentLoan>(); // Initialize empty
             Equipments = new ObservableCollection<Equipment>(); // Initialize empty
-            _currentMember = SessionManagerService.Instance.CurrentUser as Member;
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
 
             LoadEquipments();
             LoadEquipmentLoans();
@@ -80,7 +82,7 @@ namespace MemberPresentation.ViewModel
         private void LoadEquipmentLoans()
         {
             EquipmentLoans.Clear();
-            IEnumerable<EquipmentLoan> equipmentLoans = _equipmentLoanController.GetAllEquipmentLoan();
+            IEnumerable<EquipmentLoan> equipmentLoans = _equipmentLoanController.GetAllEquipmentLoan(CurrentMember);
             foreach (EquipmentLoan equipmentloan in equipmentLoans)
             {
                 EquipmentLoans.Add(equipmentloan);
