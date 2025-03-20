@@ -16,7 +16,7 @@ namespace MemberPresentation.ViewModel
         private readonly TrainingSessionController _trainingSessionController;
         private Member currentMember;
 
-
+        //
         /// <summary>
         /// Collection of training sessions.
         /// </summary>
