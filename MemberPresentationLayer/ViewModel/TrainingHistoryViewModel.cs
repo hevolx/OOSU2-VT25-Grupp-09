@@ -19,6 +19,7 @@ namespace MemberPresentation.ViewModel
     {
         private readonly ParticipationController _participationController;
         private readonly SessionManagerService _sessionManager;
+        private readonly INavigationService _navigationService;
         private bool _isClosing;
 
         [ObservableProperty]
@@ -29,6 +30,7 @@ namespace MemberPresentation.ViewModel
             _participationController = new ParticipationController();
             _sessionManager = SessionManagerService.Instance; // Hämta Singleton-instansen
             _pastTrainingSessions = new ObservableCollection<TrainingSession>();
+            _navigationService = new NavigationService();
             LoadPastTrainingSessions();
         }
 
@@ -67,11 +69,9 @@ namespace MemberPresentation.ViewModel
         }
 
         [RelayCommand]
-        private void Close()
+        private void GoBack()
         {
-            _isClosing = true;
-            var window = Application.Current.Windows.OfType<TrainingHistoryView>().FirstOrDefault();
-            window?.Close();
+            _navigationService.GoBack();
         }
     }
 }
