@@ -31,6 +31,9 @@ namespace MemberPresentation.ViewModel
         private Member currentMember;
 
         [ObservableProperty]
+        private string fullName;
+
+        [ObservableProperty]
         private bool isEditMode;
 
         [ObservableProperty]
@@ -91,33 +94,16 @@ namespace MemberPresentation.ViewModel
 
             LoadCalorieData();
             LoadMemberImage();
-            LoadMemberData();
+            FullName = CurrentMember.FullName;
         }
         #endregion
 
         #region "Helper Properties"
-        public string FullName => CurrentMember.FullName;
         #endregion
 
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
-        private void LoadMemberData()
-        {
-            if (CurrentMember == null)
-            {
-                return;
-            }
 
-            // Load member participations
-            Participations = new ObservableCollection<Participation>(
-                _participationController.GetParticipationsByMemberId(CurrentMember.MemberId));
-
-            // Load member image
-            LoadMemberImage();
-
-            // Load calorie data
-            LoadCalorieData();
-        }
         private void LoadCalorieData()
         {
             // IEnumerable<Participation>
@@ -160,11 +146,6 @@ namespace MemberPresentation.ViewModel
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
         private void Save()
         {
-            if (CurrentMember == null)
-            {
-                return;
-            }
-
             // Update current member with edited values
             CurrentMember.FirstName = EditMember.FirstName;
             CurrentMember.LastName = EditMember.LastName;
@@ -177,9 +158,8 @@ namespace MemberPresentation.ViewModel
 
             // Save changes to the database
             _memberController.UpdateMember(CurrentMember);
-
+            FullName = CurrentMember.FullName;
             IsEditMode = false;
-            LoadMemberData();
         }
 
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
