@@ -50,6 +50,9 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserPicture")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("CoachId");
 
                     b.ToTable("Coaches");
@@ -179,6 +182,9 @@ namespace Datalayer.Migrations
 
                     b.Property<string>("UserName")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserPicture")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<double>("Weight")

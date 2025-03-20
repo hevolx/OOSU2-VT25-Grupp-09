@@ -12,5 +12,9 @@ namespace CoachPresentation.Services
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+        public void AddUser(string message)
+        {
+            MessageBox.Show(message, "Added", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }

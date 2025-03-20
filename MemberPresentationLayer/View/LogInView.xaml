@@ -6,7 +6,7 @@
         xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
         xmlns:local="clr-namespace:MemberPresentation.View"
         mc:Ignorable="d"
-        Title="{Binding WindowTitle}" Height="450" Width="1000">
+        Title="{Binding WindowTitle}" Height="600" Width="350">
     <Window.DataContext>
         <viewmodels:LogInViewModel/>
     </Window.DataContext>
@@ -30,35 +30,45 @@
                 </Grid.RowDefinitions>
                 <TextBlock Text="User Name" 
                    Grid.Row="0"
-                   Margin="0,15"
                    HorizontalAlignment="Left"/>
                 <TextBox  Grid.Column="1"
                   Grid.Row="1"
                   Padding="0,5"
-                  Width="255"
+                  Width="250"
                   HorizontalAlignment="Left"
                   Text="{Binding UserName, Mode=TwoWay,
                 UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Text="Password" 
                    Grid.Row="2"
-                   Margin="0,15"
                    HorizontalAlignment="Left"/>
                 <TextBox Grid.Row="3"
                       Text="{Binding Password, Mode=TwoWay, 
                 UpdateSourceTrigger=PropertyChanged}"
                       Padding="0,5"                           
-                      Width="255"
+                      Width="250"
                       HorizontalAlignment="Left"/>
             </Grid>
-            <Button x:Name="LoginBtn" 
-                    Content="Login" 
-                    Foreground="White"
-                    Background="Black"
-                    Margin="0,25"
-                    Command="{Binding LogInCommand}"
-                    CommandParameter="{Binding UserName}"
-                    Height="35"
-                    Width="250"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="LoginBtn" 
+                        Content="Login" 
+                        Foreground="White"
+                        Background="Black"
+                        Margin="10"
+                        Command="{Binding LogInCommand}"
+                        CommandParameter="{Binding UserName}"
+                        Height="35"
+                        Width="100"/>
+                <Button x:Name="RegisterinBtn" 
+                        Content="Register" 
+                        Foreground="White"
+                        Background="Black"
+                        Margin="10"
+                        Command="{Binding LogInCommand}"
+                        CommandParameter="{Binding UserName}"
+                        Height="35"
+                        Width="100"/>
+            </StackPanel>
+            
         </StackPanel>
     </Grid>
 </Window>
