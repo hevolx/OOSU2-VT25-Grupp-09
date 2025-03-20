@@ -90,7 +90,7 @@ namespace MemberPresentation.ViewModel
                 }
                 catch (Exception ex)
                 {
-                    // Log or handle the exception
+                    
                     MemberImageSource = null;
                 }
             }
