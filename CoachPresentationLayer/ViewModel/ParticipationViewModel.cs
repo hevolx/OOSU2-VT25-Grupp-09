@@ -125,6 +125,26 @@ namespace CoachPresentation.ViewModel
             LoadParticipations(_trainingSession);
         }
 
+        [RelayCommand]
+        private void ToggleAttendance(Participation participation)
+        {
+            if (participation == null)
+            {
+                _messageService.ShowErrorMessage("Please select a participant first.");
+                return;
+            }
+
+            try
+            {
+                _participationController.MarkAttendance(participation.ParticipationId, !participation.HasAttended);
+                LoadParticipations(_trainingSession); // Reload to refresh the view
+                _messageService.ShowSuccessMessage($"Attendance updated for {participation.Member?.FullName}");
+            }
+            catch (Exception ex)
+            {
+                _messageService.ShowErrorMessage($"Error updating attendance: {ex.Message}");
+            }
+        }
 
         [RelayCommand]
         private void GoBack()

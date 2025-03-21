@@ -30,6 +30,9 @@ namespace MemberPresentation.ViewModel
         private string fullName;
 
         [ObservableProperty]
+        private int points;
+
+        [ObservableProperty]
         private bool isEditMode;
 
         [ObservableProperty]
@@ -92,6 +95,7 @@ namespace MemberPresentation.ViewModel
             LoadCalorieData();
             LoadMemberImage();
             FullName = CurrentMember.FullName;
+            Points = CurrentMember.Points;
         }
         #endregion
 
@@ -198,10 +202,12 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
+
         [RelayCommand]
         private void ViewTrainingHistory()
         {
             _navigationService.ViewTrainingHistory();
+        
         }
         #endregion
 

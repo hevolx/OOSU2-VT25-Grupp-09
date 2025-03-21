@@ -142,13 +142,6 @@ namespace MemberPresentation.ViewModel
             LoadParticipations();
         }
 
-        [RelayCommand]
-        private void NavigateToTrainingSession()
-        {
-            _navigationService.NavigateToTrainingSession();
-            _windowService.CloseWindow(); // Denna kod fungerar inte! #HELPNEEDED
-        }
-
         private void LoadCoachImage()
         {
             if (trainingSession.Coach.UserPicture != null)

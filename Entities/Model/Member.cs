@@ -20,8 +20,12 @@ namespace Entities.Model
 
         public double Weight { get; set; }
 
+        // Changed from nullable int to non-nullable with default value
+        public int Points { get; set; } = 0;
+
         [NotMapped] // Detta gör att egenskapen inte lagras i databasen
         public string FullName => $"{FirstName} {LastName}";
+
         public ICollection<Participation>? Participations { get; set; }
         public ICollection<EquipmentLoan>? EquipmentLoans { get; set; }
 

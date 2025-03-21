@@ -16,6 +16,8 @@ namespace Entities.Model
         public int TrainingSessionId { get; set; }
         public TrainingSession? TrainingSession { get; set; }
 
+        public bool HasAttended { get; set; } = false;
+
         [NotMapped]
         public int Calories
         {

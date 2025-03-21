@@ -1,18 +1,9 @@
 ﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
-using MemberPresentation.ViewModel;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 
 namespace MemberPresentation.ViewModel
 {
@@ -25,7 +16,10 @@ namespace MemberPresentation.ViewModel
 
         #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Member> members;        
+        private ObservableCollection<Member> members;
+
+        [ObservableProperty]
+        private int points;
 
         [ObservableProperty]
         private Member selectedMember;
@@ -46,6 +40,7 @@ namespace MemberPresentation.ViewModel
             // Ladda alla medlemmar
             Members = new ObservableCollection<Member>(_memberController.GetAllMembers());
 
+
             
             PropertyChanged += (s, e) =>
             {
@@ -58,48 +53,34 @@ namespace MemberPresentation.ViewModel
             };
 
 
+
+            LoadMemberData();
+
         }
         #endregion
 
-        #region "Commands"
-        
-        #endregion
-
         #region "Helper Methods"
-        
-
         private void LoadMemberData()
         {
             if (SelectedMember != null)
             {
                 LoadMemberImage();
+                Points = SelectedMember.Points;
                 IsMemberSelected = true;
-                
+
             }
             else
             {
                 MemberImageSource = null;
-                IsMemberSelected = false; 
+                IsMemberSelected = false;
             }
         }
 
         private void LoadMemberImage()
         {
-            if (SelectedMember?.UserPicture != null)
+            if (SelectedMember.UserPicture != null)
             {
-                try
-                {
-                    MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
-                }
-                catch (Exception ex)
-                {
-                    
-                    MemberImageSource = null;
-                }
-            }
-            else
-            {
-                MemberImageSource = null;
+                MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
             }
         }
         #endregion
