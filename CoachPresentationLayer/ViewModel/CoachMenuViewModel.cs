@@ -2,31 +2,41 @@
 using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
-using System.Windows.Input;
 
 namespace CoachPresentation.ViewModel
 {
     public partial class CoachMenuViewModel : ViewModelBase
     {
+        #region "Controller and Services"
+        // NavigationService används för att navigera mellan sidor.
         private readonly INavigationService _navigationService;
-        private readonly IMessageService _messageService;
-        private readonly CoachController _coachController;
-        private readonly MemberController _memberController;
 
+        // MessageService används för att visa meddelanden till användaren.
+        private readonly IMessageService _messageService;
+
+        // Coachcontroller används för att hantera logiken för coacher.
+        private readonly CoachController _coachController;
+        #endregion
+
+
+        #region "Constructor"
         public CoachMenuViewModel()
         {
+            // Hämtar den nuvarande inloggade coachen genom Singleton mönster.
             Coach currentCoach = SessionManager.Instance.CurrentUser as Coach;
+
+            // Services
             _navigationService = new NavigationService();
             _messageService = new MessageService();
+
+            // Controllers
             _coachController = new CoachController();
-            _memberController = new MemberController();
 
-            AddRandomCoachAsyncCommand = new AsyncRelayCommand(AddRandomCoachAsync);
-            AddRandomMemberAsyncCommand = new AsyncRelayCommand(AddRandomMemberAsync);
+
         }
+        #endregion
 
-        public ICommand AddRandomCoachAsyncCommand { get; }
-        public ICommand AddRandomMemberAsyncCommand { get; }
+        #region "Commands"
         [RelayCommand]
         private void NavigateToEquipment()
         {
@@ -50,34 +60,35 @@ namespace CoachPresentation.ViewModel
             _navigationService.GoBack();
         }
 
+        [RelayCommand]
         private async Task AddRandomCoachAsync()
         {
             try
             {
+                // Await används för att vänta på att metoden ska bli klar innan den går vidare.
                 await _coachController.AddRandomCoachFromApiAsync();
                 _messageService.AddUser("Random Coach Added!");
-                // Optionally: Add UI feedback, e.g., MessageBox.Show("Random Coach Added!");
             }
             catch (Exception ex)
             {
-                // Log the exception or show a message
+                // Ifall fel uppstår fångas det här och ett felmeddelande visas.
                 _messageService.ShowErrorMessage($"Error: {ex.Message}");
             }
         }
 
+        [RelayCommand]
         private async Task AddRandomMemberAsync()
         {
             try
             {
                 await _coachController.AddRandomMemberFromApiAsync();
                 _messageService.AddUser("Random Member Added!");
-                // Optionally: Add UI feedback, e.g., MessageBox.Show("Random Member Added!");
             }
             catch (Exception ex)
             {
-                // Log the exception or show a message
                 _messageService.ShowErrorMessage($"Error: {ex.Message}");
             }
         }
+        #endregion
     }
 }

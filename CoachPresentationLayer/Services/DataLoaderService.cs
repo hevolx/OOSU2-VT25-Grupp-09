@@ -1,7 +1,6 @@
 using Businesslayer;
 using Entities.Model;
 using System.Windows;
-using System.Windows.Controls;
 
 namespace CoachPresentation.Services
 {
@@ -22,40 +21,6 @@ namespace CoachPresentation.Services
             _coachController = coachController;
             _trainingSessionController = trainingSessionController;
             _participationController = participationController;
-        }
-
-        /// <summary>
-        /// Operation för att ladda in data i datagriden
-        /// </summary>
-        /// <typeparam name="T">Typen av data som ska laddas</typeparam>
-        /// <param name="getData">Funktion som hämtar data</param>
-        /// <param name="dataGrid">DataGrid där data ska visas</param>
-        public void LoadData<T>(Func<IEnumerable<T>> getData, DataGrid dataGrid)
-        {
-            var data = getData();
-            dataGrid.ItemsSource = data.ToList();
-        }
-        /// <summary>
-        /// Operation för att ladda in data i datagriden
-        /// </summary>
-        /// <param name="Id">Id för att specificera vad för data</param>
-
-        public void LoadData<T>(Func<int, IEnumerable<T>> getData, int Id, DataGrid dataGrid)
-        {
-            var data = getData(Id);
-            dataGrid.ItemsSource = data.ToList();
-        }
-
-        /// <summary>
-        /// Operation för att ladda in data i combobox
-        /// </summary>
-        /// <typeparam name="T">Typen av data som ska laddas</typeparam>
-        /// <param name="getData">Funktion som hämtar data</param>
-        /// <param name="comboBox">ComboBox där data ska visas</param>
-        public void LoadData<T>(Func<IEnumerable<T>> getData, ComboBox comboBox)
-        {
-            var data = getData();
-            comboBox.ItemsSource = data.ToList();
         }
 
         /// <summary>

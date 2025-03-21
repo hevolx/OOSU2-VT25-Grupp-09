@@ -10,9 +10,6 @@ namespace Businesslayer
         private readonly IUnitOfWork _unitOfWork;
         private readonly ApiService _apiService;
 
-        /// <summary>
-        /// Konstruktor som instansierar UnitOfWork via dependency injection, [detta stämmer inte!!!]
-        /// </summary>
         public MemberController()
         {
             _unitOfWork = new UnitOfWork();
@@ -55,10 +52,9 @@ namespace Businesslayer
             return _unitOfWork.Members.GetActiveMembers();
         }
 
-        //Metod för att logga in en användare, kan senare flyttas till en egen controller
-        public Member Login(string username, string password)
+        public IEnumerable<Member> GetNonActiveMembers()
         {
-            return _unitOfWork.Members.Find(m => m.UserName == username && m.Password == password).FirstOrDefault();
+            return _unitOfWork.Members.GetNonActiveMembers();
         }
     }
 }

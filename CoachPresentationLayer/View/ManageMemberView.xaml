@@ -21,9 +21,9 @@
         </Grid.ColumnDefinitions>
 
         <!-- DataGrid to display the members -->
-        <DataGrid ItemsSource="{Binding MemberList}" 
+        <DataGrid ItemsSource="{Binding Members}" 
                   SelectedItem="{Binding SelectedMember, Mode=TwoWay}"
-                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
+                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="First name" Binding="{Binding FirstName}" Width="*"/>
                 <DataGridTextColumn Header="Last name" Binding="{Binding LastName}" Width="*"/>
@@ -96,9 +96,13 @@
                         Margin="5" Width="100" Height="30"/>
                 <Button Content="Update" Command="{Binding UpdateMemberCommand}" 
                         Margin="5" Width="100" Height="30"/>
-                <Button Content="Active" Command="{Binding ViewActiveMembersCommand}" 
-                        Margin="5" Width="100" Height="30"
-                        />
+                <ComboBox SelectedValue="{Binding SelectedFilterOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedValuePath="Content"
+                          Width="120" Height="35">
+                    <ComboBoxItem Content="All" />
+                    <ComboBoxItem Content="Active" />
+                    <ComboBoxItem Content="Not active" />
+                </ComboBox>
                 <Button Content="Back" Command="{Binding GoBackCommand}" 
                         Margin="5" Width="100" Height="30"
                         Background="Red"/>
