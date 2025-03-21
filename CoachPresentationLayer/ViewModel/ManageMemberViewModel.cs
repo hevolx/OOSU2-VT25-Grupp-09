@@ -21,7 +21,7 @@ namespace CoachPresentation.ViewModel
 
         #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Member> _memberList;
+        private ObservableCollection<Member> _members;
 
         [ObservableProperty]
         private Member _selectedMember;
@@ -52,17 +52,20 @@ namespace CoachPresentation.ViewModel
 
         [ObservableProperty]
         private bool _paymentStatus;
+
+        [ObservableProperty]
+        private string _selectedFilterOption;
         #endregion
 
         #region "Constructor"
         public ManageMemberViewModel()
         {
-            // Initialize MemberList
-            MemberList = new ObservableCollection<Member>();
-
-
             // Controller
             _memberController = new MemberController();
+
+            // Initialize MemberList
+            Members = new ObservableCollection<Member>();
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
 
             // Services
             _messageService = new MessageService();
@@ -76,11 +79,11 @@ namespace CoachPresentation.ViewModel
         #region "Helper methods"
         private void LoadMembers()
         {
-            MemberList.Clear();
+            Members.Clear();
             IEnumerable<Member> members = _memberController.GetAllMembers();
             foreach (Member member in members)
             {
-                MemberList.Add(member);
+                Members.Add(member);
             }
         }
 
@@ -158,6 +161,32 @@ namespace CoachPresentation.ViewModel
 
 
             }
+        }
+        partial void OnSelectedFilterOptionChanged(string value)
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                FilterMembers();
+            }
+        }
+        private void FilterMembers()
+        {
+            IEnumerable<Member> filteredMembers;
+
+            switch (SelectedFilterOption)
+            {
+                case "Active":
+                    filteredMembers = _memberController.GetActiveMembers();
+                    break;
+                case "Not active":
+                    filteredMembers = _memberController.GetNonActiveMembers();
+                    break;
+                default:
+                    filteredMembers = _memberController.GetAllMembers();
+                    break;
+            }
+
+            Members = new ObservableCollection<Member>(filteredMembers);
         }
         #endregion
 
@@ -243,11 +272,6 @@ namespace CoachPresentation.ViewModel
             LoadMembers();
         }
 
-        [RelayCommand]
-        private void ViewActiveMembers()
-        {
-            LoadMembers(); // Ladda bara aktiva medlemmar
-        }
         #endregion
     }
 }

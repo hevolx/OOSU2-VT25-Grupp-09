@@ -8,6 +8,6 @@ namespace Datalayer.Repositories.Interfaces
         public void Update(Member member);
         public User AuthenticateMember(string username, string password);
         public IEnumerable<Member> GetActiveMembers();
-
+        public IEnumerable<Member> GetNonActiveMembers();
     }
 }

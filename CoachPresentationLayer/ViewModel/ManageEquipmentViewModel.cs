@@ -60,6 +60,10 @@ namespace CoachPresentation.ViewModel
             _messageService = new MessageService();
             _navigationService = new NavigationService();
 
+            // Instansiera collections
+            _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null, null, null);
+
+
             // Sätter filtret till att ladda all utrustning vid start (vilket gör att vi inte behöver implementera en "LoadEquipment" metod)
             SelectedFilter = "Alla";
         }

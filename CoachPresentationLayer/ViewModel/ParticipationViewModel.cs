@@ -54,6 +54,7 @@ namespace CoachPresentation.ViewModel
             Participations = new ObservableCollection<Participation>();
             AvailableMembers = new ObservableCollection<Member>();
             TrainingSession = CurrentTrainingSession;
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
             // Metod för att ladda in data vid start
             LoadAvailableMembers();
@@ -100,7 +101,7 @@ namespace CoachPresentation.ViewModel
                 return;
             }
 
-            if (_participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, _trainingSession.TrainingSessionId))
+            if (_participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, TrainingSession.TrainingSessionId))
             {
                 _messageService.ShowErrorMessage($"Member {SelectedMember.FullName} is already added to this session!");
                 return;
@@ -108,7 +109,7 @@ namespace CoachPresentation.ViewModel
 
             Participation participant = new Participation
             {
-                TrainingSessionId = _trainingSession.TrainingSessionId,
+                TrainingSessionId = TrainingSession.TrainingSessionId,
                 MemberId = SelectedMember.MemberId
             };
 

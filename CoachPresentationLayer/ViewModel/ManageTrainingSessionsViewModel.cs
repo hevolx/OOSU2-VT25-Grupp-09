@@ -75,6 +75,8 @@ namespace CoachPresentation.ViewModel
             // Instansiera
             Coaches = new ObservableCollection<Coach>();
             TrainingSessions = new ObservableCollection<TrainingSession>();
+            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController, null);
+
             LoadCoaches();
             LoadTrainingSessions();
         }

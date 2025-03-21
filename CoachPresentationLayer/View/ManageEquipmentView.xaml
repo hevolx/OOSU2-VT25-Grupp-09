@@ -23,7 +23,7 @@
         <!-- DataGrid for Equipment -->
         <DataGrid ItemsSource="{Binding EquipmentList}" 
                   SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
-                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top">
+                  AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Equipment Name" Binding="{Binding EquipmentName}" Width="*"/>
                 <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
