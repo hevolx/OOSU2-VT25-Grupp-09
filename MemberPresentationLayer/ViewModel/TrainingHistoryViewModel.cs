@@ -9,16 +9,24 @@ namespace MemberPresentation.ViewModel
 {
     public partial class TrainingHistoryViewModel : ViewModelBase
     {
+        #region "Controllers and Services"
         private readonly ParticipationController _participationController;
         private readonly SessionManagerService _sessionManager;
         private readonly INavigationService _navigationService;
         private bool _isClosing;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
+        #endregion
+
+
+        #region "Constructor"
 
         [ObservableProperty]
         private Member _currentMember;
+
 
         public TrainingHistoryViewModel()
         {
@@ -28,7 +36,9 @@ namespace MemberPresentation.ViewModel
             _navigationService = new NavigationService();
             LoadPastTrainingSessions();
         }
+        #endregion
 
+        #region "Helper Methods"
         private void LoadPastTrainingSessions()
         {
             PastTrainingSessions.Clear(); // Rensa befintliga objekt
@@ -45,11 +55,14 @@ namespace MemberPresentation.ViewModel
                 }
             }
         }
+        #endregion
 
+        #region "Commands"
         [RelayCommand]
         private void GoBack()
         {
             _navigationService.GoBack();
         }
+        #endregion
     }
 }

@@ -16,12 +16,15 @@ namespace MemberPresentation.ViewModel
     // ViewModelBase är en klass som ärver från ObservableObject och implementerar INotifyPropertyChanged
     public partial class LogInViewModel : ViewModelBase
     {
+        #region "Controller"
         private readonly LogInController _logInController;
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly MemberController _memberController;
         private readonly IFileDialogService _fileDialogService;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private string userName = string.Empty;
 
@@ -39,7 +42,9 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private BitmapImage memberImageSource;
+        #endregion
 
+        #region "Constructor"
         public LogInViewModel()
         {
             _logInController = new LogInController();
@@ -57,7 +62,12 @@ namespace MemberPresentation.ViewModel
                 Email = string.Empty
             };
         }
+        #endregion
 
+        #region "Commands"
+        /// <summary>
+        /// Log in metod som autentiserar användare mot databasen
+        /// </summary>
         [RelayCommand]
         private void LogIn()
         {
@@ -65,11 +75,11 @@ namespace MemberPresentation.ViewModel
 
             if (authenticatedUser != null && authenticatedUser is Member member)
             {
-                // Set the user in SessionManager
+                //Om autentiseringen lyckas sätts den autentiserade medlemmen som den aktuella användaren genom SessionManagerService
                 SessionManagerService.Instance.CurrentUser = member;
                 _messageService.ShowSuccessMessage($"Logged in successfully as {member.FullName}");
 
-                // Navigera vidare här om nödvändigt
+                //När autentisering lyckas så skickas du till nytt fönster genom navigation service
                 _navigationService.NavigateToMemberMeny();
 
             }
@@ -90,9 +100,7 @@ namespace MemberPresentation.ViewModel
         private void Register()
         {
             if (IsRegisterMode)
-            {
-                // Implement the logic to save the new member registration
-                // For now, just switch back to login mode
+            {               
                 IsRegisterMode = false;
                 WindowTitle = "Login";
             }
@@ -107,8 +115,7 @@ namespace MemberPresentation.ViewModel
         private void CancelRegister()
         {
             IsRegisterMode = false;
-            WindowTitle = "Login";
-            // Clear the textboxes
+            WindowTitle = "Login";            
             UserName = string.Empty;
             Password = string.Empty;
             RegisterMember = new Member
@@ -157,5 +164,6 @@ namespace MemberPresentation.ViewModel
                 MemberImageSource = new BitmapImage(new Uri(filePath));
             }
         }
+        #endregion
     }
 }

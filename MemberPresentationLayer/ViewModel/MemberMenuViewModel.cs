@@ -9,15 +9,23 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class MemberMenuViewModel : ViewModelBase
     {
+        #region "Service"
         private readonly INavigationService _navigationService;
+        #endregion
 
+        #region "Constructor"
         public MemberMenuViewModel()
         {
             Member currentMember = SessionManagerService.Instance.CurrentUser as Member;
             _navigationService = new NavigationService();
 
         }
+        #endregion
 
+        #region "Commands"
+        /// <summary>
+        ///  Alla commands här använder sig av navigation service för att följa dependency inversion
+        /// </summary>
         [RelayCommand]
         private void NavigateToTrainingSession()
         {
@@ -48,7 +56,7 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
-
+        #endregion
 
     }
 }

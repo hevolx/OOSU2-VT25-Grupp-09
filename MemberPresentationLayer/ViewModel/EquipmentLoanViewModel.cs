@@ -12,12 +12,15 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class EquipmentLoanViewModel : ViewModelBase
     {
+        #region "Controllers"
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private Member _currentMember;
 
@@ -44,7 +47,9 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private DateTime? _endTime;
+        #endregion
 
+        #region "Constrcuctor"
         /// <summary>
         /// Initializes a new instance of the <see cref="ListTrainingSessionViewModel"/> class.
         /// </summary>
@@ -63,12 +68,9 @@ namespace MemberPresentation.ViewModel
             LoadEquipmentLoans();
         }
 
-        [RelayCommand]
-        private void GoBack()
-        {
-            _navigationService.GoBack();
-        }
+        #endregion
 
+        #region "Helper Methods"
         /// <summary>
         /// Loads the training sessions from the controller.
         /// </summary>
@@ -95,8 +97,21 @@ namespace MemberPresentation.ViewModel
             }
 
         }
+        #endregion
+
+        #region "Commands"
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
 
         #region "Add equipment loan"
+
+        /// <summary>
+        /// Metod som körs när det finns datum ifyllt och användare har valt en utrustning.
+        /// Skapar en ny "EquipmentLoan" instans och läggs til lgenom dataloader-metoden
+        /// </summary>
         [RelayCommand]
         private void AddEquipmentLoan()
         {
@@ -135,6 +150,7 @@ namespace MemberPresentation.ViewModel
             }
             LoadEquipmentLoans();
         }
+        #endregion
         #endregion
     }
 }

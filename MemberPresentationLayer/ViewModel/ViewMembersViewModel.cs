@@ -40,7 +40,22 @@ namespace MemberPresentation.ViewModel
             // Ladda alla medlemmar
             Members = new ObservableCollection<Member>(_memberController.GetAllMembers());
 
+
+            
+            PropertyChanged += (s, e) =>
+            {
+                //Kontrollerar om den egenskap som ändrades är SelectedMember
+                if (e.PropertyName == nameof(SelectedMember))
+                {
+                    //Om Selected member ändras, laddas ny member
+                    LoadMemberData();
+                }
+            };
+
+
+
             LoadMemberData();
+
         }
         #endregion
 
