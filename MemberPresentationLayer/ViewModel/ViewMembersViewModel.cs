@@ -19,9 +19,6 @@ namespace MemberPresentation.ViewModel
         private ObservableCollection<Member> members;
 
         [ObservableProperty]
-        private Member currentMember;
-
-        [ObservableProperty]
         private int points;
 
         [ObservableProperty]
@@ -37,37 +34,23 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public ViewMembersViewModel()
         {
-            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             _memberController = new MemberController();
             _navigationService = new Services.NavigationService();
 
             // Ladda alla medlemmar
             Members = new ObservableCollection<Member>(_memberController.GetAllMembers());
 
-            PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName == nameof(SelectedMember))
-                {
-                    LoadMemberData();
-                }
-            };
-
-            Points = CurrentMember.Points;
+            LoadMemberData();
         }
         #endregion
 
-        #region "Commands"
-
-        #endregion
-
         #region "Helper Methods"
-
-
         private void LoadMemberData()
         {
             if (SelectedMember != null)
             {
                 LoadMemberImage();
+                Points = SelectedMember.Points;
                 IsMemberSelected = true;
 
             }
@@ -80,21 +63,9 @@ namespace MemberPresentation.ViewModel
 
         private void LoadMemberImage()
         {
-            if (SelectedMember?.UserPicture != null)
+            if (SelectedMember.UserPicture != null)
             {
-                try
-                {
-                    MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
-                }
-                catch (Exception ex)
-                {
-
-                    MemberImageSource = null;
-                }
-            }
-            else
-            {
-                MemberImageSource = null;
+                MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
             }
         }
         #endregion

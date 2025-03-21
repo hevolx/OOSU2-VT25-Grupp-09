@@ -11,7 +11,7 @@
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
     <Window.DataContext>
-        <viewmodels:ParticipationViewModel d:IsDataSource="True"/>
+        <viewmodels:ParticipationViewModel/>
     </Window.DataContext>
     <Grid>
         
