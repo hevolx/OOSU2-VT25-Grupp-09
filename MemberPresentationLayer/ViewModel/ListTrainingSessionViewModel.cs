@@ -12,11 +12,13 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class ListTrainingSessionViewModel : ViewModelBase
     {
+        #region "Controllers"
         private readonly INavigationService _navigationService;
         private readonly TrainingSessionController _trainingSessionController;
         private Member currentMember;
+        #endregion
 
-
+        #region "Properties"
         /// <summary>
         /// Collection of training sessions.
         /// </summary>
@@ -34,7 +36,9 @@ namespace MemberPresentation.ViewModel
         /// </summary>
         [ObservableProperty]
         private string selectedFilter;
+        #endregion
 
+        #region "Constructor"
         /// <summary>
         /// Initializes a new instance of the <see cref="ListTrainingSessionViewModel"/> class.
         /// </summary>
@@ -45,29 +49,23 @@ namespace MemberPresentation.ViewModel
             TrainingSessions = new ObservableCollection<TrainingSession>(); // Initialize empty
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
             SelectedFilter = "All training sessions";
-            //LoadTrainingSessions();
+            
         }
+        #endregion
 
-        ///// <summary>
-        ///// Loads the training sessions from the controller.
-        ///// </summary>
-        //private void LoadTrainingSessions()
-        //{
-        //    IEnumerable<TrainingSession> trainingSessions = _trainingSessionController.GetAllTrainingSessions();
-        //    foreach (TrainingSession trainingSession in trainingSessions)
-        //    {
-        //        TrainingSessions.Add(trainingSession);
-        //    }
-        //}
-
+        #region "Helper properties"
         partial void OnSelectedFilterChanged(string value)
         {
             FilterByAvailableOrBookedTrainingSession();
         }
-
+        /// <summary>
+        /// Denna metod används för comboboxen för att filtrera mellan alla, mina och bookningsbara träningssessioner
+        /// </summary>
         private void FilterByAvailableOrBookedTrainingSession()
         {
             TrainingSessions.Clear();
+            //Deklarerar en lokal variabel för att temporärt hålla de filtrerade träningspassen
+            //Man kan säga att "trainingSessions kommer att innehålla olika uppsättningar av Trainingsession-objekt beroende på switch satsen
             IEnumerable<TrainingSession> trainingSessions = TrainingSessions;
 
             switch (SelectedFilter)
@@ -91,8 +89,9 @@ namespace MemberPresentation.ViewModel
                 TrainingSessions.Add(session);
             }
         }
+        #endregion
 
-
+        #region "Commands"
         [RelayCommand]
         private void NavigateToSpecificTrainingSession()
         {
@@ -107,5 +106,6 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
+        #endregion
     }
 }

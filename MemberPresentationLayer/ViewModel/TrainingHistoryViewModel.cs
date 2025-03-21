@@ -17,14 +17,19 @@ namespace MemberPresentation.ViewModel
 {
     public partial class TrainingHistoryViewModel : ViewModelBase
     {
+        #region "Controllers and Services"
         private readonly ParticipationController _participationController;
         private readonly SessionManagerService _sessionManager;
         private readonly INavigationService _navigationService;
         private bool _isClosing;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
+        #endregion
 
+        #region "Constructor"
         public TrainingHistoryViewModel()
         {
             _participationController = new ParticipationController();
@@ -33,7 +38,9 @@ namespace MemberPresentation.ViewModel
             _navigationService = new NavigationService();
             LoadPastTrainingSessions();
         }
+        #endregion
 
+        #region "Helper Methods"
         private void LoadPastTrainingSessions()
         {
             if (_isClosing)
@@ -67,11 +74,14 @@ namespace MemberPresentation.ViewModel
                 }
             }
         }
+        #endregion
 
+        #region "Commands"
         [RelayCommand]
         private void GoBack()
         {
             _navigationService.GoBack();
         }
+        #endregion
     }
 }

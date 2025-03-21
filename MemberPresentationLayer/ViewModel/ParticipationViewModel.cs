@@ -13,8 +13,7 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class ParticipationViewModel : ViewModelBase
     {
-        // This static property holds the current training session.
-        // It can be accessed from anywhere in the application without needing an instance of ParticipationViewModel.
+        #region "Controllers and services"
         public static TrainingSession CurrentTrainingSession { get; set; }
         private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
@@ -22,10 +21,11 @@ namespace MemberPresentation.ViewModel
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
-        private TrainingSession trainingSession;
-        private Participation participation;
+        private TrainingSession trainingSession;       
         private Member currentMember;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private ObservableCollection<Participation> participations;
 
@@ -34,9 +34,12 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private BitmapImage coachImageSource;
+        #endregion
 
+        #region "Constructor"
         public ParticipationViewModel()
         {
+            //Sätter det aktuella träningspassen
             trainingSession = CurrentTrainingSession;
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
 
@@ -47,17 +50,17 @@ namespace MemberPresentation.ViewModel
             _memberController = new MemberController();
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
+            //Skapar en tom observerbar samling för deltagande
             Participations = new ObservableCollection<Participation>();
 
-
-            // Ladda deltagare för den valda träningssessionen
-            // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
-            //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
-
+            //Laddar initial data
             LoadParticipations();
             LoadCoachImage();
         }
+        #endregion
 
+        #region "Helper Properties"
+        //Properties som exponerar data från trainingSession för att binda till UI
         public string ActivityName => trainingSession.ActivityName;
         public DateOnly StartDate => trainingSession.StartDate;
         public TimeOnly StartTime => trainingSession.StartTime;
@@ -66,13 +69,15 @@ namespace MemberPresentation.ViewModel
         public string Location => trainingSession.Location;
         public string Description => trainingSession.Description;
         public string CoachFullName => trainingSession.Coach.FullName;
+        #endregion
 
-
+        #region "Helper methods"
         private void LoadParticipations()
         {
             // Rensar listan på deltagare för att undvika dubbletter när en ny bokning görs.
             Participations.Clear();
 
+            //Hämtar deltagnade för det aktuella träningspasset via dataloader
             IEnumerable<Participation> currentTrainingSession = _dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
             foreach (Participation participants in currentTrainingSession)
             {
@@ -97,7 +102,9 @@ namespace MemberPresentation.ViewModel
                 Calories = currentMemberParticipation.Calories;
             }
         }
+        #endregion
 
+        #region "Commands"
         [RelayCommand]
         private void AddCurrentMemberToParticipation()
         {
@@ -155,5 +162,6 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
+        #endregion
     }
 }
