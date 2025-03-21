@@ -9,11 +9,17 @@ namespace CoachPresentation.ViewModel
 {
     public partial class ManageMemberViewModel : ViewModelBase
     {
+        #region "Controller and Services"
+        // Controller
         private readonly MemberController _memberController;
+
+        // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
         private readonly INavigationService _navigationService;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
         private ObservableCollection<Member> _memberList;
 
@@ -46,102 +52,36 @@ namespace CoachPresentation.ViewModel
 
         [ObservableProperty]
         private bool _paymentStatus;
+        #endregion
 
+        #region "Constructor"
         public ManageMemberViewModel()
         {
+            // Initialize MemberList
+            MemberList = new ObservableCollection<Member>();
+
+
+            // Controller
             _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
+
+            // Services
             _messageService = new MessageService();
             _navigationService = new NavigationService();
-            LoadMembers(); // Ladda initial data
-        }
 
-        private void LoadMembers(bool activeOnly = false)
-        {
-            try
-            {
-                var members = activeOnly ? _memberController.GetActiveMembers() : _memberController.GetAllMembers();
-                MemberList = new ObservableCollection<Member>(members);
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading members: {ex.Message}");
-            }
-        }
-
-        [RelayCommand]
-        private void AddMember()
-        {
-            if (!ValidateInput(isUpdate: false)) return;
-
-            var member = new Member
-            {
-                FirstName = FirstName,
-                LastName = LastName,
-                UserName = UserName,
-                Password = Password,
-                DateOfBirth = DateOfBirth.Value,
-                PhoneNumber = PhoneNumber,
-                Email = Email,
-                PaymentStatus = PaymentStatus,
-                Weight = double.Parse(Weight)
-            };
-
-            _dataLoaderService.AddOrUpdateOrRemove(member);
-            LoadMembers();
-            ClearInputs();
-        }
-
-        [RelayCommand]
-        private void UpdateMember()
-        {
-            if (SelectedMember == null)
-            {
-                _messageService.ShowErrorMessage("Please select a member to update.");
-                return;
-            }
-
-            if (!ValidateInput(isUpdate: true)) return;
-
-            SelectedMember.FirstName = FirstName;
-            SelectedMember.LastName = LastName;
-            SelectedMember.UserName = UserName;
-            SelectedMember.Password = Password;
-            SelectedMember.DateOfBirth = DateOfBirth.Value;
-            SelectedMember.PhoneNumber = PhoneNumber;
-            SelectedMember.Email = Email;
-            SelectedMember.PaymentStatus = PaymentStatus;
-            SelectedMember.Weight = double.Parse(Weight);
-
-            _dataLoaderService.AddOrUpdateOrRemove(SelectedMember, true);
-            LoadMembers();
-            ClearInputs();
-        }
-
-
-        [RelayCommand]
-        private void GoBack()
-        {
-            _navigationService.GoBack();
-        }
-
-        [RelayCommand]
-        private void RemoveMember()
-        {
-            if (SelectedMember == null)
-            {
-                _messageService.ShowErrorMessage("Please select a member to remove.");
-                return;
-            }
-
-            _dataLoaderService.AddOrUpdateOrRemove(SelectedMember, false, 1);
+            // Metod för att ladda data vid start
             LoadMembers();
         }
+        #endregion
 
-        [RelayCommand]
-        private void ViewActiveMembers()
+        #region "Helper methods"
+        private void LoadMembers()
         {
-            LoadMembers(true); // Ladda bara aktiva medlemmar
+            MemberList.Clear();
+            IEnumerable<Member> members = _memberController.GetAllMembers();
+            foreach (Member member in members)
+            {
+                MemberList.Add(member);
+            }
         }
 
         private bool ValidateInput(bool isUpdate)
@@ -181,14 +121,13 @@ namespace CoachPresentation.ViewModel
                 _messageService.ShowErrorMessage("Email is required.");
                 return false;
             }
-            if (!double.TryParse(Weight, out _))
+            if (!double.TryParse(Weight, out double parsedWeight))
             {
                 _messageService.ShowErrorMessage("Weight must be a number.");
                 return false;
             }
             return true;
         }
-
         private void ClearInputs()
         {
             FirstName = string.Empty;
@@ -220,5 +159,95 @@ namespace CoachPresentation.ViewModel
 
             }
         }
+        #endregion
+
+        #region "Commands"
+        [RelayCommand]
+        private void AddMember()
+        {
+            /// <summary>
+            /// Validerar inmatningen för att uppdatera en medlem. Om inmatningen inte är giltig, avslutas metoden.
+            /// </summary>
+            bool isInputValid = ValidateInput(true);
+            if (!isInputValid)
+            {
+                return;
+            }
+
+            Member member = new Member
+            {
+                FirstName = FirstName,
+                LastName = LastName,
+                UserName = UserName,
+                Password = Password,
+                DateOfBirth = DateOfBirth.Value,
+                PhoneNumber = PhoneNumber,
+                Email = Email,
+                PaymentStatus = PaymentStatus,
+                Weight = double.Parse(Weight)
+            };
+
+            _dataLoaderService.AddOrUpdateOrRemove(member);
+            LoadMembers();
+            ClearInputs();
+        }
+
+        [RelayCommand]
+        private void UpdateMember()
+        {
+            if (SelectedMember == null)
+            {
+                _messageService.ShowErrorMessage("Please select a member to update.");
+                return;
+            }
+
+            // Se AddMember för kommentar
+            bool isInputValid = ValidateInput(true);
+            if (!isInputValid)
+            {
+                return;
+            }
+
+            SelectedMember.FirstName = FirstName;
+            SelectedMember.LastName = LastName;
+            SelectedMember.UserName = UserName;
+            SelectedMember.Password = Password;
+            SelectedMember.DateOfBirth = DateOfBirth.Value;
+            SelectedMember.PhoneNumber = PhoneNumber;
+            SelectedMember.Email = Email;
+            SelectedMember.PaymentStatus = PaymentStatus;
+            SelectedMember.Weight = double.Parse(Weight);
+
+            _dataLoaderService.AddOrUpdateOrRemove(SelectedMember, true);
+            LoadMembers();
+            ClearInputs();
+        }
+
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _navigationService.GoBack();
+        }
+
+        [RelayCommand]
+        private void RemoveMember()
+        {
+            if (SelectedMember == null)
+            {
+                _messageService.ShowErrorMessage("Please select a member to remove.");
+                return;
+            }
+
+            _dataLoaderService.AddOrUpdateOrRemove(SelectedMember, false, 1);
+            LoadMembers();
+        }
+
+        [RelayCommand]
+        private void ViewActiveMembers()
+        {
+            LoadMembers(); // Ladda bara aktiva medlemmar
+        }
+        #endregion
     }
 }

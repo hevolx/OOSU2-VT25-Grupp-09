@@ -9,23 +9,32 @@ namespace CoachPresentation.ViewModel
 {
     public partial class ManageTrainingSessionsViewModel : ViewModelBase
     {
+        #region "Controller and Services"
+        // Controllers
         private readonly TrainingSessionController _trainingSessionController;
         private readonly CoachController _coachController;
+
+        // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
         private readonly INavigationService _navigationService;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<TrainingSession> _trainingSessionList;
+        private ObservableCollection<TrainingSession> _trainingSessions;
 
         [ObservableProperty]
         private TrainingSession _selectedTrainingSession;
 
         [ObservableProperty]
+        public ObservableCollection<Coach> coaches;
+
+        [ObservableProperty]
         private string _activityName;
 
         [ObservableProperty]
-        private METValue _selectedIntensity;
+        private METValue _selectedIntensity; // METValue är en enum som representerar intensiteten på en aktivitet.
 
         [ObservableProperty]
         private DateTime? _startDate;
@@ -47,59 +56,62 @@ namespace CoachPresentation.ViewModel
 
         [ObservableProperty]
         private string _selectedFilterOption;
-
         public ObservableCollection<METValue> IntensityOptions { get; } = new ObservableCollection<METValue>(Enum.GetValues(typeof(METValue)).Cast<METValue>());
-        public ObservableCollection<Coach> Coaches { get; private set; }
-        public ObservableCollection<string> FilterOptions { get; } = new ObservableCollection<string> { "Daily", "Weekly", "Monthly" };
 
+        public ObservableCollection<string> FilterOptions { get; } = new ObservableCollection<string> { "Daily", "Weekly", "Monthly" };
+        #endregion
+
+        #region "Constructor"
         public ManageTrainingSessionsViewModel()
         {
+            // Controllers
             _trainingSessionController = new TrainingSessionController();
             _coachController = new CoachController();
-            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController, null);
+
+            // Services
             _messageService = new MessageService();
             _navigationService = new NavigationService();
 
+            // Instansiera
+            Coaches = new ObservableCollection<Coach>();
+            TrainingSessions = new ObservableCollection<TrainingSession>();
             LoadCoaches();
             LoadTrainingSessions();
         }
+        #endregion
 
+        #region "Helper methods"
         private void LoadCoaches()
         {
-            try
+            Coaches.Clear();
+            IEnumerable<Coach> coaches = _coachController.GetAllCoaches();
+            foreach (Coach coach in coaches)
             {
-                var coaches = _coachController.GetAllCoaches();
-                Coaches = new ObservableCollection<Coach>(coaches);
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading coaches: {ex.Message}");
+                Coaches.Add(coach);
             }
         }
 
         private void LoadTrainingSessions()
         {
-            try
+            TrainingSessions.Clear();
+            IEnumerable<TrainingSession> trainingSessions = _trainingSessionController.GetAllTrainingSessions();
+            foreach (TrainingSession trainingSession in trainingSessions)
             {
-                var sessions = _trainingSessionController.GetAllTrainingSessions();
-                TrainingSessionList = new ObservableCollection<TrainingSession>(sessions);
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading training sessions: {ex.Message}");
+                TrainingSessions.Add(trainingSession);
             }
         }
 
         partial void OnSelectedFilterOptionChanged(string value)
         {
-            FilterTrainingSessions();
+            if (!string.IsNullOrEmpty(value))
+            {
+                FilterTrainingSessions();
+            }
         }
 
         private void FilterTrainingSessions()
         {
-            //if (string.IsNullOrEmpty(SelectedFilterOption)) return;
-
-            IEnumerable<TrainingSession> filteredSessions = Enumerable.Empty<TrainingSession>();
+            IEnumerable<TrainingSession> filteredSessions;
 
             switch (SelectedFilterOption)
             {
@@ -112,11 +124,83 @@ namespace CoachPresentation.ViewModel
                 case "Monthly":
                     filteredSessions = _trainingSessionController.GetTrainingSessionMonthly();
                     break;
+                default:
+                    filteredSessions = _trainingSessionController.GetAllTrainingSessions();
+                    break;
             }
 
-            TrainingSessionList = new ObservableCollection<TrainingSession>(filteredSessions);
+            TrainingSessions = new ObservableCollection<TrainingSession>(filteredSessions);
         }
 
+        private bool ValidateInput()
+        {
+            if (string.IsNullOrWhiteSpace(ActivityName))
+            {
+                _messageService.ShowErrorMessage("Activity name is required.");
+                return false;
+            }
+            if (SelectedIntensity == default)
+            {
+                _messageService.ShowErrorMessage("Please select an intensity.");
+                return false;
+            }
+            if (!StartDate.HasValue)
+            {
+                _messageService.ShowErrorMessage("Please select a start date.");
+                return false;
+            }
+            if (!TimeOnly.TryParse(StartTime, out _))
+            {
+                _messageService.ShowErrorMessage("Invalid start time format. Use HH:mm.");
+                return false;
+            }
+            if (!TimeOnly.TryParse(EndTime, out _))
+            {
+                _messageService.ShowErrorMessage("Invalid end time format. Use HH:mm.");
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(Location))
+            {
+                _messageService.ShowErrorMessage("Location is required.");
+                return false;
+            }
+            if (SelectedCoach == null)
+            {
+                _messageService.ShowErrorMessage("Please select a coach.");
+                return false;
+            }
+            return true;
+        }
+
+        private void ClearInputs()
+        {
+            ActivityName = string.Empty;
+            SelectedIntensity = default;
+            StartDate = null;
+            StartTime = string.Empty;
+            EndTime = string.Empty;
+            Location = string.Empty;
+            SelectedCoach = null;
+            Description = string.Empty;
+        }
+
+        partial void OnSelectedTrainingSessionChanged(TrainingSession value)
+        {
+            if (value != null)
+            {
+                ActivityName = value.ActivityName;
+                SelectedIntensity = value.Intensity;
+                StartDate = value.StartDate.ToDateTime(TimeOnly.MinValue);
+                StartTime = value.StartTime.ToString("HH:mm");
+                EndTime = value.EndTime.ToString("HH:mm");
+                Location = value.Location;
+                SelectedCoach = Coaches.FirstOrDefault(c => c.CoachId == value.CoachId);
+                Description = value.Description;
+            }
+        }
+        #endregion
+
+        #region "Commands"
         [RelayCommand]
         private void AddTrainingSession()
         {
@@ -199,72 +283,6 @@ namespace CoachPresentation.ViewModel
         {
             _navigationService.GoBack();
         }
-
-        private bool ValidateInput()
-        {
-            if (string.IsNullOrWhiteSpace(ActivityName))
-            {
-                _messageService.ShowErrorMessage("Activity name is required.");
-                return false;
-            }
-            if (SelectedIntensity == default)
-            {
-                _messageService.ShowErrorMessage("Please select an intensity.");
-                return false;
-            }
-            if (!StartDate.HasValue)
-            {
-                _messageService.ShowErrorMessage("Please select a start date.");
-                return false;
-            }
-            if (!TimeOnly.TryParse(StartTime, out _))
-            {
-                _messageService.ShowErrorMessage("Invalid start time format. Use HH:mm.");
-                return false;
-            }
-            if (!TimeOnly.TryParse(EndTime, out _))
-            {
-                _messageService.ShowErrorMessage("Invalid end time format. Use HH:mm.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(Location))
-            {
-                _messageService.ShowErrorMessage("Location is required.");
-                return false;
-            }
-            if (SelectedCoach == null)
-            {
-                _messageService.ShowErrorMessage("Please select a coach.");
-                return false;
-            }
-            return true;
-        }
-
-        private void ClearInputs()
-        {
-            ActivityName = string.Empty;
-            SelectedIntensity = default;
-            StartDate = null;
-            StartTime = string.Empty;
-            EndTime = string.Empty;
-            Location = string.Empty;
-            SelectedCoach = null;
-            Description = string.Empty;
-        }
-
-        partial void OnSelectedTrainingSessionChanged(TrainingSession value)
-        {
-            if (value != null)
-            {
-                ActivityName = value.ActivityName;
-                SelectedIntensity = value.Intensity;
-                StartDate = value.StartDate.ToDateTime(TimeOnly.MinValue);
-                StartTime = value.StartTime.ToString("HH:mm");
-                EndTime = value.EndTime.ToString("HH:mm");
-                Location = value.Location;
-                SelectedCoach = Coaches.FirstOrDefault(c => c.CoachId == value.CoachId);
-                Description = value.Description;
-            }
-        }
+        #endregion
     }
 }

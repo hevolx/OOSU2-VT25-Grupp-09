@@ -3,7 +3,7 @@ using System.ComponentModel;
 
 namespace CoachPresentation.ViewModel
 {
-    public class ViewModelBase : ObservableObject
+    public abstract class ViewModelBase : ObservableObject
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public void OnPropertyChanged(string property) =>
