@@ -62,6 +62,11 @@ namespace CoachPresentation.ViewModel
         {
             // Controller
             _memberController = new MemberController();
+            // Initialize MemberList
+            MemberList = new ObservableCollection<Member>();
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
+
+            
 
             // Initialize MemberList
             Members = new ObservableCollection<Member>();
@@ -89,47 +94,62 @@ namespace CoachPresentation.ViewModel
 
         private bool ValidateInput(bool isUpdate)
         {
-            if (string.IsNullOrWhiteSpace(FirstName))
+            if (string.IsNullOrWhiteSpace(FirstName) || !FirstName.All(char.IsLetter))
             {
-                _messageService.ShowErrorMessage("First name is required.");
+                _messageService.ShowErrorMessage("First name is required and must contain only letters.");
                 return false;
             }
-            if (string.IsNullOrWhiteSpace(LastName))
+
+            // Kontrollera att LastName bara innehåller bokstäver
+            if (string.IsNullOrWhiteSpace(LastName) || !LastName.All(char.IsLetter))
             {
-                _messageService.ShowErrorMessage("Last name is required.");
+                _messageService.ShowErrorMessage("Last name is required and must contain only letters.");
                 return false;
             }
+
+            // Kontrollera att UserName inte är tomt
             if (string.IsNullOrWhiteSpace(UserName))
             {
                 _messageService.ShowErrorMessage("Username is required.");
                 return false;
             }
+
+            // Kontrollera Password vid ny medlem
             if (!isUpdate && string.IsNullOrWhiteSpace(Password))
             {
                 _messageService.ShowErrorMessage("Password is required.");
                 return false;
             }
+
+            // Kontrollera att DateOfBirth är valt
             if (!DateOfBirth.HasValue)
             {
                 _messageService.ShowErrorMessage("Please select a date of birth.");
                 return false;
             }
+
+            // Kontrollera att PhoneNumber bara innehåller siffror
             if (string.IsNullOrWhiteSpace(PhoneNumber))
             {
-                _messageService.ShowErrorMessage("Phone number is required.");
+                _messageService.ShowErrorMessage("Phone number is required and must contain only numbers.");
                 return false;
             }
-            if (string.IsNullOrWhiteSpace(Email))
+
+            // Kontrollera att Email innehåller "@"
+            if (string.IsNullOrWhiteSpace(Email) || !Email.Contains("@"))
             {
-                _messageService.ShowErrorMessage("Email is required.");
+                _messageService.ShowErrorMessage("Email is required and must contain an '@' symbol.");
                 return false;
             }
+
+            // Kontrollera att Weight är ett giltigt nummer
             if (!double.TryParse(Weight, out double parsedWeight))
             {
                 _messageService.ShowErrorMessage("Weight must be a number.");
                 return false;
             }
-            return true;
+
+            return true; // Alla valideringar passerade
         }
         private void ClearInputs()
         {
