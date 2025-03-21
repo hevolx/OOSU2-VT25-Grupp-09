@@ -117,6 +117,13 @@ namespace MemberPresentation.ViewModel
         {
             if (StartTime.HasValue && EndTime.HasValue && SelectedEquipment != null)
             {
+                // Kontrollera att EndTime är senare än StartTime
+                if (EndTime.Value <= StartTime.Value)
+                {
+                    _messageService.ShowErrorMessage("End time must be later than start time.");
+                    return; // Avbryter om valideringen misslyckas
+                }
+
                 EquipmentLoan equipmentLoan = new EquipmentLoan
                 {
                     StartTime = StartTime.Value,

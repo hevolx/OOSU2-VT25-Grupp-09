@@ -82,6 +82,7 @@ namespace MemberPresentation.ViewModel
             _participationController = new ParticipationController();
             _navigationService = new NavigationService();
             _memberController = new MemberController();
+            _messageService = new MessageService();
             
 
             Participations = new ObservableCollection<Participation>();
@@ -149,6 +150,18 @@ namespace MemberPresentation.ViewModel
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
         private void Save()
         {
+            if (string.IsNullOrEmpty(EditMember.PhoneNumber) || !EditMember.PhoneNumber.All(char.IsDigit))
+            {
+                _messageService.ShowErrorMessage("Phone number must contain only numbers.");
+                return; // Avbryter sparandet om valideringen misslyckas
+            }
+
+            // Kontrollera om Email innehåller ett "@"-tecken
+            if (string.IsNullOrEmpty(EditMember.Email) || !EditMember.Email.Contains("@"))
+            {
+                _messageService.ShowErrorMessage("Email must contain an '@' symbol.");
+                return; // Avbryter sparandet om valideringen misslyckas
+            }
 
             // Uppdaterar nuvarande member med ny information
             CurrentMember.FirstName = EditMember.FirstName;
