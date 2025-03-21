@@ -62,9 +62,7 @@ namespace CoachPresentation.ViewModel
         {
             // Controller
             _memberController = new MemberController();
-            // Initialize MemberList
-            MemberList = new ObservableCollection<Member>();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
+            
 
             
 
