@@ -180,6 +180,9 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -205,6 +208,7 @@ namespace Datalayer.Migrations
                             Password = "password123",
                             PaymentStatus = true,
                             PhoneNumber = "1234567890",
+                            Points = 0,
                             UserName = "alicej",
                             Weight = 70.5
                         });
@@ -217,6 +221,9 @@ namespace Datalayer.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ParticipationId"));
+
+                    b.Property<bool>("HasAttended")
+                        .HasColumnType("bit");
 
                     b.Property<int>("MemberId")
                         .HasColumnType("int");
@@ -236,6 +243,7 @@ namespace Datalayer.Migrations
                         new
                         {
                             ParticipationId = 1,
+                            HasAttended = false,
                             MemberId = 1,
                             TrainingSessionId = 1
                         });

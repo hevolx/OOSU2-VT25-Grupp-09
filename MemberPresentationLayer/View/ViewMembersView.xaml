@@ -50,6 +50,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <!-- Image -->
             <Ellipse Grid.Row="0" Width="80" Height="80">
@@ -73,6 +74,9 @@
             <!-- Email -->
             <TextBlock Grid.Row="5" Grid.Column="0" Text="Email:" FontWeight="Bold"/>
             <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedMember.Email}" Margin="2,0,0,5"/>
+            <!-- Points -->
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Points:" FontWeight="Bold"/>
+            <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SelectedMember.Points}" Margin="2,0,0,5"/>
         </Grid>
     </Grid>
 </Window>

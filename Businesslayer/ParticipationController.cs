@@ -47,5 +47,20 @@ namespace Businesslayer
         {
             return _unitOfWork.Participations.GetPastParticipationsByMemberId(memberId);
         }
+
+        public void MarkAttendance(int participationId, bool attended)
+        {
+            var participation = _unitOfWork.Participations.Get(participationId);
+            if (participation == null)
+                throw new ArgumentException("Participation not found");
+
+            if (!participation.HasAttended && attended) // Only award points on first attendance marking
+            {
+                participation.HasAttended = attended;
+                participation.Member.Points += 10; // Award 10 points for attendance
+                _unitOfWork.Participations.Update(participation);
+                _unitOfWork.Save();
+            }
+        }
     }
 }
