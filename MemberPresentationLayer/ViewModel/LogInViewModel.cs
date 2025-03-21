@@ -133,8 +133,20 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void SaveRegister()
         {
-            // Implement the logic to save the new member registration
-            // For now, just switch back to login mode
+            // Kontrollera om PhoneNumber bara innehåller siffror
+            if (string.IsNullOrEmpty(RegisterMember.PhoneNumber) || !RegisterMember.PhoneNumber.All(char.IsDigit))
+            {
+                _messageService.ShowErrorMessage("Phone number must contain only numbers.");
+                return; // Avbryter metoden om valideringen misslyckas
+            }
+
+            // Kontrollera om Email innehåller ett "@"-tecken
+            if (string.IsNullOrEmpty(RegisterMember.Email) || !RegisterMember.Email.Contains("@"))
+            {
+                _messageService.ShowErrorMessage("Email must contain an '@' symbol.");
+                return; // Avbryter metoden om valideringen misslyckas
+            }
+
             RegisterMember = new Member
             {
                 FirstName = RegisterMember.FirstName,

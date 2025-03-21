@@ -18,6 +18,7 @@ namespace MemberPresentation.ViewModel
         private readonly MemberController _memberController;
         private readonly INavigationService _navigationService;
         private readonly IFileDialogService _fileDialogService;
+        private readonly IMessageService _messageService;
         #endregion
 
         
@@ -77,20 +78,15 @@ namespace MemberPresentation.ViewModel
                 Email = currentMember.Email,
                 Weight = currentMember.Weight
             };
-            //_navigationService = new NavigationService();
-            //_messageService = new MessageService();
-            //_windowService = new WindowService();
+            
             _participationController = new ParticipationController();
             _navigationService = new NavigationService();
             _memberController = new MemberController();
-            //_memberController = new MemberController();
-            //_dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
+            
 
             Participations = new ObservableCollection<Participation>();
 
-            // Ladda deltagare för den valda träningssessionen
-            // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
-            //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
+            
 
             LoadCalorieData();
             LoadMemberImage();
@@ -153,6 +149,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
         private void Save()
         {
+
             // Uppdaterar nuvarande member med ny information
             CurrentMember.FirstName = EditMember.FirstName;
             CurrentMember.LastName = EditMember.LastName;
