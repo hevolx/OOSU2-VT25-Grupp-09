@@ -22,7 +22,7 @@
         <!-- Removed the menu bar -->
 
         <!-- Background Image -->
-        <Image Source="/Images/MemberMenuBackground.jpeg" Stretch="UniformToFill" Grid.RowSpan="2" />
+        <Image Source="/Images/MemberMenuBackground.png" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.RowSpan="2" />
         
         <!-- Menu Options -->
 

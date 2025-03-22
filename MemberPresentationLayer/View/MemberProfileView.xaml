@@ -32,7 +32,7 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Background="Transparent"
-                FontSize="15px"
+                FontSize="20px"
                 Margin="5,8,0,0" Width="auto" Height="auto"
                 BorderThickness="0"
                 Command="{Binding GoBackCommand}"/>
@@ -40,19 +40,21 @@
         <StackPanel Grid.Row="0" Margin="10">
             <!-- Profile Section -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20">
-                <Ellipse Width="80" Height="80">
-                    <Ellipse.Fill>
-                        <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
-                    </Ellipse.Fill>
-                </Ellipse>
+
                 <StackPanel Margin="10,0,0,0">
                     <TextBlock Text="{Binding FullName}" Margin="0,5,0,0"  FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
-                    <Button Content="Edit profile" Command="{Binding EditCommand}" FontSize="12" HorizontalAlignment="Left" BorderThickness="0">
+                    <Button Content="Edit profile" Command="{Binding EditCommand}" FontSize="12" HorizontalAlignment="Stretch" BorderThickness="0">
                         <Button.Background>
                             <SolidColorBrush Color="White"/>
                         </Button.Background>
                     </Button>
                 </StackPanel>
+                <Ellipse Width="120" Height="120" Stroke="Black">
+                    <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                    </Ellipse.Fill>
+                    <Ellipse.StrokeThickness>2</Ellipse.StrokeThickness>
+                </Ellipse>
             </StackPanel>
 
             <!-- Edit mode: Redigera profil -->
@@ -77,60 +79,62 @@
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="0" Grid.Column="1" Name="EditFirstNameTextBox"
                              Text="{Binding EditMember.FirstName}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- Lastname -->
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Lastnamn:"
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Lastname:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="1" Grid.Column="1" Name="EditLastNameTextBox"
                              Text="{Binding EditMember.LastName}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- Username -->
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Usernamn:"
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Username:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="2" Grid.Column="1" Name="EditUserNameTextBox"
                              Text="{Binding EditMember.UserName}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- Password -->
                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Password:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="3" Grid.Column="1" Name="EditPasswordTextBox"
                              Text="{Binding EditMember.Password}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- User picture -->
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Profile picture:"
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Picture:"
                                FontWeight="Bold"/>
                     <Button Grid.Row="4" Name="EditUserPictureTextBox" Grid.Column="1" Content="Upload"         
-                            Command="{Binding UploadImageCommand}" Width="auto" Margin="2,0,0,2"/>
+                            Command="{Binding UploadImageCommand}" Width="auto" Margin="10,0,0,2"/>
                     <!-- Phonenumber -->
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Phonenumber:"
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Phone:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="5" Grid.Column="1" Name="EditPhoneNumberTextBox"
                              Text="{Binding EditMember.PhoneNumber}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- Email -->
                     <TextBlock Grid.Row="6" Grid.Column="0" Text="Email:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="6" Grid.Column="1" Name="EditEmailTextBox"
                              Text="{Binding EditMember.Email}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                     <!-- Weight -->
                     <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight:"
                                FontWeight="Bold"/>
                     <TextBox Grid.Row="7" Grid.Column="1" Name="EditWeightTextBox"
                              Text="{Binding EditMember.Weight}"
-                             Width="auto" Margin="2,0,0,2"/>
+                             Width="auto" Margin="10,0,0,2"/>
                 </Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                    <Button Content="Save" Command="{Binding SaveCommand}" FontSize="12" Width="80" Height="30" Margin="0,0,10,0"/>
-                    <Button Content="Cancel" Command="{Binding CancelCommand}" FontSize="12" Width="80" Height="30"/>
+                    <Button Content="Save" Command="{Binding SaveCommand}" FontSize="12" Width="80" Height="30" Margin="0,0,10,0"
+                            Background="Green" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
+                    <Button Content="Cancel" Command="{Binding CancelCommand}" FontSize="12" Width="80" Height="30"
+                            Background="#D32F2F" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
         <StackPanel Grid.Row="1" Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}">
             <!-- Score Section -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,100,0,10">
                 <TextBlock Text="492" FontSize="40" FontWeight="Bold"/>
-                <TextBlock Text="Movergy" FontSize="12" VerticalAlignment="Bottom" Margin="10,0,0,0"/>
+                <TextBlock Text="Movergy" FontSize="12" Height="15" Width="49" Margin="10,0,0,0"/>
             </StackPanel>
 
             <!-- Separator -->
