@@ -12,9 +12,9 @@ namespace MemberPresentation.View
             InitializeComponent();
         }
 
-        private void GoBackButton_Click(object sender, RoutedEventArgs e)
+        private void Button_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBox.Show("Test");
         }
     }
 }
