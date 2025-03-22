@@ -13,11 +13,13 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <!-- Profile Section -->
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20" >
             <Ellipse Width="50" Height="50">
                 <Ellipse.Fill>
                     <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
@@ -29,49 +31,80 @@
             </StackPanel>
         </StackPanel>
 
-        <!-- Menu Options -->
+        <!-- Kalorier, Movergy poäng -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Grid.Row="1" Margin="5">
+            <Border Background="#2a2f37" Margin="5" Height="100" Width="145" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10">
+                <TextBlock Text="{Binding WeeklyCalories}"
+                           FontSize="24"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+            </Border>
+            <Border Background="#2a2f37" Margin="5" Height="100" Width="145" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10">
 
-        <Border Grid.Row="1" Background="#2a2f37" Padding="20" Margin="0" Width="300" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10">
+            </Border>
+        </StackPanel>
+        
+        <!-- Menu Options -->
+        <Border Grid.Row="2" Background="#2a2f37" Padding="20" Width="300" Height="290" HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="10">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
 
                 <!-- Upcoming Training Session Button -->
                 <Button Content="Training Sessions" Width="200" Height="50" Margin="0,0,0,2"
-                        Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="0" Cursor="Hand"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand"
                         x:Name="UpcommingTrainingSessionButton"
                         Command="{Binding NavigateToTrainingSessionCommand}"/>
 
                 <!-- Loan Equipment Button -->
                 <Button Content="Loaning of Equipment" Width="200" Height="50" Margin="0,2,0,0"
-                        Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="0" Cursor="Hand"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand"
                         Name="LoanEquipmentButton"
                         Command="{Binding NavigateToEquipmentLoanCommand}"/>
                 <!-- Member Profile Button-->
                 <Button Content="Member Profile" Width="200" Height="50" Margin="0,2,0,0"
-                        Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="0" Cursor="Hand"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand"
                         Name="MemberProfileButton"
                         Command="{Binding NavigateToMemberProfileCommand}"/>
 
                 <!-- View all Members Button-->
                 <Button Content="View all Members" Width="200" Height="50" Margin="0,2,0,0"
-                        Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="0" Cursor="Hand"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand"
                         Name="ViewAllMembers"
-                        Command="{Binding NavigateToViewMembersCommand}"/>        
+                        Command="{Binding NavigateToViewMembersCommand}"/>
 
 
                 <!-- Doesnt work -->
                 <Button Content="Log Out" Width="100" Height="50" Margin="0,2,0,2"
-                        Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="0" Cursor="Hand"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand"
                         Name="GoBackButton" 
                         Command="{Binding GoBackCommand}"/>
-                    
-                
-
             </StackPanel>
         </Border>
+        <Rectangle Grid.Row="3" Fill="#2a2f37" Height="70" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Border Grid.Column="0" Background="Beige" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button Click="Button_Click"/>
+            </Border>
+            <Border Grid.Column="1" Background="Beige" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button/>
+            </Border>
+            <Border Grid.Column="2" Background="Beige" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button/>
+            </Border>
+            <Border Grid.Column="3" Background="Beige" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button/>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
