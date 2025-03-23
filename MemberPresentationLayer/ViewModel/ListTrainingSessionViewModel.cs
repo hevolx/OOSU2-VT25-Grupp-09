@@ -10,7 +10,7 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for listing training sessions.
     /// </summary>
-    public partial class ListTrainingSessionViewModel : ViewModelBase
+    public partial class ListTrainingSessionViewModel : NavigationViewModel
     {
         #region "Controllers"
         private readonly INavigationService _navigationService;
@@ -49,7 +49,7 @@ namespace MemberPresentation.ViewModel
             TrainingSessions = new ObservableCollection<TrainingSession>(); // Initialize empty
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
             SelectedFilter = "All training sessions";
-            
+
         }
         #endregion
 

@@ -11,40 +11,48 @@ namespace MemberPresentation.Services
         public void NavigateToMemberMeny()
         {
             MemberMenuView memberMenuView = new MemberMenuView();
-            memberMenuView.ShowDialog();
+            memberMenuView.Show();
         }
         public void NavigateToTrainingSession()
         {
             ListTrainingSessionView listTrainingSessionView = new ListTrainingSessionView();
-            listTrainingSessionView.ShowDialog();
+            listTrainingSessionView.Show();
         }
         public void NavigateToEquipmentLoan()
         {
             EquipmentLoanView equipmentLoanView = new EquipmentLoanView();
-            equipmentLoanView.ShowDialog();
+            equipmentLoanView.Show();
         }
         public void NavigateToMemberProfile()
         {
             MemberProfileView memberProfileView = new MemberProfileView();
-            memberProfileView.ShowDialog();
+            memberProfileView.Show();
         }
         public void NavigateToSpecificTrainingSession(TrainingSession trainingSession)
         {
             ParticipationViewModel.CurrentTrainingSession = trainingSession;
             ParticipationView participationView = new ParticipationView();
-            participationView.ShowDialog();
+            participationView.Show();
         }
-        public void ViewTrainingHistory()
-        {
-            TrainingHistoryView trainingHistoryView = new TrainingHistoryView();
-            trainingHistoryView.ShowDialog();
-        }
-
-
         public void NavigateToViewMembers()
         {
             ViewMembersView viewMembersView = new ViewMembersView();
-            viewMembersView.ShowDialog();
+            viewMembersView.Show();
+        }
+
+        public void LogOut()
+        {
+            // Get active window (if any)
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            // If window, close + error message
+            try
+            {
+                currentWindow.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred while trying to close the window: {ex.Message}");
+            }
         }
 
         public void GoBack()
@@ -52,7 +60,7 @@ namespace MemberPresentation.Services
             // Get active window (if any)
             Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
 
-            // Only incidued this part becaue TrainingHistoryViewModel doesnt want to close without bricking the pogram, still doesnt work properly
+            // Only included this part because TrainingHistoryViewModel doesn't want to close without bricking the program, still doesn't work properly
             if (currentWindow == null)
             {
                 MessageBox.Show("No active window found to close.");

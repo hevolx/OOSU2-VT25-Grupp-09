@@ -14,7 +14,7 @@ namespace MemberPresentation.ViewModel
     /// 
 
     // ViewModelBase är en klass som ärver från ObservableObject och implementerar INotifyPropertyChanged
-    public partial class LogInViewModel : ViewModelBase
+    public partial class LogInViewModel : NavigationViewModel
     {
         #region "Controller"
         private readonly LogInController _logInController;
@@ -35,7 +35,13 @@ namespace MemberPresentation.ViewModel
         private bool isRegisterMode = false;
 
         [ObservableProperty]
-        private string windowTitle = "Login";
+        private bool isLoginMode = false;
+
+        [ObservableProperty]
+        private bool isWelcomeMode = true;
+
+        [ObservableProperty]
+        private string windowTitle = "VOLUME UP YOUR BODY GOALS";
 
         [ObservableProperty]
         private Member registerMember;
@@ -81,35 +87,49 @@ namespace MemberPresentation.ViewModel
 
                 //När autentisering lyckas så skickas du till nytt fönster genom navigation service
                 _navigationService.NavigateToMemberMeny();
-
             }
             else
             {
                 _messageService.ShowErrorMessage("Invalid username or password");
             }
-
         }
 
         [RelayCommand]
         private void Register()
         {
-            if (IsRegisterMode)
-            {               
-                IsRegisterMode = false;
-                WindowTitle = "Login";
-            }
-            else
-            {
-                IsRegisterMode = true;
-                WindowTitle = "Register";
-            }
+            IsRegisterMode = true;
+            IsLoginMode = false;
+            IsWelcomeMode = false;
+            WindowTitle = "REGISTER";
+        }
+
+        [RelayCommand]
+        private void ShowLogin()
+        {
+            IsLoginMode = true;
+            IsRegisterMode = false;
+            IsWelcomeMode = false;
+            WindowTitle = "LOGIN";
+        }
+
+        [RelayCommand]
+        private void BackToWelcome()
+        {
+            IsWelcomeMode = true;
+            IsLoginMode = false;
+            IsRegisterMode = false;
+            WindowTitle = "VOLUME UP YOUR BODY GOALS";
+            ClearFields();
         }
 
         [RelayCommand]
         private void CancelRegister()
         {
-            IsRegisterMode = false;
-            WindowTitle = "Login";            
+            BackToWelcome();
+        }
+
+        private void ClearFields()
+        {
             UserName = string.Empty;
             Password = string.Empty;
             RegisterMember = new Member
@@ -155,8 +175,9 @@ namespace MemberPresentation.ViewModel
 
             _memberController.AddMember(RegisterMember);
             _messageService.ShowSuccessMessage("Member registered successfully");
-            IsRegisterMode = false;
-            WindowTitle = "Login";
+
+            // After successful registration, go back to welcome screen
+            BackToWelcome();
         }
 
         [RelayCommand]

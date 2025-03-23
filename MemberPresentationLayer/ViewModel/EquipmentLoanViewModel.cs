@@ -10,7 +10,7 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for listing training sessions.
     /// </summary>
-    public partial class EquipmentLoanViewModel : ViewModelBase
+    public partial class EquipmentLoanViewModel : NavigationViewModel
     {
         #region "Controllers"
         private readonly INavigationService _navigationService;

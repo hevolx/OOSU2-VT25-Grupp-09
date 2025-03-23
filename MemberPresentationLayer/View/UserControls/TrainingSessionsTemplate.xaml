@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="PresentationLayer.View.UserControls.TrainingSessionsTemplate"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayer.View.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="60" d:DesignWidth="245">
+    <Grid>
+        <Rectangle RadiusY="8" RadiusX="8" Width="245" Fill="#1c2227"/>
+        <StackPanel Orientation="Horizontal">
+            <Ellipse Width="30" Height="30" Margin="10,0,0,0">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding Coach}" Stretch="UniformToFill"/>
+                </Ellipse.Fill>
+            </Ellipse>
+            <StackPanel Margin="5,0,0,0" Width="180" Orientation="Vertical">
+                <Label Content="{Binding ActivityName}" Width="auto" Height="30" FontSize="12" Foreground="FloralWhite"/>
+                <Label Grid.Column="0" Content="{Binding Location}" Width="auto" Height="30" Margin="0,-14,0,0" FontSize="10" Foreground="LightGray"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,-16,0,0">
+                    <Label Content="{Binding StartDate, StringFormat={}{0:yyyy-MM-dd}}" Width="auto" Height="30" Margin="0,0,0,0" FontSize="10" Foreground="LightGray"/>
+                    <Label Content="|" Width="11" Height="30" FontSize="10" Margin="-10" Foreground="LightGray"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="{Binding StartTime, StringFormat={}{0:HH:mm}}" Width="auto" Height="30" Margin="0,0,0,0" FontSize="10" Foreground="LightGray"/>
+                        <Label Content="-" Width="auto" Height="30" Margin="-5,0,0,0" FontSize="10" Foreground="LightGray"/>
+                        <Label Content="{Binding EndTime, StringFormat={}{0:HH:mm}}" Width="auto" Height="30" Margin="-5,0,0,0" FontSize="10" Foreground="LightGray"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

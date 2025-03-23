@@ -3,11 +3,10 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
-using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
-    public partial class ViewMembersViewModel : ViewModelBase
+    public partial class ViewMembersViewModel : NavigationViewModel
     {
         #region "Controllers"
         private readonly MemberController _memberController;
@@ -17,70 +16,28 @@ namespace MemberPresentation.ViewModel
         #region "Properties"
         [ObservableProperty]
         private ObservableCollection<Member> members;
-
-        [ObservableProperty]
-        private int points;
-
-        [ObservableProperty]
-        private Member selectedMember;
-
-        [ObservableProperty]
-        private BitmapImage memberImageSource;
-
-        [ObservableProperty]
-        private bool isMemberSelected;
         #endregion
 
         #region "Constructor"
         public ViewMembersViewModel()
         {
             _memberController = new MemberController();
-            _navigationService = new Services.NavigationService();
-
-            // Ladda alla medlemmar
-            Members = new ObservableCollection<Member>(_memberController.GetAllMembers());
-
-
-            
-            PropertyChanged += (s, e) =>
-            {
-                //Kontrollerar om den egenskap som ändrades är SelectedMember
-                if (e.PropertyName == nameof(SelectedMember))
-                {
-                    //Om Selected member ändras, laddas ny member
-                    LoadMemberData();
-                }
-            };
-
-
+            _navigationService = new NavigationService();
+            Members = new ObservableCollection<Member>(); // Initialize the Members collection
 
             LoadMemberData();
-
         }
         #endregion
+
 
         #region "Helper Methods"
         private void LoadMemberData()
         {
-            if (SelectedMember != null)
+            Members.Clear();
+            IEnumerable<Member> allMembers = _memberController.GetAllMembers();
+            foreach (Member member in allMembers)
             {
-                LoadMemberImage();
-                Points = SelectedMember.Points;
-                IsMemberSelected = true;
-
-            }
-            else
-            {
-                MemberImageSource = null;
-                IsMemberSelected = false;
-            }
-        }
-
-        private void LoadMemberImage()
-        {
-            if (SelectedMember.UserPicture != null)
-            {
-                MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
+                Members.Add(member);
             }
         }
         #endregion

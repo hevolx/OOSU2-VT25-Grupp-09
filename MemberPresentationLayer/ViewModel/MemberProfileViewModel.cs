@@ -11,8 +11,8 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class MemberProfileViewModel : ViewModelBase
-    {       
+    public partial class MemberProfileViewModel : NavigationViewModel
+    {
         #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
@@ -20,8 +20,6 @@ namespace MemberPresentation.ViewModel
         private readonly IFileDialogService _fileDialogService;
         private readonly IMessageService _messageService;
         #endregion
-
-        
 
         #region "Properties"
         [ObservableProperty]
@@ -78,16 +76,16 @@ namespace MemberPresentation.ViewModel
                 Email = currentMember.Email,
                 Weight = currentMember.Weight
             };
-            
+
             _participationController = new ParticipationController();
             _navigationService = new NavigationService();
             _memberController = new MemberController();
             _messageService = new MessageService();
-            
+
 
             Participations = new ObservableCollection<Participation>();
 
-            
+
 
             LoadCalorieData();
             LoadMemberImage();
@@ -99,7 +97,7 @@ namespace MemberPresentation.ViewModel
         #region "Helper Properties"
         #endregion
 
-        
+
 
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
@@ -213,12 +211,6 @@ namespace MemberPresentation.ViewModel
             _navigationService.GoBack();
         }
 
-        [RelayCommand]
-        private void ViewTrainingHistory()
-        {
-            _navigationService.ViewTrainingHistory();
-        
-        }
         #endregion
 
     }

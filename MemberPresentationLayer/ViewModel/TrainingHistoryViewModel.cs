@@ -7,11 +7,10 @@ using System.Collections.ObjectModel;
 
 namespace MemberPresentation.ViewModel
 {
-    public partial class TrainingHistoryViewModel : ViewModelBase
+    public partial class TrainingHistoryViewModel : NavigationViewModel
     {
         #region "Controllers and Services"
         private readonly ParticipationController _participationController;
-        private readonly SessionManagerService _sessionManager;
         private readonly INavigationService _navigationService;
         private bool _isClosing;
         #endregion
@@ -19,15 +18,13 @@ namespace MemberPresentation.ViewModel
         #region "Properties"
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
+
+        [ObservableProperty]
+        private Member _currentMember;
         #endregion
 
 
         #region "Constructor"
-
-        [ObservableProperty]
-        private Member _currentMember;
-
-
         public TrainingHistoryViewModel()
         {
             _participationController = new ParticipationController();

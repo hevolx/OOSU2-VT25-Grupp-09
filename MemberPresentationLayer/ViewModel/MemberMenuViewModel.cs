@@ -1,7 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+﻿using Businesslayer;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Entities.Model;
 using MemberPresentation.Services;
+using System.Collections.ObjectModel;
 using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
@@ -9,11 +10,13 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class MemberMenuViewModel : ViewModelBase
+    public partial class MemberMenuViewModel : NavigationViewModel
     {
-        #region "Service"
-        private readonly INavigationService _navigationService;
+        #region "Controllers and Service"
+        private readonly ParticipationController _participationController;
         #endregion
+        [ObservableProperty]
+        private ObservableCollection<TrainingSession> _pastTrainingSessions;
 
         [ObservableProperty]
         private Member currentMember;
@@ -24,16 +27,58 @@ namespace MemberPresentation.ViewModel
         [ObservableProperty]
         private BitmapImage memberImageSource;
 
+        [ObservableProperty]
+        private int points;
+
+        [ObservableProperty]
+        private int monthlyCalories;
+
+
         #region "Constructor"
         public MemberMenuViewModel()
         {
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
-            _navigationService = new NavigationService();
+            _participationController = new ParticipationController();
+            PastTrainingSessions = new ObservableCollection<TrainingSession>();
 
+
+            LoadCalorieData();
             LoadMemberImage();
+            LoadPastTrainingSessions();
             FullName = CurrentMember.FullName;
+            Points = CurrentMember.Points;
+        }
+        #endregion
+
+        #region "Helper methods"
+        private void LoadPastTrainingSessions()
+        {
+            PastTrainingSessions.Clear(); // Rensa befintliga objekt
+            IEnumerable<Participation> pastParticipations = _participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
+            foreach (Participation participation in pastParticipations)
+            {
+                if (participation.TrainingSession != null)
+                {
+                    PastTrainingSessions.Add(participation.TrainingSession); // Lägg till ett i taget
+                }
+                else
+                {
+                    return;
+                }
+            }
         }
 
+        private void LoadCalorieData()
+        {
+            // IEnumerable<Participation>
+            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
+
+            // Calculate monthly calories
+            DateOnly startOfMonth = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1);
+            MonthlyCalories = allParticipations
+                .Where(p => p.TrainingSession.StartDate >= startOfMonth)
+                .Sum(p => p.Calories);
+        }
 
         private void LoadMemberImage()
         {
@@ -45,39 +90,6 @@ namespace MemberPresentation.ViewModel
         #endregion
 
         #region "Commands"
-        /// <summary>
-        ///  Alla commands här använder sig av navigation service för att följa dependency inversion
-        /// </summary>
-        [RelayCommand]
-        private void NavigateToTrainingSession()
-        {
-            _navigationService.NavigateToTrainingSession();
-        }
-
-        [RelayCommand]
-        private void NavigateToEquipmentLoan()
-        {
-            _navigationService.NavigateToEquipmentLoan();
-        }
-
-        [RelayCommand]
-        private void NavigateToMemberProfile()
-        {
-            _navigationService.NavigateToMemberProfile();
-        }
-
-        [RelayCommand]
-
-        private void NavigateToViewMembers()
-        {
-            _navigationService.NavigateToViewMembers();
-        }
-
-        [RelayCommand]
-        private void GoBack()
-        {
-            _navigationService.GoBack();
-        }
         #endregion
 
     }

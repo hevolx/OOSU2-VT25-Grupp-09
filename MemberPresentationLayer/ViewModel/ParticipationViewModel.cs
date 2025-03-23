@@ -11,7 +11,7 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class ParticipationViewModel : ViewModelBase
+    public partial class ParticipationViewModel : NavigationViewModel
     {
         #region "Controllers and services"
         public static TrainingSession CurrentTrainingSession { get; set; }
