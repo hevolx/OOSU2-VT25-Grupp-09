@@ -14,7 +14,7 @@
         <viewmodels:ParticipationViewModel d:IsDataSource="True"/>
     </Window.DataContext>
     <Grid>
-        
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.7*"/>
             <ColumnDefinition Width="0.3*"/>
@@ -22,23 +22,26 @@
 
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/> <!-- Rad för tillbaka knappen-->
-                <RowDefinition Height="*"/> <!-- Rad för existerande kod -->
+                <RowDefinition Height="Auto"/>
+                <!-- Rad för tillbaka knappen-->
+                <RowDefinition Height="*"/>
+                <!-- Rad för existerande kod -->
             </Grid.RowDefinitions>
 
             <!-- Tillbaka knapp i vänstra hörnet-->
-            <Button Grid.Row="0" Grid.Column="0"
+            <Button Grid.Row="1" Grid.Column="0"
                     Name="Back" 
                     Content="⬅ Back" 
                     HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
                     Background="Transparent"
                     FontSize="15px"
-                    Margin="5,8,0,0" Width="auto" Height="auto"
+                    Margin="10,0,0,0" Width="auto" Height="auto"
                     BorderThickness="0"
                     Command="{Binding NavigateToTrainingSessionCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" RenderTransformOrigin="0.51,18.644"/>
         </Grid>
-        
+
         <!-- #region "DataGrid to display the training sessions" -->
         <DataGrid Grid.Column="0" 
               x:Name="ParticipationDataGrid" AutoGenerateColumns="False"
@@ -49,7 +52,7 @@
         </DataGrid>
         <!--#endregion-->
 
-        <StackPanel Grid.Column="1" Margin="10">
+        <StackPanel Grid.Column="1" Margin="10,10,10,10">
             <TextBlock Text="{Binding GoBackCommand}" 
                        FontSize="20" FontWeight="Bold" 
                        TextAlignment="Center" Margin="0,0,0,5"/>
@@ -87,15 +90,15 @@
                                FontSize="12" FontWeight="Bold" 
                                Margin="0,0,0,5"/>
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding CoachFullName}"
+                                   TextAlignment="Center"
+                                   FontSize="12"/>
                         <Ellipse Width="40" 
                                  Height="40">
                             <Ellipse.Fill>
                                 <ImageBrush ImageSource="{Binding CoachImageSource}" />
                             </Ellipse.Fill>
                         </Ellipse>
-                        <TextBlock Text="{Binding CoachFullName}"
-                                   TextAlignment="Center"
-                                   FontSize="12"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Margin="20,0,0,0">
@@ -137,8 +140,8 @@
                         HorizontalAlignment="Center">
                 <Button Content="BOOK" 
                         Command="{Binding AddCurrentMemberToParticipationCommand}"
-                        Background="LightGray" 
-                        Foreground="Gray" 
+                        Background="Green" 
+                        Foreground="White" 
                         FontSize="16"                               
                         FontWeight="Bold"
                         BorderThickness="0"
@@ -147,8 +150,8 @@
                         Height="30"/>
                 <Button Content="UNBOOK" 
                         Command="{Binding RemoveCurrentMemberFromParticipationCommand}"
-                        Background="LightGray" 
-                        Foreground="Gray" 
+                        Background="#D32F2F" 
+                        Foreground="White" 
                         FontSize="16" 
                         FontWeight="Bold"
                         BorderThickness="0"
