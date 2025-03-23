@@ -17,6 +17,7 @@
     <None Remove="Images\Gym.png" />
     <None Remove="Images\MemberMenuBackground.jpeg" />
     <None Remove="Images\MemberMenuBackground.png" />
+    <None Remove="Images\TrainingSession.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +47,9 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\MemberMenuBackground.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\TrainingSession.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
