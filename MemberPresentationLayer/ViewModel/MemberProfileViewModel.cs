@@ -209,6 +209,12 @@ namespace MemberPresentation.ViewModel
             _navigationService.NavigateToMemberMeny();
         }
 
+        [RelayCommand]
+        private void LogoutCommand()
+        {
+            _navigationService.LogOut();
+        }
+
         #endregion
 
     }

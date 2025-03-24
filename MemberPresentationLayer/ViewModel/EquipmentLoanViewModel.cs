@@ -13,7 +13,6 @@ namespace MemberPresentation.ViewModel
     public partial class EquipmentLoanViewModel : NavigationViewModel
     {
         #region "Controllers"
-        private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly EquipmentLoanController _equipmentLoanController;
         private readonly EquipmentController _equipmentController;
@@ -55,7 +54,6 @@ namespace MemberPresentation.ViewModel
         /// </summary>
         public EquipmentLoanViewModel()
         {
-            _navigationService = new NavigationService();
             _messageService = new MessageService();
             _equipmentLoanController = new EquipmentLoanController();
             _equipmentController = new EquipmentController();
@@ -103,7 +101,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
 
         #region "Add equipment loan"

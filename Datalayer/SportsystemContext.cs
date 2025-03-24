@@ -12,13 +12,12 @@ namespace Datalayer
         public DbSet<Member> Members { get; set; }
         public DbSet<Participation> Participations { get; set; }
         public DbSet<TrainingSession> TrainingSessions { get; set; }
-        // public DbSet<User> Users { get; set; }
 
         // Skapar en connection till databasen
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder
-               .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Sportsystem;Integrated Security=True");
+               .UseSqlServer(@"Server=sqlutb2-db.hb.se,56077;Database=oosu2509;User Id=oosu2509;Password=YWC571;TrustServerCertificate=True;");
             base.OnConfiguring(optionsBuilder);
         }
 
@@ -62,7 +61,6 @@ namespace Datalayer
                 Email = "alice@example.com",
                 PaymentStatus = true,
                 Weight = 70.5,
-                Points = 0  // Initialize points to 0
             };
             modelBuilder.Entity<Member>().HasData(member1);
 

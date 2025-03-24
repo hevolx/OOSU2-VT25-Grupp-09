@@ -11,7 +11,6 @@ namespace MemberPresentation.ViewModel
     {
         #region "Controllers and Services"
         private readonly ParticipationController _participationController;
-        private readonly INavigationService _navigationService;
         private bool _isClosing;
         #endregion
 
@@ -30,7 +29,6 @@ namespace MemberPresentation.ViewModel
             _participationController = new ParticipationController();
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member; // Hämta Singleton-instansen
             _pastTrainingSessions = new ObservableCollection<TrainingSession>();
-            _navigationService = new NavigationService();
             LoadPastTrainingSessions();
         }
         #endregion
@@ -58,7 +56,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
         #endregion
     }

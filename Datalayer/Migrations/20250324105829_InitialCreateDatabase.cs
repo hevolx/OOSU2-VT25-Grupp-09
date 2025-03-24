@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Datalayer.Migrations
 {
     /// <inheritdoc />
-    public partial class Seed : Migration
+    public partial class InitialCreateDatabase : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,7 +21,8 @@ namespace Datalayer.Migrations
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserPicture = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -54,10 +55,13 @@ namespace Datalayer.Migrations
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PaymentStatus = table.Column<bool>(type: "bit", nullable: false),
+                    Weight = table.Column<double>(type: "float", nullable: false),
+                    Points = table.Column<int>(type: "int", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Password = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserPicture = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -73,8 +77,11 @@ namespace Datalayer.Migrations
                     ActivityName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StartDate = table.Column<DateOnly>(type: "date", nullable: false),
                     StartTime = table.Column<TimeOnly>(type: "time", nullable: false),
+                    EndTime = table.Column<TimeOnly>(type: "time", nullable: false),
                     Location = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CoachId = table.Column<int>(type: "int", nullable: false)
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CoachId = table.Column<int>(type: "int", nullable: false),
+                    Intensity = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -122,7 +129,8 @@ namespace Datalayer.Migrations
                     ParticipationId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     MemberId = table.Column<int>(type: "int", nullable: false),
-                    TrainingSessionId = table.Column<int>(type: "int", nullable: false)
+                    TrainingSessionId = table.Column<int>(type: "int", nullable: false),
+                    HasAttended = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -140,6 +148,36 @@ namespace Datalayer.Migrations
                         principalColumn: "TrainingSessionId",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.InsertData(
+                table: "Coaches",
+                columns: new[] { "CoachId", "FirstName", "LastName", "Password", "Specialization", "UserName", "UserPicture" },
+                values: new object[] { 1, "John", "Doe", "test", "Fitness", "johndoe", null });
+
+            migrationBuilder.InsertData(
+                table: "Equipments",
+                columns: new[] { "EquipmentId", "Category", "EquipmentCondition", "EquipmentName", "Quantity" },
+                values: new object[] { 1, "Cardio", "Ny", "Treadmill", 5 });
+
+            migrationBuilder.InsertData(
+                table: "Members",
+                columns: new[] { "MemberId", "DateOfBirth", "Email", "FirstName", "LastName", "Password", "PaymentStatus", "PhoneNumber", "Points", "UserName", "UserPicture", "Weight" },
+                values: new object[] { 1, new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "alice@example.com", "Alice", "Johnson", "password123", true, "1234567890", 0, "alicej", null, 70.5 });
+
+            migrationBuilder.InsertData(
+                table: "EquipmentLoans",
+                columns: new[] { "EquipmentLoanId", "EndTime", "EquipmentId", "MemberId", "StartTime" },
+                values: new object[] { 1, new DateTime(2023, 10, 1, 10, 0, 0, 0, DateTimeKind.Unspecified), 1, 1, new DateTime(2023, 10, 1, 9, 0, 0, 0, DateTimeKind.Unspecified) });
+
+            migrationBuilder.InsertData(
+                table: "TrainingSessions",
+                columns: new[] { "TrainingSessionId", "ActivityName", "CoachId", "Description", "EndTime", "Intensity", "Location", "StartDate", "StartTime" },
+                values: new object[] { 1, "Morning Yoga", 1, "Wake up and start your day with a relaxing yoga session", new TimeOnly(7, 0, 0), 3, "Room A", new DateOnly(2023, 10, 1), new TimeOnly(6, 0, 0) });
+
+            migrationBuilder.InsertData(
+                table: "Participations",
+                columns: new[] { "ParticipationId", "HasAttended", "MemberId", "TrainingSessionId" },
+                values: new object[] { 1, false, 1, 1 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_EquipmentLoans_EquipmentId",

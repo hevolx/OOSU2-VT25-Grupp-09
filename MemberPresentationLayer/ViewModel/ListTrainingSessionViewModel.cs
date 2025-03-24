@@ -13,7 +13,6 @@ namespace MemberPresentation.ViewModel
     public partial class ListTrainingSessionViewModel : NavigationViewModel
     {
         #region "Controllers"
-        private readonly INavigationService _navigationService;
         private readonly TrainingSessionController _trainingSessionController;
 
         #endregion
@@ -50,7 +49,6 @@ namespace MemberPresentation.ViewModel
         /// </summary>
         public ListTrainingSessionViewModel()
         {
-            _navigationService = new NavigationService();
             _trainingSessionController = new TrainingSessionController();
             TrainingSessions = new ObservableCollection<TrainingSession>();
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member;

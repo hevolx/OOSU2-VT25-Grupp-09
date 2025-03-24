@@ -5,9 +5,9 @@ namespace PresentationLayer.View.UserControls
     /// <summary>
     /// Interaction logic for TrainingHistory.xaml
     /// </summary>
-    public partial class TrainingHistoryTemplate : UserControl
+    public partial class EquipmentLoanTemplate : UserControl
     {
-        public TrainingHistoryTemplate()
+        public EquipmentLoanTemplate()
         {
             InitializeComponent();
         }

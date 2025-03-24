@@ -1,7 +1,6 @@
 ﻿using Businesslayer;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Entities.Model;
-using MemberPresentation.Services;
 using System.Collections.ObjectModel;
 
 namespace MemberPresentation.ViewModel
@@ -10,7 +9,6 @@ namespace MemberPresentation.ViewModel
     {
         #region "Controllers"
         private readonly MemberController _memberController;
-        private readonly INavigationService _navigationService;
         #endregion
 
         #region "Properties"
@@ -22,7 +20,6 @@ namespace MemberPresentation.ViewModel
         public ViewMembersViewModel()
         {
             _memberController = new MemberController();
-            _navigationService = new NavigationService();
             Members = new ObservableCollection<Member>(); // Initialize the Members collection
 
             LoadMemberData();

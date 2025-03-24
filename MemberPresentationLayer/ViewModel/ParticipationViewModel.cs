@@ -15,13 +15,12 @@ namespace MemberPresentation.ViewModel
     {
         #region "Controllers and services"
         public static TrainingSession CurrentTrainingSession { get; set; }
-        private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly IWindowService _windowService;
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
-        private TrainingSession trainingSession;       
+        private TrainingSession trainingSession;
         private Member currentMember;
         #endregion
 
@@ -43,7 +42,6 @@ namespace MemberPresentation.ViewModel
             trainingSession = CurrentTrainingSession;
             currentMember = SessionManagerService.Instance.CurrentUser as Member;
 
-            _navigationService = new NavigationService();
             _messageService = new MessageService();
             _windowService = new WindowService();
             _participationController = new ParticipationController();
@@ -153,7 +151,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
         #endregion
     }
