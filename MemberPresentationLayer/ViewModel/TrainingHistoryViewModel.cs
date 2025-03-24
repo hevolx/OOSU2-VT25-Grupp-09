@@ -24,12 +24,12 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public TrainingHistoryViewModel()
         {
+            // Service
+            _dataLoaderService = new DataLoaderService();
+
             // Instansiera
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member; // Hämta Singleton-instansen
             PastTrainingSessions = new ObservableCollection<TrainingSession>();
-
-            // Service
-            _dataLoaderService = new DataLoaderService();
 
             // Metod
             LoadPastTrainingSessions();

@@ -18,6 +18,7 @@
             <usercontrols:TrainingHistoryTemplate/>
         </DataTemplate>
     </Window.Resources>
+    
     <Window.DataContext>
         <viewmodels:MemberMenuViewModel/>
     </Window.DataContext>
