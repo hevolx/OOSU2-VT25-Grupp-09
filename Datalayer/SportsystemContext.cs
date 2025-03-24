@@ -33,7 +33,8 @@ namespace Datalayer
                 LastName = "Doe",
                 UserName = "johndoe",
                 Password = "test",
-                Specialization = "Fitness"
+                Specialization = "Fitness",
+                UserPicture = "https://randomuser.me/api/portraits/men/40.jpg"
             };
             modelBuilder.Entity<Coach>().HasData(coach1);
 
@@ -48,21 +49,7 @@ namespace Datalayer
             };
             modelBuilder.Entity<Equipment>().HasData(equipment1);
 
-            // Seed data for Member
-            Member member1 = new Member
-            {
-                MemberId = 1,
-                FirstName = "Alice",
-                LastName = "Johnson",
-                UserName = "alicej",
-                Password = "password123",
-                DateOfBirth = new DateTime(1990, 1, 1),
-                PhoneNumber = "1234567890",
-                Email = "alice@example.com",
-                PaymentStatus = true,
-                Weight = 70.5,
-            };
-            modelBuilder.Entity<Member>().HasData(member1);
+
 
             // Seed data for TrainingSession
             TrainingSession trainingSession1 = new TrainingSession
@@ -78,26 +65,6 @@ namespace Datalayer
                 CoachId = coach1.CoachId // Use the seeded CoachId
             };
             modelBuilder.Entity<TrainingSession>().HasData(trainingSession1);
-
-            // Seed data for EquipmentLoan
-            EquipmentLoan equipmentLoan1 = new EquipmentLoan
-            {
-                EquipmentLoanId = 1,
-                StartTime = new DateTime(2023, 10, 1, 9, 0, 0),
-                EndTime = new DateTime(2023, 10, 1, 10, 0, 0),
-                EquipmentId = equipment1.EquipmentId, // Use the seeded EquipmentId
-                MemberId = member1.MemberId // Use the seeded MemberId
-            };
-            modelBuilder.Entity<EquipmentLoan>().HasData(equipmentLoan1);
-
-            // Seed data for Participation
-            Participation participation1 = new Participation
-            {
-                ParticipationId = 1,
-                MemberId = member1.MemberId, // Use the seeded MemberId
-                TrainingSessionId = trainingSession1.TrainingSessionId // Use the seeded TrainingSessionId
-            };
-            modelBuilder.Entity<Participation>().HasData(participation1);
         }
     }
 }

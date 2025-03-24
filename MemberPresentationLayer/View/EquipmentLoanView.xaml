@@ -34,7 +34,7 @@
         <!-- Header -->
         <StackPanel Grid.Row="0" Margin="0,20,0,10">
             <Label Content="SPORTCLUB - EQUIPMENT LOAN" FontSize="10" HorizontalAlignment="Center" Foreground="LightGray"/>
-            <TextBlock Text="Equipment Loan Management" FontSize="24" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" Foreground="FloralWhite"/>
+            <TextBlock Text="Equipment Loan Management" FontSize="26" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" Foreground="FloralWhite"/>
         </StackPanel>
 
         <!-- Equipment Selection Panel -->

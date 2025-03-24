@@ -121,7 +121,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Book Button -->
-            <Border Grid.Column="0" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+            <Border Grid.Column="0" Background="#D0DC2C" Width="90" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="BOOK" 
                         FontSize="14" 
                         FontWeight="Bold" 
@@ -133,7 +133,7 @@
 
             <!-- Unbook/Back Buttons -->
 
-            <Border Grid.Column="1" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+            <Border Grid.Column="1" Background="#D0DC2C" Width="90" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="UNBOOK" 
                             FontSize="14" 
                             FontWeight="Bold"
@@ -143,7 +143,7 @@
                             Command="{Binding RemoveCurrentMemberFromParticipationCommand}"/>
             </Border>
 
-            <Border Grid.Column="2" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+            <Border Grid.Column="2" Background="#D0DC2C" Width="90" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="BACK" 
                             FontSize="14" 
                             FontWeight="Bold"
