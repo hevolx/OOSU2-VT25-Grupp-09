@@ -16,6 +16,10 @@ namespace Datalayer.Repositories
             get { return Context as SportsystemContext; }
         }
 
+        public void Update(Participation participation)
+        {
+            SportsystemContext.Participations.Update(participation);
+        }
         public IEnumerable<Participation> GetParticipationsByTrainingSessionId(int trainingSessionId)
         {
             return SportsystemContext.Participations

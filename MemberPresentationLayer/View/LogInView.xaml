@@ -128,7 +128,7 @@
                              Text="{Binding RegisterMember.Email}"
                              Width="auto" Margin="2,0,0,2"/>
                     <!-- Weight -->
-                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight:"
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight (Kg):"
                                FontWeight="Bold" Foreground="White"/>
                     <TextBox Grid.Row="7" Grid.Column="1" Name="RegisterWeightTextBox"
                              Text="{Binding RegisterMember.Weight}"

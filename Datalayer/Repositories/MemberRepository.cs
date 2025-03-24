@@ -41,5 +41,10 @@ namespace Datalayer.Repositories
         {
             return SportsystemContext.Members.Where(m => m.PaymentStatus).ToList();
         }
+
+        public IEnumerable<Member> GetNonActiveMembers()
+        {
+            return SportsystemContext.Members.Where(m => !m.PaymentStatus).ToList();
+        }
     }
 }

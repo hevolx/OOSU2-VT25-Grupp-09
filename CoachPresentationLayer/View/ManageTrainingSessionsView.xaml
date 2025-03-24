@@ -22,7 +22,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- DataGrid to display the training sessions -->
-        <DataGrid ItemsSource="{Binding TrainingSessionList}" 
+        <DataGrid ItemsSource="{Binding TrainingSessions}" 
                   SelectedItem="{Binding SelectedTrainingSession, Mode=TwoWay}"
                   AutoGenerateColumns="False" Height="435" VerticalAlignment="Top" IsReadOnly="True">
             <DataGrid.Columns>

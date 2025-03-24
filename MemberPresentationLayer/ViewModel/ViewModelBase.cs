@@ -5,8 +5,9 @@ namespace MemberPresentation.ViewModel
 {
     /// <summary>
     /// Är en basklass för alla viewmodels och ger stöd för att hantera propertychanged event.
+    /// Vi gör klassen abstrakt eftersom att den aldrig ska instaniserar
     /// </summary>
-    public class ViewModelBase : ObservableObject
+    public abstract class ViewModelBase : ObservableObject
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public void OnPropertyChanged(string property) =>

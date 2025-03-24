@@ -9,13 +9,19 @@ namespace CoachPresentation.ViewModel
 {
     public partial class ManageMemberViewModel : ViewModelBase
     {
+        #region "Controller and Services"
+        // Controller
         private readonly MemberController _memberController;
+
+        // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
         private readonly INavigationService _navigationService;
+        #endregion
 
+        #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Member> _memberList;
+        private ObservableCollection<Member> _members;
 
         [ObservableProperty]
         private Member _selectedMember;
@@ -47,34 +53,175 @@ namespace CoachPresentation.ViewModel
         [ObservableProperty]
         private bool _paymentStatus;
 
+        [ObservableProperty]
+        private string _selectedFilterOption;
+        #endregion
+
+        #region "Constructor"
         public ManageMemberViewModel()
         {
+            // Controller
             _memberController = new MemberController();
+            
+
+            
+
+            // Initialize MemberList
+            Members = new ObservableCollection<Member>();
             _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
+
+            // Services
             _messageService = new MessageService();
             _navigationService = new NavigationService();
-            LoadMembers(); // Ladda initial data
-        }
 
-        private void LoadMembers(bool activeOnly = false)
+            // Metod för att ladda data vid start
+            LoadMembers();
+        }
+        #endregion
+
+        #region "Helper methods"
+        private void LoadMembers()
         {
-            try
+            Members.Clear();
+            IEnumerable<Member> members = _memberController.GetAllMembers();
+            foreach (Member member in members)
             {
-                var members = activeOnly ? _memberController.GetActiveMembers() : _memberController.GetAllMembers();
-                MemberList = new ObservableCollection<Member>(members);
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading members: {ex.Message}");
+                Members.Add(member);
             }
         }
 
+        private bool ValidateInput(bool isUpdate)
+        {
+            if (string.IsNullOrWhiteSpace(FirstName) || !FirstName.All(char.IsLetter))
+            {
+                _messageService.ShowErrorMessage("First name is required and must contain only letters.");
+                return false;
+            }
+
+            // Kontrollera att LastName bara innehåller bokstäver
+            if (string.IsNullOrWhiteSpace(LastName) || !LastName.All(char.IsLetter))
+            {
+                _messageService.ShowErrorMessage("Last name is required and must contain only letters.");
+                return false;
+            }
+
+            // Kontrollera att UserName inte är tomt
+            if (string.IsNullOrWhiteSpace(UserName))
+            {
+                _messageService.ShowErrorMessage("Username is required.");
+                return false;
+            }
+
+            // Kontrollera Password vid ny medlem
+            if (!isUpdate && string.IsNullOrWhiteSpace(Password))
+            {
+                _messageService.ShowErrorMessage("Password is required.");
+                return false;
+            }
+
+            // Kontrollera att DateOfBirth är valt
+            if (!DateOfBirth.HasValue)
+            {
+                _messageService.ShowErrorMessage("Please select a date of birth.");
+                return false;
+            }
+
+            // Kontrollera att PhoneNumber bara innehåller siffror
+            if (string.IsNullOrWhiteSpace(PhoneNumber))
+            {
+                _messageService.ShowErrorMessage("Phone number is required and must contain only numbers.");
+                return false;
+            }
+
+            // Kontrollera att Email innehåller "@"
+            if (string.IsNullOrWhiteSpace(Email) || !Email.Contains("@"))
+            {
+                _messageService.ShowErrorMessage("Email is required and must contain an '@' symbol.");
+                return false;
+            }
+
+            // Kontrollera att Weight är ett giltigt nummer
+            if (!double.TryParse(Weight, out double parsedWeight))
+            {
+                _messageService.ShowErrorMessage("Weight must be a number.");
+                return false;
+            }
+
+            return true; // Alla valideringar passerade
+        }
+        private void ClearInputs()
+        {
+            FirstName = string.Empty;
+            LastName = string.Empty;
+            UserName = string.Empty;
+            Password = string.Empty;
+            DateOfBirth = null;
+            PhoneNumber = string.Empty;
+            Email = string.Empty;
+            Weight = string.Empty;
+            PaymentStatus = false;
+        }
+
+        // Hantera PasswordBox-bindning manuellt
+        partial void OnSelectedMemberChanged(Member value)
+        {
+            if (value != null)
+            {
+                FirstName = value.FirstName;
+                LastName = value.LastName;
+                UserName = value.UserName;
+                Password = value.Password; //Password hanteras istället i code-behind
+                DateOfBirth = value.DateOfBirth;
+                PhoneNumber = value.PhoneNumber;
+                Email = value.Email;
+                Weight = value.Weight.ToString();
+                PaymentStatus = value.PaymentStatus;
+
+
+            }
+        }
+        partial void OnSelectedFilterOptionChanged(string value)
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                FilterMembers();
+            }
+        }
+        private void FilterMembers()
+        {
+            IEnumerable<Member> filteredMembers;
+
+            switch (SelectedFilterOption)
+            {
+                case "Active":
+                    filteredMembers = _memberController.GetActiveMembers();
+                    break;
+                case "Not active":
+                    filteredMembers = _memberController.GetNonActiveMembers();
+                    break;
+                default:
+                    filteredMembers = _memberController.GetAllMembers();
+                    break;
+            }
+
+            Members = new ObservableCollection<Member>(filteredMembers);
+        }
+        #endregion
+
+        #region "Commands"
         [RelayCommand]
         private void AddMember()
         {
-            if (!ValidateInput(isUpdate: false)) return;
+            /// <summary>
+            /// Validerar inmatningen för att uppdatera en medlem. Om inmatningen inte är giltig, avslutas metoden.
+            /// </summary>
+            bool isInputValid = ValidateInput(true);
+            if (!isInputValid)
+            {
+                return;
+            }
 
-            var member = new Member
+            Member member = new Member
             {
                 FirstName = FirstName,
                 LastName = LastName,
@@ -101,7 +248,12 @@ namespace CoachPresentation.ViewModel
                 return;
             }
 
-            if (!ValidateInput(isUpdate: true)) return;
+            // Se AddMember för kommentar
+            bool isInputValid = ValidateInput(true);
+            if (!isInputValid)
+            {
+                return;
+            }
 
             SelectedMember.FirstName = FirstName;
             SelectedMember.LastName = LastName;
@@ -138,87 +290,6 @@ namespace CoachPresentation.ViewModel
             LoadMembers();
         }
 
-        [RelayCommand]
-        private void ViewActiveMembers()
-        {
-            LoadMembers(true); // Ladda bara aktiva medlemmar
-        }
-
-        private bool ValidateInput(bool isUpdate)
-        {
-            if (string.IsNullOrWhiteSpace(FirstName))
-            {
-                _messageService.ShowErrorMessage("First name is required.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(LastName))
-            {
-                _messageService.ShowErrorMessage("Last name is required.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(UserName))
-            {
-                _messageService.ShowErrorMessage("Username is required.");
-                return false;
-            }
-            if (!isUpdate && string.IsNullOrWhiteSpace(Password))
-            {
-                _messageService.ShowErrorMessage("Password is required.");
-                return false;
-            }
-            if (!DateOfBirth.HasValue)
-            {
-                _messageService.ShowErrorMessage("Please select a date of birth.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(PhoneNumber))
-            {
-                _messageService.ShowErrorMessage("Phone number is required.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(Email))
-            {
-                _messageService.ShowErrorMessage("Email is required.");
-                return false;
-            }
-            if (!double.TryParse(Weight, out _))
-            {
-                _messageService.ShowErrorMessage("Weight must be a number.");
-                return false;
-            }
-            return true;
-        }
-
-        private void ClearInputs()
-        {
-            FirstName = string.Empty;
-            LastName = string.Empty;
-            UserName = string.Empty;
-            Password = string.Empty;
-            DateOfBirth = null;
-            PhoneNumber = string.Empty;
-            Email = string.Empty;
-            Weight = string.Empty;
-            PaymentStatus = false;
-        }
-
-        // Hantera PasswordBox-bindning manuellt
-        partial void OnSelectedMemberChanged(Member value)
-        {
-            if (value != null)
-            {
-                FirstName = value.FirstName;
-                LastName = value.LastName;
-                UserName = value.UserName;
-                Password = value.Password; //Password hanteras istället i code-behind
-                DateOfBirth = value.DateOfBirth;
-                PhoneNumber = value.PhoneNumber;
-                Email = value.Email;
-                Weight = value.Weight.ToString();
-                PaymentStatus = value.PaymentStatus;
-
-
-            }
-        }
+        #endregion
     }
 }

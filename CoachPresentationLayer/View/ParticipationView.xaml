@@ -6,10 +6,10 @@
         xmlns:viewmodels="clr-namespace:CoachPresentation.ViewModel"
         xmlns:local="clr-namespace:CoachPresentation.View"
         mc:Ignorable="d"
-            Height="450" 
-    Width="1000"
-    ResizeMode="NoResize"
-    WindowStartupLocation="CenterScreen">
+        Height="450" 
+        Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <viewmodels:ParticipationViewModel/>
     </Window.DataContext>
@@ -27,6 +27,16 @@
                 <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FullName}" Width="*" IsReadOnly="True"/>
                 <DataGridTextColumn Header="Email" Binding="{Binding Member.Email}" Width="*" IsReadOnly="True"/>
                 <DataGridTextColumn Header="Phonenumber" Binding="{Binding Member.PhoneNumber}" Width="*" IsReadOnly="True"/>
+                <DataGridTemplateColumn Header="Attendance">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding HasAttended, Mode=OneWay}"
+                                      Command="{Binding DataContext.ToggleAttendanceCommand, 
+                                      RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                      CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
 

@@ -9,11 +9,21 @@ namespace CoachPresentation.ViewModel
 {
     public partial class ParticipationViewModel : ViewModelBase
     {
+        #region "Controller and Services"
+        // Controller
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
+
+        // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
         private readonly INavigationService _navigationService;
+        #endregion
+
+        #region "Properties"
+        public static TrainingSession CurrentTrainingSession { get; set; }
+
+        [ObservableProperty]
         private TrainingSession _trainingSession;
 
         [ObservableProperty]
@@ -27,50 +37,54 @@ namespace CoachPresentation.ViewModel
 
         [ObservableProperty]
         private Member _selectedMember;
+        #endregion
 
+        #region "Constructor"
         public ParticipationViewModel()
         {
+            // Controller
             _participationController = new ParticipationController();
             _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
+
+            // Services
             _messageService = new MessageService();
             _navigationService = new NavigationService();
 
-            LoadInitialData();
-        }
+            // Instansiera collections
+            Participations = new ObservableCollection<Participation>();
+            AvailableMembers = new ObservableCollection<Member>();
+            TrainingSession = CurrentTrainingSession;
+            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
-        private void LoadInitialData()
+            // Metod för att ladda in data vid start
+            LoadAvailableMembers();
+            LoadParticipations();
+        }
+        #endregion
+
+        #region "Helper method"
+        private void LoadAvailableMembers()
         {
-            try
+            AvailableMembers.Clear();
+            IEnumerable<Member> availableMembers = _memberController.GetAllMembers();
+            foreach (Member member in availableMembers)
             {
-                AvailableMembers = new ObservableCollection<Member>(_memberController.GetAllMembers());
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading members: {ex.Message}");
+                AvailableMembers.Add(member);
             }
         }
 
-        public void LoadParticipations(TrainingSession trainingSession)
+        public void LoadParticipations()
         {
-            if (trainingSession == null)
+            Participations.Clear();
+            IEnumerable<Participation> participations = _participationController.GetParticipationsByTrainingSessionId(TrainingSession.TrainingSessionId);
+            foreach (Participation participation in participations)
             {
-                _messageService.ShowErrorMessage("Training session is not provided.");
-                return;
-            }
-
-            _trainingSession = trainingSession;
-            try
-            {
-                var participations = _participationController.GetParticipationsByTrainingSessionId(trainingSession.TrainingSessionId);
-                Participations = new ObservableCollection<Participation>(participations);
-            }
-            catch (Exception ex)
-            {
-                _messageService.ShowErrorMessage($"Error loading participations: {ex.Message}");
+                Participations.Add(participation);
             }
         }
+        #endregion
 
+        #region "Commands"
         [RelayCommand]
         private void AddParticipant()
         {
@@ -81,29 +95,28 @@ namespace CoachPresentation.ViewModel
                 _messageService.ShowErrorMessage("Please select a participant to add.");
                 return;
             }
-            if (_trainingSession == null)
+            if (TrainingSession == null)
             {
                 _messageService.ShowErrorMessage("Training session is not loaded correctly.");
                 return;
             }
 
-            if (_participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, _trainingSession.TrainingSessionId))
+            if (_participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, TrainingSession.TrainingSessionId))
             {
                 _messageService.ShowErrorMessage($"Member {SelectedMember.FullName} is already added to this session!");
                 return;
             }
 
-            var participant = new Participation
+            Participation participant = new Participation
             {
-                ParticipationId = 0,
-                TrainingSessionId = _trainingSession.TrainingSessionId,
+                TrainingSessionId = TrainingSession.TrainingSessionId,
                 MemberId = SelectedMember.MemberId
             };
 
             try
             {
                 _dataLoaderService.AddOrUpdateOrRemove(participant);
-                LoadParticipations(_trainingSession);
+                LoadParticipations();
             }
             catch (Exception ex)
             {
@@ -115,21 +128,42 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void RemoveParticipant()
         {
-            if (SelectedParticipation == null || _trainingSession == null)
+            if (SelectedParticipation == null || TrainingSession == null)
             {
                 _messageService.ShowErrorMessage("Please select a participant to remove.");
                 return;
             }
 
             _dataLoaderService.AddOrUpdateOrRemove(SelectedParticipation, false, 1);
-            LoadParticipations(_trainingSession);
+            LoadParticipations();
         }
 
+        [RelayCommand]
+        private void ToggleAttendance(Participation participation)
+        {
+            if (participation == null)
+            {
+                _messageService.ShowErrorMessage("Please select a participant first.");
+                return;
+            }
+
+            try
+            {
+                _participationController.MarkAttendance(participation.ParticipationId, !participation.HasAttended);
+                LoadParticipations(); // Reload to refresh the view
+                _messageService.ShowSuccessMessage($"Attendance updated for {participation.Member?.FullName}");
+            }
+            catch (Exception ex)
+            {
+                _messageService.ShowErrorMessage($"Error updating attendance: {ex.Message}");
+            }
+        }
 
         [RelayCommand]
         private void GoBack()
         {
             _navigationService.GoBack();
         }
+        #endregion
     }
 }

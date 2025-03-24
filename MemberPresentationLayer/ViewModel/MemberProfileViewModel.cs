@@ -12,20 +12,16 @@ namespace MemberPresentation.ViewModel
     /// ViewModel for handling the login functionality.
     /// </summary>
     public partial class MemberProfileViewModel : ViewModelBase
-    {
-        // This static property holds the current training session.
-        // It can be accessed from anywhere in the application without needing an instance of ParticipationViewModel.
+    {       
         #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
         private readonly INavigationService _navigationService;
         private readonly IFileDialogService _fileDialogService;
+        private readonly IMessageService _messageService;
         #endregion
 
-        //private readonly INavigationService _navigationService;
-        //private readonly IMessageService _messageService;
-        //private readonly IWindowService _windowService;
-        //private readonly MemberController _memberController;
+        
 
         #region "Properties"
         [ObservableProperty]
@@ -33,6 +29,9 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private string fullName;
+
+        [ObservableProperty]
+        private int points;
 
         [ObservableProperty]
         private bool isEditMode;
@@ -79,35 +78,28 @@ namespace MemberPresentation.ViewModel
                 Email = currentMember.Email,
                 Weight = currentMember.Weight
             };
-            //_navigationService = new NavigationService();
-            //_messageService = new MessageService();
-            //_windowService = new WindowService();
+            
             _participationController = new ParticipationController();
             _navigationService = new NavigationService();
             _memberController = new MemberController();
-            //_memberController = new MemberController();
-            //_dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
+            _messageService = new MessageService();
+            
 
             Participations = new ObservableCollection<Participation>();
 
-            // Ladda deltagare för den valda träningssessionen
-            // TODO: Fixa så att LoadData-metoden lägger till participants i Participations.
-            //_dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
+            
 
             LoadCalorieData();
             LoadMemberImage();
             FullName = CurrentMember.FullName;
+            Points = CurrentMember.Points;
         }
         #endregion
 
         #region "Helper Properties"
         #endregion
 
-        [RelayCommand]
-        private void ViewTrainingHistory()
-        {
-            _navigationService.ViewTrainingHistory();
-        }
+        
 
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
@@ -144,7 +136,11 @@ namespace MemberPresentation.ViewModel
         }
         #endregion
 
+
         #region "Commands"
+        /// <summary>
+        /// CanExeute kopplar komandot till metoden IsMemberValid, vilket avgör om kommandot kan exekveras
+        /// </summary>
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
         private void Edit()
         {
@@ -154,7 +150,20 @@ namespace MemberPresentation.ViewModel
         [RelayCommand(CanExecute = nameof(IsMemberValid))]
         private void Save()
         {
-            // Update current member with edited values
+            if (string.IsNullOrEmpty(EditMember.PhoneNumber) || !EditMember.PhoneNumber.All(char.IsDigit))
+            {
+                _messageService.ShowErrorMessage("Phone number must contain only numbers.");
+                return; // Avbryter sparandet om valideringen misslyckas
+            }
+
+            // Kontrollera om Email innehåller ett "@"-tecken
+            if (string.IsNullOrEmpty(EditMember.Email) || !EditMember.Email.Contains("@"))
+            {
+                _messageService.ShowErrorMessage("Email must contain an '@' symbol.");
+                return; // Avbryter sparandet om valideringen misslyckas
+            }
+
+            // Uppdaterar nuvarande member med ny information
             CurrentMember.FirstName = EditMember.FirstName;
             CurrentMember.LastName = EditMember.LastName;
             CurrentMember.UserName = EditMember.UserName;
@@ -164,7 +173,7 @@ namespace MemberPresentation.ViewModel
             CurrentMember.Email = EditMember.Email;
             CurrentMember.Weight = EditMember.Weight;
 
-            // Save changes to the database
+            // Sparar ändringarna till databasen
             _memberController.UpdateMember(CurrentMember);
             FullName = CurrentMember.FullName;
             IsEditMode = false;
@@ -202,6 +211,13 @@ namespace MemberPresentation.ViewModel
         private void GoBack()
         {
             _navigationService.GoBack();
+        }
+
+        [RelayCommand]
+        private void ViewTrainingHistory()
+        {
+            _navigationService.ViewTrainingHistory();
+        
         }
         #endregion
 

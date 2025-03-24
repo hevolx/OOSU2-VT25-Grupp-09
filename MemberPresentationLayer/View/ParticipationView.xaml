@@ -14,7 +14,7 @@
         <viewmodels:ParticipationViewModel d:IsDataSource="True"/>
     </Window.DataContext>
     <Grid>
-        
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="0.7*"/>
             <ColumnDefinition Width="0.3*"/>
@@ -22,8 +22,10 @@
 
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/> <!-- Rad för tillbaka knappen-->
-                <RowDefinition Height="*"/> <!-- Rad för existerande kod -->
+                <RowDefinition Height="Auto"/>
+                <!-- Rad för tillbaka knappen-->
+                <RowDefinition Height="*"/>
+                <!-- Rad för existerande kod -->
             </Grid.RowDefinitions>
 
             <!-- Tillbaka knapp i vänstra hörnet-->
@@ -38,7 +40,7 @@
                     Command="{Binding NavigateToTrainingSessionCommand}"
                     CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
         </Grid>
-        
+
         <!-- #region "DataGrid to display the training sessions" -->
         <DataGrid Grid.Column="0" 
               x:Name="ParticipationDataGrid" AutoGenerateColumns="False"

@@ -33,17 +33,8 @@ namespace CoachPresentation.Services
 
         public void NavigateToParticipations(TrainingSession trainingSession)
         {
-            if (trainingSession == null)
-            {
-                MessageBox.Show("No training session selected.");
-                return;
-            }
-
-            var participationView = new ParticipationView();
-            if (participationView.DataContext is ParticipationViewModel viewModel)
-            {
-                viewModel.LoadParticipations(trainingSession);
-            }
+            ParticipationViewModel.CurrentTrainingSession = trainingSession;
+            ParticipationView participationView = new ParticipationView();
             participationView.ShowDialog();
         }
 
