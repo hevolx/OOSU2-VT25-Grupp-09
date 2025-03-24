@@ -96,17 +96,7 @@
                 </Grid.ColumnDefinitions>
 
 
-                <!-- Back button in the top left corner -->
-                <Button Grid.Row="3"
-                 Name="Back" 
-                 Content="⬅ Back" 
-                 HorizontalAlignment="Left"
-                 VerticalAlignment="Bottom"
-                 Background="Transparent"
-                 FontSize="20px"
-                 Margin="143,0,0,-129" Width="auto" Height="auto"
-                 BorderThickness="0"
-                 Command="{Binding GoBackCommand}" RenderTransformOrigin="1.63,4.913" Grid.Column="1"/>
+               
                 <StackPanel Grid.Column="0" Margin="0,0,0,27">
                     <Label Content="Filter reports" Width="79"/>
                 </StackPanel>
@@ -130,6 +120,17 @@
                             FontWeight="Bold" BorderThickness="2" Cursor="Hand"
                             BorderBrush="Black"
                             Command="{Binding UpdateEquipmentCommand}" Margin="5"/>
+                    <!-- Back button in the top left corner -->
+                    <Button
+                            Name="Back" 
+                            Content="⬅ Back" 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Background="Transparent"
+                            FontSize="20px"
+                            Width="auto" Height="auto"
+                            BorderThickness="0"
+                            Command="{Binding GoBackCommand}"/>
                 </StackPanel>
             </Grid>
         </Grid>

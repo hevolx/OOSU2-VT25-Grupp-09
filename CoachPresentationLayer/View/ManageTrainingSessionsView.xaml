@@ -81,17 +81,7 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Back button in the bottom right ish corner -->
-            <Button Grid.Row="1"
-                      Name="Back" 
-                      Content="⬅ Back" 
-                      HorizontalAlignment="Right"
-                      VerticalAlignment="Bottom"
-                      Background="Transparent"
-                      FontSize="15px"
-                      Margin="0,0,-25,0" Width="auto" Height="auto"
-                      BorderThickness="0"
-                      Command="{Binding GoBackCommand}"/>
+            
             <Grid Grid.Row="1" Grid.ColumnSpan="2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -110,6 +100,17 @@
                               BorderBrush="Black" BorderThickness="2"/>
                     <Button Content="View Participants" Command="{Binding ViewParticipantsCommand}" Margin="5" Width="100" Height="30"
                             Background="SaddleBrown" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
+                    <!-- Back button in the bottom right ish corner -->
+                    <Button Grid.Row="1"
+                            Name="Back" 
+                            Content="⬅ Back" 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Background="Transparent"
+                            FontSize="15px"
+                            Width="auto" Height="auto"
+                            BorderThickness="0"
+                            Command="{Binding GoBackCommand}"/>
                 </StackPanel>
             </Grid>
         </Grid>

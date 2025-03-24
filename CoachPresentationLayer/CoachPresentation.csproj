@@ -9,6 +9,8 @@
 	 <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  
+
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.3">
@@ -36,6 +38,17 @@
     <Page Update="Views\LogInView.xaml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Page>
+	<Resource Include="ImagesCoach\EquipmentBackground.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="ImagesCoach\Gym.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="ImagesCoach\MemberMenuBackground.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="ImagesCoach\TrainingSession.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
   </ItemGroup>
-
 </Project>

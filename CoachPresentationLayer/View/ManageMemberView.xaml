@@ -107,7 +107,7 @@
                     <ComboBoxItem Content="Not active" />
                 </ComboBox>
                 <Button Content="⬅ Back" Command="{Binding GoBackCommand}" 
-                        Margin="110,0,0,0" Width="119" Height="30" BorderBrush="White"
+                        Width="80" Height="30" BorderBrush="White" VerticalAlignment="Top" HorizontalAlignment="Center"
                         Background="Transparent"/>
             </StackPanel>
         </Grid>
