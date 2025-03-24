@@ -89,23 +89,26 @@
             <StackPanel Orientation="Vertical" 
                         HorizontalAlignment="Center" 
                         VerticalAlignment="Center"
-                        Grid.Row="1">
+                        Grid.Row="1" Height="180" Width="193">
                 <Button Content="Add" Command="{Binding AddMemberCommand}" 
-                        Margin="5" Width="100" Height="30"/>
+                        Margin="5" Width="100" Height="30" Foreground="White"
+                        Background="Green" BorderBrush="Black" BorderThickness="2"/>
                 <Button Content="Remove" Command="{Binding RemoveMemberCommand}" 
-                        Margin="5" Width="100" Height="30"/>
+                        Margin="5" Width="100" Height="30" Foreground="White"
+                        Background="#D32F2F" BorderBrush="Black" BorderThickness="2"/>
                 <Button Content="Update" Command="{Binding UpdateMemberCommand}" 
-                        Margin="5" Width="100" Height="30"/>
+                        Margin="5" Width="100" Height="30" Foreground="White"
+                        Background="SteelBlue" BorderBrush="Black"/>
                 <ComboBox SelectedValue="{Binding SelectedFilterOption, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           SelectedValuePath="Content"
-                          Width="120" Height="35">
+                          Width="100" Height="30">
                     <ComboBoxItem Content="All" />
                     <ComboBoxItem Content="Active" />
                     <ComboBoxItem Content="Not active" />
                 </ComboBox>
-                <Button Content="Back" Command="{Binding GoBackCommand}" 
-                        Margin="5" Width="100" Height="30"
-                        Background="Red"/>
+                <Button Content="⬅ Back" Command="{Binding GoBackCommand}" 
+                        Margin="110,0,0,0" Width="119" Height="30" BorderBrush="White"
+                        Background="Transparent"/>
             </StackPanel>
         </Grid>
     </Grid>
