@@ -6,8 +6,10 @@
         xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
         xmlns:converters="clr-namespace:PresentationLayer.Converter"
         mc:Ignorable="d"
+        Title="Member Profile" 
         Height="600" 
         Width="350"
+        Background="#1c2227"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
@@ -20,9 +22,8 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Row for back button -->
             <RowDefinition Height="*"/>
-            <!-- Row for main content -->
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <!-- Back button in the top left corner -->
@@ -32,22 +33,19 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Background="Transparent"
-                FontSize="20px"
+                Foreground="White"
+                FontSize="15px"
                 Margin="5,8,0,0" Width="auto" Height="auto"
                 BorderThickness="0"
                 Command="{Binding GoBackCommand}"/>
 
+        <!-- Profile Section -->
         <StackPanel Grid.Row="0" Margin="10">
-            <!-- Profile Section -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20">
 
                 <StackPanel Margin="10,0,0,0">
-                    <TextBlock Text="{Binding FullName}" Margin="0,5,0,0"  FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
-                    <Button Content="Edit profile" Command="{Binding EditCommand}" FontSize="12" HorizontalAlignment="Stretch" BorderThickness="0">
-                        <Button.Background>
-                            <SolidColorBrush Color="White"/>
-                        </Button.Background>
-                    </Button>
+                    <TextBlock Text="PROFILE" FontSize="12" Foreground="Gray" FontWeight="Bold" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{Binding FullName}" Foreground="White" Margin="0,5,0,0" FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
                 </StackPanel>
                 <Ellipse Width="120" Height="120" Stroke="Black">
                     <Ellipse.Fill>
@@ -56,140 +54,175 @@
                     <Ellipse.StrokeThickness>2</Ellipse.StrokeThickness>
                 </Ellipse>
             </StackPanel>
+        </StackPanel>
 
-            <!-- Edit mode: Redigera profil -->
-            <StackPanel Name="EditPanel" Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <!-- Firstname -->
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Firstname:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="0" Grid.Column="1" Name="EditFirstNameTextBox"
-                             Text="{Binding EditMember.FirstName}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- Lastname -->
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Lastname:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="1" Grid.Column="1" Name="EditLastNameTextBox"
-                             Text="{Binding EditMember.LastName}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- Username -->
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Username:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="2" Grid.Column="1" Name="EditUserNameTextBox"
-                             Text="{Binding EditMember.UserName}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- Password -->
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Password:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="3" Grid.Column="1" Name="EditPasswordTextBox"
-                             Text="{Binding EditMember.Password}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- User picture -->
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Picture:"
-                               FontWeight="Bold"/>
-                    <Button Grid.Row="4" Name="EditUserPictureTextBox" Grid.Column="1" Content="Upload"         
-                            Command="{Binding UploadImageCommand}" Width="auto" Margin="10,0,0,2"/>
-                    <!-- Phonenumber -->
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Phone:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="5" Grid.Column="1" Name="EditPhoneNumberTextBox"
-                             Text="{Binding EditMember.PhoneNumber}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- Email -->
-                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Email:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="6" Grid.Column="1" Name="EditEmailTextBox"
-                             Text="{Binding EditMember.Email}"
-                             Width="auto" Margin="10,0,0,2"/>
-                    <!-- Weight -->
-                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight:"
-                               FontWeight="Bold"/>
-                    <TextBox Grid.Row="7" Grid.Column="1" Name="EditWeightTextBox"
-                             Text="{Binding EditMember.Weight}"
-                             Width="auto" Margin="10,0,0,2"/>
-                </Grid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                    <Button Content="Save" Command="{Binding SaveCommand}" FontSize="12" Width="80" Height="30" Margin="0,0,10,0"
-                            Background="Green" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
-                    <Button Content="Cancel" Command="{Binding CancelCommand}" FontSize="12" Width="80" Height="30"
-                            Background="#D32F2F" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
+        <!-- Main Content Area -->
+        <Grid Grid.Row="1">
+            <!-- Profile Info Panel - Visible when not in edit mode -->
+            <Border Background="#2a2f37" Padding="15" Width="300" Margin="0,5,0,0" 
+                    HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="10"
+                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Profile Information" FontSize="20" Foreground="FloralWhite" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,15"/>
+                    
+                    <Grid Margin="0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Username -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Username:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding EditMember.UserName}" Foreground="White"/>
+                        
+                        <!-- Full Name -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Full Name:" Foreground="LightGray" FontWeight="Bold" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FullName}" Foreground="White" Margin="0,10,0,0"/>
+                        
+                        <!-- Phone -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Phone:" Foreground="LightGray" FontWeight="Bold" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding EditMember.PhoneNumber}" Foreground="White" Margin="0,10,0,0"/>
+                        
+                        <!-- Email -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Email:" Foreground="LightGray" FontWeight="Bold" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding EditMember.Email}" Foreground="White" Margin="0,10,0,0"/>
+                        
+                        <!-- Weight -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Weight:" Foreground="LightGray" FontWeight="Bold" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding EditMember.Weight, StringFormat={}{0} kg}" Foreground="White" Margin="0,10,0,0"/>
+                        
+                        <!-- Points -->
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Movergy Points:" Foreground="LightGray" FontWeight="Bold" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Points}" Foreground="White" Margin="0,10,0,0"/>
+                    </Grid>
                 </StackPanel>
-            </StackPanel>
-        </StackPanel>
-        <StackPanel Grid.Row="1" Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}">
-            <!-- Score Section -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                <TextBlock Text="{Binding Points}" FontSize="40" FontWeight="Bold"/>
-                <TextBlock Text="Movergy" FontSize="12" Height="15" Width="49" VerticalAlignment="Bottom" Margin="10,0,0,0"/>
-            </StackPanel>
+            </Border>
 
-
-
-            <!-- Separator -->
-            <Rectangle Fill="Gray" Height="1" Width="280" Margin="0,5"/>
-
-            <!-- Navigation Section -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                <Button Content="LAST SESSIONS" FontSize="12" Width="auto" Height="30" Command="{Binding ViewTrainingHistoryCommand}"/>
-                <Button Content="RECORD" FontSize="12" Width="80" Height="30" Margin="10,0,0,0"/>
-            </StackPanel>
-
-            <!-- Tab Control for Day, Week, Month -->
-            <TabControl Margin="0,10">
-                <TabItem Header="DAG">
-                    <StackPanel>
-                        <TextBlock Text="Dagens totala kalorier:" 
-                    FontSize="16" 
-                    FontWeight="Bold"
-                    HorizontalAlignment="Center"
-                    Margin="0,10,0,5"/>
-                        <TextBlock Text="{Binding DailyCalories}" 
-                    FontSize="24"
-                    HorizontalAlignment="Center"
-                    Margin="0,0,0,10"/>
+            <!-- Edit Profile Panel - Visible when in edit mode -->
+            <Border Background="#2a2f37" Padding="15" Width="300" Height="350" Margin="0,-20,0,0" 
+                    HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="10"
+                    Visibility="{Binding IsEditMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Edit Profile" FontSize="20" Foreground="FloralWhite" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,0,0,5"/>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Firstname -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Firstname:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Name="EditFirstNameTextBox"
+                                Text="{Binding EditMember.FirstName}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Lastname -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Lastname:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Name="EditLastNameTextBox"
+                                Text="{Binding EditMember.LastName}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Username -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Username:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Name="EditUserNameTextBox"
+                                Text="{Binding EditMember.UserName}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Password -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Password:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" Name="EditPasswordTextBox"
+                                Text="{Binding EditMember.Password}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- User picture -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Profile picture:" Foreground="LightGray" FontWeight="Bold"/>
+                        <Button Grid.Row="4" Grid.Column="1" Name="EditUserPictureTextBox" Content="Upload"
+                                Command="{Binding UploadImageCommand}" 
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Phonenumber -->
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Phone number:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" Name="EditPhoneNumberTextBox"
+                                Text="{Binding EditMember.PhoneNumber}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Email -->
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Email:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="6" Grid.Column="1" Name="EditEmailTextBox"
+                                Text="{Binding EditMember.Email}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                        
+                        <!-- Weight -->
+                        <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight:" Foreground="LightGray" FontWeight="Bold"/>
+                        <TextBox Grid.Row="7" Grid.Column="1" Name="EditWeightTextBox"
+                                Text="{Binding EditMember.Weight}"
+                                Background="#1c2227" Foreground="White" BorderBrush="#555"
+                                Height="25" Margin="0,2,0,5"/>
+                    </Grid>
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,0">
+                        <Button Content="Save" Command="{Binding SaveCommand}" 
+                                Background="#1c2227" Foreground="White"
+                                Width="80" Height="30" Margin="0,0,10,0" Cursor="Hand"/>
+                        <Button Content="Cancel" Command="{Binding CancelCommand}" 
+                                Background="#1c2227" Foreground="White"
+                                Width="80" Height="30" Cursor="Hand"/>
                     </StackPanel>
-                </TabItem>
-                <TabItem Header="VECKA">
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Navigation Bar at bottom -->
+        <Rectangle Grid.Row="2" Fill="#2a2f37" Height="70" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#1c2227" Padding="5" Width="120" Height="60" Margin="5" CornerRadius="10" HorizontalAlignment="Right">
+                <Button Cursor="Hand" Name="EditProfileButton" Command="{Binding EditCommand}">
                     <StackPanel>
-                        <TextBlock Text="Veckans totala kalorier:"
-                    FontSize="16"
-                    FontWeight="Bold" 
-                    HorizontalAlignment="Center"
-                    Margin="0,10,0,5"/>
-                        <TextBlock Text="{Binding WeeklyCalories}"
-                    FontSize="24"
-                    HorizontalAlignment="Center"
-                    Margin="0,0,0,10"/>
+                        <Image Source="/Images/settings-white.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Edit Profile" Foreground="White" HorizontalAlignment="Center" Margin="0,5,0,0"/>
                     </StackPanel>
-                </TabItem>
-                <TabItem Header="MÅNAD">
+                </Button>
+            </Border>
+            
+            <Border Grid.Column="1" Background="#1c2227" Padding="5" Width="120" Height="60" Margin="5" CornerRadius="10" HorizontalAlignment="Left">
+                <Button Cursor="Hand" Name="LogoutButton" Command="{Binding LogoutCommand}">
                     <StackPanel>
-                        <TextBlock Text="Månadens totala kalorier:"
-                    FontSize="16"
-                    FontWeight="Bold"
-                    HorizontalAlignment="Center"
-                    Margin="0,10,0,5"/>
-                        <TextBlock Text="{Binding MonthlyCalories}"
-                    FontSize="24"
-                    HorizontalAlignment="Center"
-                    Margin="0,0,0,10"/>
+                        <Image Source="/Images/logout-white.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Logout" Foreground="White" HorizontalAlignment="Center" Margin="0,5,0,0"/>
                     </StackPanel>
-                </TabItem>
-            </TabControl>
-        </StackPanel>
+                </Button>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

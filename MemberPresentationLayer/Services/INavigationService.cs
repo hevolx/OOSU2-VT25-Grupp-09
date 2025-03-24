@@ -9,9 +9,7 @@ namespace MemberPresentation.Services
         void NavigateToEquipmentLoan();
         void NavigateToMemberProfile();
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
-        void ViewTrainingHistory();
         void NavigateToViewMembers();
-        void GoBack();
-
+        void LogOut();
     }
 }

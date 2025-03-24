@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
@@ -7,16 +6,12 @@ using System.Collections.ObjectModel;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class ManageMemberViewModel : ViewModelBase
+    public partial class ManageMemberViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
-        // Controller
-        private readonly MemberController _memberController;
-
+        #region "Services"
         // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
-        private readonly INavigationService _navigationService;
         #endregion
 
         #region "Properties"
@@ -60,19 +55,12 @@ namespace CoachPresentation.ViewModel
         #region "Constructor"
         public ManageMemberViewModel()
         {
-            // Controller
-            _memberController = new MemberController();
-            
-
-            
-
             // Initialize MemberList
             Members = new ObservableCollection<Member>();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, null);
 
             // Services
+            _dataLoaderService = new DataLoaderService();
             _messageService = new MessageService();
-            _navigationService = new NavigationService();
 
             // Metod för att ladda data vid start
             LoadMembers();
@@ -83,7 +71,7 @@ namespace CoachPresentation.ViewModel
         private void LoadMembers()
         {
             Members.Clear();
-            IEnumerable<Member> members = _memberController.GetAllMembers();
+            IEnumerable<Member> members = _dataLoaderService._memberController.GetAllMembers();
             foreach (Member member in members)
             {
                 Members.Add(member);
@@ -194,13 +182,13 @@ namespace CoachPresentation.ViewModel
             switch (SelectedFilterOption)
             {
                 case "Active":
-                    filteredMembers = _memberController.GetActiveMembers();
+                    filteredMembers = _dataLoaderService._memberController.GetActiveMembers();
                     break;
                 case "Not active":
-                    filteredMembers = _memberController.GetNonActiveMembers();
+                    filteredMembers = _dataLoaderService._memberController.GetNonActiveMembers();
                     break;
                 default:
-                    filteredMembers = _memberController.GetAllMembers();
+                    filteredMembers = _dataLoaderService._memberController.GetAllMembers();
                     break;
             }
 
@@ -274,7 +262,7 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToCoachMenu();
         }
 
         [RelayCommand]

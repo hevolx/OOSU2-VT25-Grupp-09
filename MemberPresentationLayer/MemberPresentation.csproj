@@ -41,21 +41,55 @@
 
   <ItemGroup>
     <Resource Include="Images\Gym.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\MemberMenuBackground.jpeg">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  <Resource Include="Images\diagram-white.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Resource>
+    <Resource Include="Images\diagram-yellow.png">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\MemberMenuBackground.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <Resource Include="Images\friends-white.png">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\TrainingSession.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	<Resource Include="Images\friends-yellow.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+    <Resource Include="Images\weightlift-white.png">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+	<Resource Include="Images\weightlift-yellow.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+    <Resource Include="Images\settings-white.png">
+        <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+	<Resource Include="Images\settings-yellow.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="Images\sport-equipment-white.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="Images\sport-equipment-yellow.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+	<Resource Include="Images\logout-white.png">
+		<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	</Resource>
+
   </ItemGroup>
 
   <ItemGroup>
     <Compile Update="View\EquipmentLoanView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\UserControls\EquipmentLoanTemplate.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\UserControls\TrainingSessionsTemplate.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\UserControls\TrainingHistoryTemplate.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

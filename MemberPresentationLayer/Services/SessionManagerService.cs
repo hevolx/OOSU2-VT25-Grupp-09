@@ -24,7 +24,5 @@ namespace MemberPresentation.Services
             get => _currentUser;
             set => _currentUser = value;
         }
-
-        public bool IsLoggedIn => _currentUser != null;
     }
 }

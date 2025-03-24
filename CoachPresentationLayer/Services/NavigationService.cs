@@ -9,55 +9,63 @@ namespace CoachPresentation.Services
     {
         public void NavigateToEquipment()
         {
-            ManageEquipmentView equipmentView = new ManageEquipmentView();
-            equipmentView.Show();
-        }
-
-        public void NavigateToMembers()
-        {
-            ManageMemberView memberView = new ManageMemberView();
-            memberView.Show();
-        }
-
-        public void NavigateToTrainingSessions()
-        {
-            ManageTrainingSessionsView trainingView = new ManageTrainingSessionsView();
-            trainingView.ShowDialog();
-        }
-
-        public void NavigateToCoachMenu()
-        {
-            CoachMenuView coachMenuView = new CoachMenuView();
-            coachMenuView.Show();
-        }
-
-        public void NavigateToParticipations(TrainingSession trainingSession)
-        {
-            ParticipationViewModel.CurrentTrainingSession = trainingSession;
-            ParticipationView participationView = new ParticipationView();
-            participationView.ShowDialog();
-        }
-
-        public void GoBack()
-        {
             // Get active window (if any)
             Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
 
-            // Only incidued this part becaue TrainingHistoryViewModel doesnt want to close without bricking the pogram, still doesnt work properly
-            if (currentWindow == null)
-            {
-                MessageBox.Show("No active window found to close.");
-                return;
-            }
+            // Create new window
+            ManageEquipmentView manageEquipmentView = new ManageEquipmentView();
 
-            // If window, close + error message
-            try
+            // Show new window
+            manageEquipmentView.Show();
+
+            // Close the current window
+            currentWindow?.Close();
+        }
+        public void NavigateToMembers()
+        {
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            ManageMemberView memberView = new ManageMemberView();
+            memberView.Show();
+            currentWindow?.Close();
+        }
+        public void NavigateToTrainingSessions()
+        {
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            ManageTrainingSessionsView trainingView = new ManageTrainingSessionsView();
+            trainingView.ShowDialog();
+            currentWindow?.Close();
+        }
+        public void NavigateToCoachMenu()
+        {
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            CoachMenuView coachMenuView = new CoachMenuView();
+            coachMenuView.Show();
+            currentWindow?.Close();
+        }
+        public void NavigateToParticipations(TrainingSession trainingSession)
+        {
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            ParticipationViewModel.CurrentTrainingSession = trainingSession;
+            ParticipationView participationView = new ParticipationView();
+            participationView.ShowDialog();
+            currentWindow?.Close();
+        }
+
+        public void LogOut()
+        {
+            Window currentWindow = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive);
+            LogInView loginView = new LogInView();
+            loginView.Show();
+            if (currentWindow != null)
             {
-                currentWindow.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"An error occurred while trying to close the window: {ex.Message}");
+                try
+                {
+                    currentWindow.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"An error occurred while trying to close the window: {ex.Message}");
+                }
             }
         }
     }

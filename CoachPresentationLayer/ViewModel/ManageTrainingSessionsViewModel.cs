@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
@@ -7,17 +6,12 @@ using System.Collections.ObjectModel;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class ManageTrainingSessionsViewModel : ViewModelBase
+    public partial class ManageTrainingSessionsViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
-        // Controllers
-        private readonly TrainingSessionController _trainingSessionController;
-        private readonly CoachController _coachController;
-
+        #region "Services"
         // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
-        private readonly INavigationService _navigationService;
         #endregion
 
         #region "Properties"
@@ -64,18 +58,14 @@ namespace CoachPresentation.ViewModel
         #region "Constructor"
         public ManageTrainingSessionsViewModel()
         {
-            // Controllers
-            _trainingSessionController = new TrainingSessionController();
-            _coachController = new CoachController();
-
             // Services
             _messageService = new MessageService();
-            _navigationService = new NavigationService();
+            _dataLoaderService = new DataLoaderService();
 
             // Instansiera
             Coaches = new ObservableCollection<Coach>();
             TrainingSessions = new ObservableCollection<TrainingSession>();
-            _dataLoaderService = new DataLoaderService(null, null, null, _coachController, _trainingSessionController, null);
+
 
             LoadCoaches();
             LoadTrainingSessions();
@@ -86,7 +76,7 @@ namespace CoachPresentation.ViewModel
         private void LoadCoaches()
         {
             Coaches.Clear();
-            IEnumerable<Coach> coaches = _coachController.GetAllCoaches();
+            IEnumerable<Coach> coaches = _dataLoaderService._coachController.GetAllCoaches();
             foreach (Coach coach in coaches)
             {
                 Coaches.Add(coach);
@@ -96,7 +86,7 @@ namespace CoachPresentation.ViewModel
         private void LoadTrainingSessions()
         {
             TrainingSessions.Clear();
-            IEnumerable<TrainingSession> trainingSessions = _trainingSessionController.GetAllTrainingSessions();
+            IEnumerable<TrainingSession> trainingSessions = _dataLoaderService._trainingSessionController.GetAllTrainingSessions();
             foreach (TrainingSession trainingSession in trainingSessions)
             {
                 TrainingSessions.Add(trainingSession);
@@ -118,16 +108,16 @@ namespace CoachPresentation.ViewModel
             switch (SelectedFilterOption)
             {
                 case "Daily":
-                    filteredSessions = _trainingSessionController.GetTrainingSessionDaily();
+                    filteredSessions = _dataLoaderService._trainingSessionController.GetTrainingSessionDaily();
                     break;
                 case "Weekly":
-                    filteredSessions = _trainingSessionController.GetTrainingSessionWeekly();
+                    filteredSessions = _dataLoaderService._trainingSessionController.GetTrainingSessionWeekly();
                     break;
                 case "Monthly":
-                    filteredSessions = _trainingSessionController.GetTrainingSessionMonthly();
+                    filteredSessions = _dataLoaderService._trainingSessionController.GetTrainingSessionMonthly();
                     break;
                 default:
-                    filteredSessions = _trainingSessionController.GetAllTrainingSessions();
+                    filteredSessions = _dataLoaderService._trainingSessionController.GetAllTrainingSessions();
                     break;
             }
 
@@ -283,7 +273,7 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToCoachMenu();
         }
         #endregion
     }

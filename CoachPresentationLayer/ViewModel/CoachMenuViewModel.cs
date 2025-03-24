@@ -1,49 +1,34 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.Input;
-using Entities.Model;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class CoachMenuViewModel : ViewModelBase
+    public partial class CoachMenuViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
-        // NavigationService används för att navigera mellan sidor.
-        private readonly INavigationService _navigationService;
-
+        #region "Services"
         // MessageService används för att visa meddelanden till användaren.
         private readonly IMessageService _messageService;
-
-        // Coachcontroller används för att hantera logiken för coacher.
-        private readonly CoachController _coachController;
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
 
         #region "Constructor"
         public CoachMenuViewModel()
         {
-            // Hämtar den nuvarande inloggade coachen genom Singleton mönster.
-            Coach currentCoach = SessionManager.Instance.CurrentUser as Coach;
-
             // Services
-            _navigationService = new NavigationService();
             _messageService = new MessageService();
-
-            // Controllers
-            _coachController = new CoachController();
-
-
+            _dataLoaderService = new DataLoaderService();
         }
         #endregion
 
         #region "Commands"
         [RelayCommand]
-        private void NavigateToEquipment()
+        private void NavigateToEquipmentView()
         {
             _navigationService.NavigateToEquipment();
         }
         [RelayCommand]
-        private void NavigateToMembers()
+        private void NavigateToMembersView()
         {
             _navigationService.NavigateToMembers();
         }
@@ -55,9 +40,9 @@ namespace CoachPresentation.ViewModel
         }
 
         [RelayCommand]
-        private void GoBack()
+        private void LogOutView()
         {
-            _navigationService.GoBack();
+            _navigationService.LogOut();
         }
 
         [RelayCommand]
@@ -66,7 +51,7 @@ namespace CoachPresentation.ViewModel
             try
             {
                 // Await används för att vänta på att metoden ska bli klar innan den går vidare.
-                await _coachController.AddRandomCoachFromApiAsync();
+                await _dataLoaderService._coachController.AddRandomCoachFromApiAsync();
                 _messageService.AddUser("Random Coach Added!");
             }
             catch (Exception ex)
@@ -81,7 +66,7 @@ namespace CoachPresentation.ViewModel
         {
             try
             {
-                await _coachController.AddRandomMemberFromApiAsync();
+                await _dataLoaderService._coachController.AddRandomMemberFromApiAsync();
                 _messageService.AddUser("Random Member Added!");
             }
             catch (Exception ex)

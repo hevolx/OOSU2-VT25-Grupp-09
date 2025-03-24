@@ -7,7 +7,11 @@
         xmlns:local="clr-namespace:MemberPresentation.View"
         xmlns:converters="clr-namespace:PresentationLayer.Converter"
         mc:Ignorable="d"
-        Title="{Binding WindowTitle}" Height="600" Width="350">
+        Title="{Binding WindowTitle}" 
+        Height="600" Width="350"
+        Background="#1c2227"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
@@ -19,152 +23,135 @@
     </Window.DataContext>
 
     <Grid>
-        <!-- backgground image -->
-        <Image Source="/Images/Gym.png" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-        <!-- StackPanel containing all the UI elements (texts, textboxes, buttons, etc.) -->
-        <StackPanel Orientation="Vertical" Margin="0,60,0,0">
-            <TextBlock Text="{Binding WindowTitle}" 
-                       FontSize="45"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Top"
-                       FontWeight="Bold"
-                       Padding="10"
-                       Foreground="White" />
+        <!-- Header always visible -->
+        <StackPanel Grid.Row="0" Margin="0,20,0,10">
+            <Label Content="SPORTCLUB - WORKOUT PLANNER" FontSize="10" HorizontalAlignment="Center" Foreground="LightGray"/>
+            <TextBlock Text="{Binding WindowTitle}" TextWrapping="Wrap" FontSize="30" FontWeight="Black" TextAlignment="Center" Foreground="FloralWhite"/>
+        </StackPanel>
 
-            <Ellipse Width="80" Height="80" Margin="10,0,0,0" 
-                     Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Ellipse.Fill>
-                    <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
-                </Ellipse.Fill>
-            </Ellipse>
+        <!-- Welcome section - visible only in welcome mode -->
+        <Grid Grid.Row="1" Visibility="{Binding IsWelcomeMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border CornerRadius="20" Width="250" Height="300" VerticalAlignment="Center">
+                <Border.Background>
+                    <ImageBrush ImageSource="/Images/Gym.png" Stretch="UniformToFill"/>
+                </Border.Background>
+            </Border>
+        </Grid>
 
-            <Grid VerticalAlignment="Center"
-                  HorizontalAlignment="Center"
-                  Margin="0,80,0,10"
-                  Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <TextBlock Text="Username" 
-                   Grid.Row="0"
-                   HorizontalAlignment="Left"
-                   Foreground="White"/>
-                <TextBox Grid.Column="1"
-                         Grid.Row="1"
-                         Padding="0,5"
-                         Width="250"
-                         Margin="0,0,0,0"
-                         HorizontalAlignment="Left"
-                         Text="{Binding UserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <TextBlock Text="Password" 
-                   Grid.Row="2"
-                   HorizontalAlignment="Left"
-                   Foreground="White"/>
-                <TextBox Grid.Row="3"
-                         Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                         Padding="0,5" Width="250" HorizontalAlignment="Left" />
-            </Grid>
+        <!-- Login section - visible only in login mode -->
+        <Grid Grid.Row="1" Visibility="{Binding IsLoginMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Margin="20,10">
+                <Ellipse Width="80" Height="80" HorizontalAlignment="Center" Margin="0,10,0,20">
+                    <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                    </Ellipse.Fill>
+                </Ellipse>
 
-            <!-- Register Panel visibility toggle based on IsRegisterMode -->
-            <StackPanel Name="RegisterPanel" Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <!-- Firstname -->
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Firstname:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="0" Grid.Column="1" Name="RegisterFirstNameTextBox"
-                             Text="{Binding RegisterMember.FirstName}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- Lastname -->
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Lastname:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="1" Grid.Column="1" Name="RegisterLastNameTextBox"
-                             Text="{Binding RegisterMember.LastName}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- Username -->
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Username:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="2" Grid.Column="1" Name="RegisterUserNameTextBox"
-                             Text="{Binding RegisterMember.UserName}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- Password -->
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Password:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="3" Grid.Column="1" Name="RegisterPasswordTextBox"
-                             Text="{Binding RegisterMember.Password}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- User picture -->
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Profile picture:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <Button Grid.Row="4" Name="RegisterUserPictureTextBox" Grid.Column="1" Content="Upload"         
-                            Command="{Binding UploadImageCommand}" Width="auto" Margin="2,0,0,2"/>
-                    <!-- Phonenumber -->
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Phonenumber:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="5" Grid.Column="1" Name="RegisterPhoneNumberTextBox"
-                             Text="{Binding RegisterMember.PhoneNumber}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- Email -->
-                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Email:"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="6" Grid.Column="1" Name="RegisterEmailTextBox"
-                             Text="{Binding RegisterMember.Email}"
-                             Width="auto" Margin="2,0,0,2"/>
-                    <!-- Weight -->
-                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Weight (Kg):"
-                               FontWeight="Bold" Foreground="White"/>
-                    <TextBox Grid.Row="7" Grid.Column="1" Name="RegisterWeightTextBox"
-                             Text="{Binding RegisterMember.Weight}"
-                             Width="auto" Margin="2,0,0,2"/>
-                </Grid>
+                <!-- Username -->
+                <TextBlock Text="User Name" Margin="0,5,0,0" FontWeight="Bold" Foreground="White"/>
+                <TextBox Margin="0,5,0,10" Padding="5" Text="{Binding UserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-                <!-- Register and Cancel buttons -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                    <Button Content="Register" Command="{Binding SaveRegisterCommand}" FontSize="12" Width="80" Height="30" Margin="0,0,10,0"/>
-                    <Button Content="Cancel" Command="{Binding CancelRegisterCommand}" FontSize="12" Width="80" Height="30"/>
+                <!-- Password -->
+                <TextBlock Text="Password" Margin="0,5,0,0" FontWeight="Bold" Foreground="White"/>
+                <TextBox Margin="0,5,0,20" Padding="5" Text="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Register section - visible only in register mode -->
+        <Grid Grid.Row="1" Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Margin="20,0">
+                <!-- Firstname -->
+                <TextBlock Text="Firstname:"  FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterFirstNameTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.FirstName}"/>
+
+                <!-- Lastname -->
+                <TextBlock Text="Lastname:" FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterLastNameTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.LastName}"/>
+
+                <!-- Username -->
+                <TextBlock Text="Username:" FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterUserNameTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.UserName}"/>
+
+                <!-- Password -->
+                <TextBlock Text="Password:"  FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterPasswordTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.Password}"/>
+
+                <!-- User picture -->
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Profile picture:" FontWeight="Bold" Foreground="White"/>
+                    <Button Name="RegisterUserPictureTextBox" Content="Upload" Cursor="Hand" Margin="10,0,0,10" Padding="5" Foreground="White" FontWeight="Bold"
+        Command="{Binding UploadImageCommand}"/>
+                </StackPanel>
+                
+
+                <!-- Phonenumber -->
+                <TextBlock Text="Phonenumber:" FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterPhoneNumberTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.PhoneNumber}"/>
+
+                <!-- Email -->
+                <TextBlock Text="Email:"   FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterEmailTextBox" Margin="0,0,0,10" Padding="5"
+                         Text="{Binding RegisterMember.Email}"/>
+
+                <!-- Weight -->
+                <TextBlock Text="Weight (Kg):" FontWeight="Bold" Foreground="White"/>
+                <TextBox Name="RegisterWeightTextBox" Margin="0,0,0,20" Padding="5"
+                         Text="{Binding RegisterMember.Weight}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer buttons section - different content based on mode -->
+        <Grid Grid.Row="2" Margin="0,0,0,20">
+            <!-- Welcome mode buttons -->
+            <StackPanel Visibility="{Binding IsWelcomeMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border Background="#D0DC2C" CornerRadius="20" Width="300" Height="55" Margin="0,0,0,10">
+                    <Button Content="START BUILDING YOUR BODY" FontSize="16" FontWeight="Black" 
+                            Command="{Binding ShowLoginCommand}" Background="Transparent" Cursor="Hand"/>
+                </Border>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Content="DONT HAVE ANY ACOOUNT?" FontSize="10" Foreground="LightGray"/>
+                    <Button Content="REGISTER" FontSize="10" FontWeight="Medium" Background="Transparent" 
+                            Foreground="FloralWhite" Command="{Binding RegisterCommand}" Cursor="Hand"/>
                 </StackPanel>
             </StackPanel>
 
-            <!-- Login/Registration buttons -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="LoginBtn" 
-                        Content="Login" 
-                        Foreground="White"
-                        Background="Black"
-                        Margin="0,20,20,0"
-                        Command="{Binding LogInCommand}"
-                        CommandParameter="{Binding UserName}"
-                        Height="35"
-                        Width="100"
-                        Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}"/>
-                <Button x:Name="RegisterinBtn" 
-                        Content="Register" 
-                        Foreground="White"
-                        Background="Black"
-                        Margin="0,20,0,0"
-                        Command="{Binding RegisterCommand}"
-                        CommandParameter="{Binding UserName}"
-                        Height="35"
-                        Width="100"
-                        Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToInverseVisibilityConverter}}"/>
+            <!-- Login mode buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                      Visibility="{Binding IsLoginMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border Background="#D0DC2C" CornerRadius="20" Width="120" Height="50" Margin="0,0,10,0">
+                    <Button Content="LOGIN" FontSize="16" FontWeight="Black" 
+                            Command="{Binding LogInCommand}" Background="Transparent" Cursor="Hand"/>
+                </Border>
+                <Border Background="#D0DC2C" CornerRadius="20" Width="120" Height="50">
+                    <Button Content="CANCEL" FontSize="16" FontWeight="Black" 
+                            Command="{Binding BackToWelcomeCommand}" Background="Transparent" Cursor="Hand"/>
+                </Border>
+
             </StackPanel>
-        </StackPanel>
+
+            <!-- Register mode buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                      Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border Background="#D0DC2C" CornerRadius="20" Width="120" Height="50" Margin="0,0,10,0">
+                    <Button Content="REGISTER" FontSize="16" FontWeight="Black" 
+                            Command="{Binding SaveRegisterCommand}" Background="Transparent" Cursor="Hand"/>
+                </Border>
+                <Border Background="#D0DC2C" CornerRadius="20" Width="120" Height="50">
+                    <Button Content="CANCEL" FontSize="16" FontWeight="Black" 
+                            Command="{Binding CancelRegisterCommand}" Background="Transparent" Cursor="Hand"/>
+                </Border>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

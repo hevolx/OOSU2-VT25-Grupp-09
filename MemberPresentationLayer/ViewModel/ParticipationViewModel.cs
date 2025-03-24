@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -11,47 +10,42 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class ParticipationViewModel : ViewModelBase
+    public partial class ParticipationViewModel : NavigationViewModel
     {
         #region "Controllers and services"
         public static TrainingSession CurrentTrainingSession { get; set; }
-        private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
-        private readonly IWindowService _windowService;
-        private readonly ParticipationController _participationController;
-        private readonly MemberController _memberController;
         private readonly DataLoaderService _dataLoaderService;
-        private TrainingSession trainingSession;       
-        private Member currentMember;
         #endregion
 
         #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Participation> participations;
+        private TrainingSession _trainingSession;
 
         [ObservableProperty]
-        private int calories;
+        private Member _currentMember;
 
         [ObservableProperty]
-        private BitmapImage coachImageSource;
+        private ObservableCollection<Participation> _participations;
+
+        [ObservableProperty]
+        private int _calories;
+
+        [ObservableProperty]
+        private BitmapImage _coachImageSource;
         #endregion
 
         #region "Constructor"
         public ParticipationViewModel()
         {
-            //Sätter det aktuella träningspassen
-            trainingSession = CurrentTrainingSession;
-            currentMember = SessionManagerService.Instance.CurrentUser as Member;
-
-            _navigationService = new NavigationService();
-            _messageService = new MessageService();
-            _windowService = new WindowService();
-            _participationController = new ParticipationController();
-            _memberController = new MemberController();
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
-
-            //Skapar en tom observerbar samling för deltagande
+            // Instansiera
+            TrainingSession = CurrentTrainingSession;
             Participations = new ObservableCollection<Participation>();
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
+
+            // Service
+            _messageService = new MessageService();
+            _dataLoaderService = new DataLoaderService();
 
             //Laddar initial data
             LoadParticipations();
@@ -61,14 +55,14 @@ namespace MemberPresentation.ViewModel
 
         #region "Helper Properties"
         //Properties som exponerar data från trainingSession för att binda till UI
-        public string ActivityName => trainingSession.ActivityName;
-        public DateOnly StartDate => trainingSession.StartDate;
-        public TimeOnly StartTime => trainingSession.StartTime;
-        public TimeOnly EndTime => trainingSession.EndTime;
-        public string Duration => $"{trainingSession.Duration}min";
-        public string Location => trainingSession.Location;
-        public string Description => trainingSession.Description;
-        public string CoachFullName => trainingSession.Coach.FullName;
+        public string ActivityName => TrainingSession.ActivityName;
+        public DateOnly StartDate => TrainingSession.StartDate;
+        public TimeOnly StartTime => TrainingSession.StartTime;
+        public TimeOnly EndTime => TrainingSession.EndTime;
+        public string Duration => $"{TrainingSession.Duration}min";
+        public string Location => TrainingSession.Location;
+        public string Description => TrainingSession.Description;
+        public string CoachFullName => TrainingSession.Coach.FullName;
         #endregion
 
         #region "Helper methods"
@@ -78,7 +72,7 @@ namespace MemberPresentation.ViewModel
             Participations.Clear();
 
             //Hämtar deltagnade för det aktuella träningspasset via dataloader
-            IEnumerable<Participation> currentTrainingSession = _dataLoaderService.LoadData(_participationController.GetParticipationsByTrainingSessionId, trainingSession.TrainingSessionId);
+            IEnumerable<Participation> currentTrainingSession = _dataLoaderService._participationController.GetParticipationsByTrainingSessionId(TrainingSession.TrainingSessionId);
             foreach (Participation participants in currentTrainingSession)
             {
                 Participations.Add(participants);
@@ -89,7 +83,7 @@ namespace MemberPresentation.ViewModel
         private void UpdateCaloriesForCurrentMember()
         {
 
-            IEnumerable<Participation> participations = _participationController.GetParticipantByMemberIdAndTrainingSessionId(currentMember.MemberId, trainingSession.TrainingSessionId);
+            IEnumerable<Participation> participations = _dataLoaderService._participationController.GetParticipantByMemberIdAndTrainingSessionId(CurrentMember.MemberId, TrainingSession.TrainingSessionId);
             Participation currentMemberParticipation = participations.FirstOrDefault();
 
             if (currentMemberParticipation == null)
@@ -108,7 +102,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void AddCurrentMemberToParticipation()
         {
-            if (_participationController.IsMemberAlreadyInSession(currentMember.MemberId, trainingSession.TrainingSessionId))
+            if (_dataLoaderService._participationController.IsMemberAlreadyInSession(CurrentMember.MemberId, TrainingSession.TrainingSessionId))
             {
                 _messageService.MemberAlreadyBookedMessage("You are already booked to this training session");
                 return;
@@ -117,10 +111,10 @@ namespace MemberPresentation.ViewModel
             {
                 Participation participation = new Participation
                 {
-                    MemberId = currentMember.MemberId,
-                    TrainingSessionId = trainingSession.TrainingSessionId
+                    MemberId = CurrentMember.MemberId,
+                    TrainingSessionId = TrainingSession.TrainingSessionId
                 };
-                _participationController.AddParticipation(participation);
+                _dataLoaderService._participationController.AddParticipation(participation);
             }
             LoadParticipations();
         }
@@ -128,11 +122,11 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void RemoveCurrentMemberFromParticipation()
         {
-            IEnumerable<Participation> participations = _participationController.GetParticipationsByMemberId(currentMember.MemberId);
+            IEnumerable<Participation> participations = _dataLoaderService._participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
             Participation participation = participations.FirstOrDefault();
             if (participation != null)
             {
-                _participationController.RemoveParticipation(participation);
+                _dataLoaderService._participationController.RemoveParticipation(participation);
 
             }
             else
@@ -144,16 +138,16 @@ namespace MemberPresentation.ViewModel
 
         private void LoadCoachImage()
         {
-            if (trainingSession.Coach.UserPicture != null)
+            if (TrainingSession.Coach.UserPicture != null)
             {
-                CoachImageSource = new BitmapImage(new Uri(trainingSession.Coach.UserPicture));
+                CoachImageSource = new BitmapImage(new Uri(TrainingSession.Coach.UserPicture));
             }
         }
 
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
         #endregion
     }

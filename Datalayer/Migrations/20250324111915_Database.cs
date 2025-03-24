@@ -5,23 +5,29 @@
 namespace Datalayer.Migrations
 {
     /// <inheritdoc />
-    public partial class RandomUserAPI : Migration
+    public partial class Database : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "UserPicture",
-                table: "Members",
-                type: "nvarchar(max)",
-                nullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "UserPicture",
+            migrationBuilder.UpdateData(
                 table: "Coaches",
-                type: "nvarchar(max)",
-                nullable: true);
+                keyColumn: "CoachId",
+                keyValue: 1,
+                column: "UserPicture",
+                value: "https://randomuser.me/api/portraits/men/40.jpg");
 
+            migrationBuilder.UpdateData(
+                table: "Members",
+                keyColumn: "MemberId",
+                keyValue: 1,
+                column: "UserPicture",
+                value: "https://randomuser.me/api/portraits/women/40.jpg");
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
             migrationBuilder.UpdateData(
                 table: "Coaches",
                 keyColumn: "CoachId",
@@ -35,18 +41,6 @@ namespace Datalayer.Migrations
                 keyValue: 1,
                 column: "UserPicture",
                 value: null);
-        }
-
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.DropColumn(
-                name: "UserPicture",
-                table: "Members");
-
-            migrationBuilder.DropColumn(
-                name: "UserPicture",
-                table: "Coaches");
         }
     }
 }

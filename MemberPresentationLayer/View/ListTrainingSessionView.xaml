@@ -5,68 +5,95 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
         xmlns:local="clr-namespace:MemberPresentation.View"
+        xmlns:usercontrols="clr-namespace:PresentationLayer.View.UserControls"
         mc:Ignorable="d"
-        Title="ListTrainingSessionView" Height="450" Width="800">
+        Title="{Binding WindowTitle}" 
+        Height="600" 
+        Width="350"
+        Background="#1c2227"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+
     <Window.DataContext>
         <viewmodels:ListTrainingSessionViewModel/>
     </Window.DataContext>
 
     <Window.Resources>
-        <Style TargetType="DataGridRow">
-            <Setter Property="ToolTip" Value="Double click to see the participants"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
+        <DataTemplate x:Key="TrainingHistoryTemplate">
+            <usercontrols:TrainingHistoryTemplate/>
+        </DataTemplate>
     </Window.Resources>
+
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.85*"/>
-            <ColumnDefinition Width="0.15*"/>
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-        <!-- #region "DataGrid to display the training sessions" -->
-        <DataGrid x:Name="ListTrainingSessionDataGrid" 
-                  AutoGenerateColumns="False"
-                  Height="435" 
-                  VerticalAlignment="Top" 
-                  ItemsSource="{Binding TrainingSessions}" 
-                  SelectedItem="{Binding SelectedTrainingSession}" 
-                  IsReadOnly="True">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Activity" Binding="{Binding ActivityName}" Width="*"/>
-                <DataGridTextColumn Header="Date" Binding="{Binding StartDate}" Width="*"/>
-                <DataGridTextColumn Header="Time" Binding="{Binding StartTime}" Width="*"/>
-                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
-                <DataGridTextColumn Header="Coach Name" Binding="{Binding Coach.FullName}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
-        <!--#endregion-->
-
-
-
-        <!-- Back button in the bottom right ish corner -->
-        <Button Grid.Row="0"
-         Name="Back" 
-         Content="⬅ Back" 
-         HorizontalAlignment="Right"
-         Background="Transparent"
-         FontSize="15px"
-         Margin="0,402,58,0" Width="auto" Height="22"
-         BorderThickness="0"
-         Command="{Binding GoBackCommand}" VerticalAlignment="Top" Grid.Column="1"/>
-
-        <StackPanel Grid.Column="1">
-            
-            <ComboBox Width="100px" Height="30px" Margin="0,20,0,0"
-                      SelectedValue="{Binding SelectedFilter, Mode=TwoWay}" 
-                      SelectedValuePath="Content">
-                <ComboBoxItem Content="All training sessions" />
-                <ComboBoxItem Content="My bookings" />
-                <ComboBoxItem Content="Available bookings" />
-
-            </ComboBox>
-            <Button Content="View trainingpass" 
-                    Width="100px" Height="30px" Margin="0,20,0,0"
-                    Command="{Binding NavigateToSpecificTrainingSessionCommand}"/>
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,20,0,10">
+            <Label Content="SPORTCLUB - WORKOUT PLANNER" FontSize="10" HorizontalAlignment="Center" Foreground="LightGray"/>
+            <TextBlock Text="{Binding WindowTitle}" FontSize="24" FontWeight="Bold" TextAlignment="Center" Foreground="FloralWhite"/>
         </StackPanel>
+
+        <!-- Filter section -->
+        <Border Grid.Row="1" Background="#2a2f37" Margin="10,5,10,5" CornerRadius="10" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Filter:" VerticalAlignment="Center" Foreground="White" Margin="0,0,10,0"/>
+                <ComboBox Width="180" Height="30" 
+                          SelectedValue="{Binding SelectedFilter, Mode=TwoWay}" 
+                          SelectedValuePath="Content"
+                          Foreground="#1c2227">
+                    <ComboBoxItem Content="All training sessions" Foreground="#1c2227"/>
+                    <ComboBoxItem Content="My bookings" Foreground="#1c2227"/>
+                    <ComboBoxItem Content="Available bookings" Foreground="#1c2227"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Training Sessions List -->
+        <Border Grid.Row="2" Background="#2a2f37" Margin="10,5,10,5" Padding="10" CornerRadius="10">
+            <StackPanel>
+                <TextBlock Text="Available Sessions" Foreground="FloralWhite" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                <ListView Background="Transparent" 
+                          BorderThickness="0"
+                          Height="290"
+                          ItemsSource="{Binding TrainingSessions}" 
+                          SelectedItem="{Binding SelectedTrainingSession}"
+                          ItemTemplate="{StaticResource TrainingHistoryTemplate}"
+                          Margin="0,0,0,5">
+                </ListView>
+            </StackPanel>
+        </Border>
+
+        <!-- Button Section -->
+        <Grid Grid.Row="3" Margin="5,0,5,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- View Details Button -->
+            <Border Grid.Column="0" Background="#D0DC2C" CornerRadius="20" Margin="5">
+                <Button Content="VIEW DETAILS" 
+                        FontSize="14" 
+                        FontWeight="Bold" 
+                        Background="Transparent"
+                        Command="{Binding NavigateToSpecificTrainingSessionCommand}"
+                        Cursor="Hand"/>
+            </Border>
+
+            <!-- Back Button -->
+            <Border Grid.Column="1" Background="#D0DC2C" CornerRadius="20" Height="50" Margin="5">
+                <Button Content="BACK" 
+                        FontSize="14" 
+                        FontWeight="Bold"
+                        Background="Transparent"
+                        Command="{Binding GoBackCommand}"
+                        Cursor="Hand"/>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

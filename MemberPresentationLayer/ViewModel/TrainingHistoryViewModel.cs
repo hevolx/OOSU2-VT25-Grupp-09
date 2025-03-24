@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -7,33 +6,32 @@ using System.Collections.ObjectModel;
 
 namespace MemberPresentation.ViewModel
 {
-    public partial class TrainingHistoryViewModel : ViewModelBase
+    public partial class TrainingHistoryViewModel : NavigationViewModel
     {
-        #region "Controllers and Services"
-        private readonly ParticipationController _participationController;
-        private readonly SessionManagerService _sessionManager;
-        private readonly INavigationService _navigationService;
-        private bool _isClosing;
+        #region "Services"
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
+
+        [ObservableProperty]
+        private Member _currentMember;
         #endregion
 
 
         #region "Constructor"
-
-        [ObservableProperty]
-        private Member _currentMember;
-
-
         public TrainingHistoryViewModel()
         {
-            _participationController = new ParticipationController();
+            // Instansiera
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member; // Hämta Singleton-instansen
-            _pastTrainingSessions = new ObservableCollection<TrainingSession>();
-            _navigationService = new NavigationService();
+            PastTrainingSessions = new ObservableCollection<TrainingSession>();
+
+            // Service
+            _dataLoaderService = new DataLoaderService();
+
+            // Metod
             LoadPastTrainingSessions();
         }
         #endregion
@@ -42,7 +40,7 @@ namespace MemberPresentation.ViewModel
         private void LoadPastTrainingSessions()
         {
             PastTrainingSessions.Clear(); // Rensa befintliga objekt
-            IEnumerable<Participation> pastParticipations = _participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
+            IEnumerable<Participation> pastParticipations = _dataLoaderService._participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
             foreach (Participation participation in pastParticipations)
             {
                 if (participation.TrainingSession != null)
@@ -61,7 +59,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
         #endregion
     }

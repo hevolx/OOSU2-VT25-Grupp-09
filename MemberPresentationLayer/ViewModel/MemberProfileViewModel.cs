@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -11,121 +10,86 @@ namespace MemberPresentation.ViewModel
     /// <summary>
     /// ViewModel for handling the login functionality.
     /// </summary>
-    public partial class MemberProfileViewModel : ViewModelBase
-    {       
+    public partial class MemberProfileViewModel : NavigationViewModel
+    {
         #region "Controllers"
-        private readonly ParticipationController _participationController;
-        private readonly MemberController _memberController;
-        private readonly INavigationService _navigationService;
+        private readonly DataLoaderService _dataLoaderService;
         private readonly IFileDialogService _fileDialogService;
         private readonly IMessageService _messageService;
         #endregion
 
-        
-
         #region "Properties"
         [ObservableProperty]
-        private Member currentMember;
+        private Member _currentMember;
 
         [ObservableProperty]
-        private string fullName;
+        private string _fullName;
 
         [ObservableProperty]
-        private int points;
+        private int _points;
 
         [ObservableProperty]
-        private bool isEditMode;
+        private bool _isEditMode;
 
         [ObservableProperty]
-        private BitmapImage memberImageSource;
+        private BitmapImage _memberImageSource;
 
         [ObservableProperty]
-        private ObservableCollection<Participation> participations;
+        private ObservableCollection<Participation> _participations;
 
         [ObservableProperty]
-        private int calories;
+        private int _calories;
 
         [ObservableProperty]
-        private int dailyCalories;
+        private int _dailyCalories;
 
         [ObservableProperty]
-        private int weeklyCalories;
+        private int _weeklyCalories;
 
         [ObservableProperty]
-        private int monthlyCalories;
+        private int _monthlyCalories;
         #endregion
 
         #region "Edit Mode Properties"
         [ObservableProperty]
-        private Member editMember;
+        private Member _editMember;
         #endregion
 
 
         #region "Constructor"
         public MemberProfileViewModel()
         {
+            // Service
             _fileDialogService = new FileDialogService();
-
-            currentMember = SessionManagerService.Instance.CurrentUser as Member;
-            editMember = new Member
-            {
-                FirstName = currentMember.FirstName,
-                LastName = currentMember.LastName,
-                UserName = currentMember.UserName,
-                Password = currentMember.Password,
-                UserPicture = currentMember.UserPicture,
-                PhoneNumber = currentMember.PhoneNumber,
-                Email = currentMember.Email,
-                Weight = currentMember.Weight
-            };
-            
-            _participationController = new ParticipationController();
-            _navigationService = new NavigationService();
-            _memberController = new MemberController();
             _messageService = new MessageService();
-            
+            _dataLoaderService = new DataLoaderService();
 
+            // Instansiera
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             Participations = new ObservableCollection<Participation>();
+            EditMember = new Member
+            {
+                FirstName = _currentMember.FirstName,
+                LastName = _currentMember.LastName,
+                UserName = _currentMember.UserName,
+                Password = _currentMember.Password,
+                UserPicture = _currentMember.UserPicture,
+                PhoneNumber = _currentMember.PhoneNumber,
+                Email = _currentMember.Email,
+                Weight = _currentMember.Weight
+            };
 
-            
-
-            LoadCalorieData();
+            // Metoder
             LoadMemberImage();
+
+            // Instansiera efter metoderna körts
             FullName = CurrentMember.FullName;
             Points = CurrentMember.Points;
         }
         #endregion
 
-        #region "Helper Properties"
-        #endregion
-
-        
-
         #region "Helper Methods"
         private bool IsMemberValid() => CurrentMember != null;
-
-        private void LoadCalorieData()
-        {
-            // IEnumerable<Participation>
-            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
-
-            // Calculate daily calories
-            DailyCalories = allParticipations
-                .Where(p => p.TrainingSession.StartDate == DateOnly.FromDateTime(DateTime.Today))
-                .Sum(p => p.Calories);
-
-            // Calculate weekly calories 
-            DateOnly startOfWeek = DateOnly.FromDateTime(DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek));
-            WeeklyCalories = allParticipations
-                .Where(p => p.TrainingSession.StartDate >= startOfWeek)
-                .Sum(p => p.Calories);
-
-            // Calculate monthly calories
-            DateOnly startOfMonth = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1);
-            MonthlyCalories = allParticipations
-                .Where(p => p.TrainingSession.StartDate >= startOfMonth)
-                .Sum(p => p.Calories);
-        }
 
         private void LoadMemberImage()
         {
@@ -174,7 +138,7 @@ namespace MemberPresentation.ViewModel
             CurrentMember.Weight = EditMember.Weight;
 
             // Sparar ändringarna till databasen
-            _memberController.UpdateMember(CurrentMember);
+            _dataLoaderService._memberController.UpdateMember(CurrentMember);
             FullName = CurrentMember.FullName;
             IsEditMode = false;
         }
@@ -210,16 +174,14 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
 
         [RelayCommand]
-        private void ViewTrainingHistory()
+        private void LogoutCommand()
         {
-            _navigationService.ViewTrainingHistory();
-        
+            _navigationService.LogOut();
         }
         #endregion
-
     }
 }

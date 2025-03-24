@@ -5,8 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
         xmlns:local="clr-namespace:MemberPresentation.View"
+        xmlns:usercontrols="clr-namespace:PresentationLayer.View.UserControls"
         mc:Ignorable="d"
-        Title="MemberMenuView" Height="450" Width="800">
+        Title="MemberMenuView" 
+        Height="600"
+        Width="350" 
+        Background="#1c2227"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate x:Key="TrainingHistoryTemplate">
+            <usercontrols:TrainingHistoryTemplate/>
+        </DataTemplate>
+    </Window.Resources>
     <Window.DataContext>
         <viewmodels:MemberMenuViewModel/>
     </Window.DataContext>
@@ -16,64 +27,110 @@
         
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Removed the menu bar -->
+        <!-- Profile Section -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20" >
+            <Ellipse Width="50" Height="50">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                </Ellipse.Fill>
+            </Ellipse>
+            <StackPanel Margin="10,0,0,0">
+                <TextBlock Text="WELCOME BACK," FontSize="12" Foreground="Gray" FontWeight="Bold" HorizontalAlignment="Left"/>
+                <TextBlock Text="{Binding FullName}" Foreground="White" FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
+            </StackPanel>
+        </StackPanel>
 
-        <!-- Background Image -->
-        <Image Source="/Images/MemberMenuBackground.png" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.RowSpan="2" />
-        
-        <!-- Menu Options -->
+        <!-- Kalorier, Movergy poäng -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center"  Grid.Row="1">
+            <Border Background="#2a2f37" Margin="5" Height="100" Width="145" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10">
+                <StackPanel>
+                    <TextBlock Text="{Binding MonthlyCalories}"
+                               FontSize="24"
+                               Foreground="FloralWhite"
+                               HorizontalAlignment="Center"
+                               Margin="0,25,0,0"/>
+                    <TextBlock Text="Calories"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom"
+                               Foreground="LightGray"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#2a2f37" Margin="5" Height="100" Width="145" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10">
+                <StackPanel>
+                    <TextBlock Text="{Binding Points}"
+                               FontSize="24"
+                               Foreground="FloralWhite"
+                               HorizontalAlignment="Center"
+                               Margin="0,25,0,0"/>
+                    <TextBlock Text="Movergy"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Foreground="LightGray"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
 
-        <Border Grid.Row="1" Background="White" Padding="20"
-
-                Width="350" Height="400" HorizontalAlignment="Center" VerticalAlignment="Center"
-                BorderBrush="Gray" BorderThickness="5" CornerRadius="25">
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
-
-                <TextBlock FontSize="35" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,25">
-                  Member Menu
-                </TextBlock>
-
-                <!-- Upcoming Training Session Button -->
-                <Button Content="Upcoming Training Sessions" Width="300" Height="50" Margin="0,0,0,2"
-                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="2" BorderBrush="Black" Cursor="Hand"
-                        x:Name="UpcommingTrainingSessionButton"
-                        Command="{Binding NavigateToTrainingSessionCommand}"/>
-
-                <!-- Loan Equipment Button -->
-                <Button Content="Loan Equipment" Width="300" Height="50" Margin="0,2,0,2"
-                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="2" BorderBrush="Black" Cursor="Hand"
-                        Name="LoanEquipmentButton"
-                        Command="{Binding NavigateToEquipmentLoanCommand}"/>
-                <!-- Member Profile Button-->
-                <Button Content="Member Profile" Width="300" Height="50" Margin="0,2,0,2"
-                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="2" BorderBrush="Black" Cursor="Hand"
-                        Name="MemberProfileButton"
-                        Command="{Binding NavigateToMemberProfileCommand}"/>
-
-                <!-- View all Members Button-->
-                <Button Content="View all Members" Width="300" Height="50" Margin="0,2,0,2" 
-                        Background="Gray" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="2" BorderBrush="Black" Cursor="Hand"
-                        Name="ViewAllMembers"
-                        Command="{Binding NavigateToViewMembersCommand}"/>        
-
-
-                <!-- Doesnt work -->
-                <Button Content="Log Out" Width="100" Height="50" Margin="0,2,0,2"
-                        Background="#D32F2F" Foreground="White" FontSize="16" FontWeight="Bold"
-                        BorderThickness="2" BorderBrush="Black" Cursor="Hand"
-                        Name="GoBackButton" 
-                        Command="{Binding GoBackCommand}"/>
-                    
-                
-
+        <Border Grid.Row="3" Background="#2a2f37" Padding="10" Width="300" Height="270" Margin="0,5,0,0"  HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="10">
+            <!-- Past training sessions -->
+            <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+                <Label Content="Training history" Margin="0,-8,0,0" FontSize="24" Foreground="FloralWhite" HorizontalAlignment="Center" FontWeight="Bold"/>
+                <ListView Background="#2a2f37" Height="215"
+                          BorderThickness="0"
+                          ItemsSource="{Binding PastTrainingSessions}"
+                          ItemTemplate="{StaticResource TrainingHistoryTemplate}"/>
             </StackPanel>
         </Border>
+
+        <Rectangle Grid.Row="4" Fill="#2a2f37" Height="70" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#1c2227" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button>
+                    <Image Source="/Images/diagram-yellow.png" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                </Button>
+            </Border>
+            <Border Grid.Column="1" Background="#1c2227" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button Cursor="Hand"
+                        Name="ViewAllMembers"
+                        Command="{Binding NavigateToViewMembersCommand}">
+                    <Image Source="/Images/friends-white.png" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                </Button>
+            </Border>
+            <Border Grid.Column="2" Background="#1c2227" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button Cursor="Hand"
+                        x:Name="TrainingSessionButton"
+                        Command="{Binding NavigateToTrainingSessionCommand}">
+                    <Image Source="/Images/weightlift-white.png" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                </Button>
+            </Border>
+            <Border Grid.Column="3" Background="#1c2227" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button Cursor="Hand"
+                        Name="LoanEquipmentButton"
+                        Command="{Binding NavigateToEquipmentLoanCommand}">
+                    <Image Source="/Images/sport-equipment-white.png" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                </Button>
+            </Border>
+            <Border Grid.Column="4" Background="#1c2227" Padding="5" Width="60" Height="60"  CornerRadius="10">
+                <Button Cursor="Hand"
+                        Name="MemberProfileButton"
+                        Command="{Binding NavigateToMemberProfileCommand}">
+                    <Image Source="/Images/settings-white.png" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                </Button>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

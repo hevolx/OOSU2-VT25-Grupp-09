@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Datalayer.Migrations
 {
     [DbContext(typeof(SportsystemContext))]
-    [Migration("20250315112002_NewTrainingSessionAttribute")]
-    partial class NewTrainingSessionAttribute
+    [Migration("20250324112853_RemoveSeedData")]
+    partial class RemoveSeedData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,6 +53,9 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserPicture")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("CoachId");
 
                     b.ToTable("Coaches");
@@ -65,7 +68,8 @@ namespace Datalayer.Migrations
                             LastName = "Doe",
                             Password = "test",
                             Specialization = "Fitness",
-                            UserName = "johndoe"
+                            UserName = "johndoe",
+                            UserPicture = "https://randomuser.me/api/portraits/men/40.jpg"
                         });
                 });
 
@@ -134,16 +138,6 @@ namespace Datalayer.Migrations
                     b.HasIndex("MemberId");
 
                     b.ToTable("EquipmentLoans");
-
-                    b.HasData(
-                        new
-                        {
-                            EquipmentLoanId = 1,
-                            EndTime = new DateTime(2023, 10, 1, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            EquipmentId = 1,
-                            MemberId = 1,
-                            StartTime = new DateTime(2023, 10, 1, 9, 0, 0, 0, DateTimeKind.Unspecified)
-                        });
                 });
 
             modelBuilder.Entity("Entities.Model.Member", b =>
@@ -180,27 +174,22 @@ namespace Datalayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserPicture")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
+
                     b.HasKey("MemberId");
 
                     b.ToTable("Members");
-
-                    b.HasData(
-                        new
-                        {
-                            MemberId = 1,
-                            DateOfBirth = new DateTime(1990, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "alice@example.com",
-                            FirstName = "Alice",
-                            LastName = "Johnson",
-                            Password = "password123",
-                            PaymentStatus = true,
-                            PhoneNumber = "1234567890",
-                            UserName = "alicej"
-                        });
                 });
 
             modelBuilder.Entity("Entities.Model.Participation", b =>
@@ -210,6 +199,9 @@ namespace Datalayer.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ParticipationId"));
+
+                    b.Property<bool>("HasAttended")
+                        .HasColumnType("bit");
 
                     b.Property<int>("MemberId")
                         .HasColumnType("int");
@@ -224,14 +216,6 @@ namespace Datalayer.Migrations
                     b.HasIndex("TrainingSessionId");
 
                     b.ToTable("Participations");
-
-                    b.HasData(
-                        new
-                        {
-                            ParticipationId = 1,
-                            MemberId = 1,
-                            TrainingSessionId = 1
-                        });
                 });
 
             modelBuilder.Entity("Entities.Model.TrainingSession", b =>
@@ -249,8 +233,15 @@ namespace Datalayer.Migrations
                     b.Property<int>("CoachId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<TimeOnly>("EndTime")
                         .HasColumnType("time");
+
+                    b.Property<int>("Intensity")
+                        .HasColumnType("int");
 
                     b.Property<string>("Location")
                         .IsRequired()
@@ -274,7 +265,9 @@ namespace Datalayer.Migrations
                             TrainingSessionId = 1,
                             ActivityName = "Morning Yoga",
                             CoachId = 1,
+                            Description = "Wake up and start your day with a relaxing yoga session",
                             EndTime = new TimeOnly(7, 0, 0),
+                            Intensity = 3,
                             Location = "Room A",
                             StartDate = new DateOnly(2023, 10, 1),
                             StartTime = new TimeOnly(6, 0, 0)

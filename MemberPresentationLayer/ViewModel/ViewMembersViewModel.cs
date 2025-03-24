@@ -1,86 +1,56 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
-using System.Windows.Media.Imaging;
 
 namespace MemberPresentation.ViewModel
 {
-    public partial class ViewMembersViewModel : ViewModelBase
+    public partial class ViewMembersViewModel : NavigationViewModel
     {
-        #region "Controllers"
-        private readonly MemberController _memberController;
-        private readonly INavigationService _navigationService;
+        #region "Service"
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
         [ObservableProperty]
-        private ObservableCollection<Member> members;
+        private ObservableCollection<Member> _members;
 
         [ObservableProperty]
-        private int points;
-
-        [ObservableProperty]
-        private Member selectedMember;
-
-        [ObservableProperty]
-        private BitmapImage memberImageSource;
-
-        [ObservableProperty]
-        private bool isMemberSelected;
+        private ObservableCollection<Member> _result;
         #endregion
 
         #region "Constructor"
         public ViewMembersViewModel()
         {
-            _memberController = new MemberController();
-            _navigationService = new Services.NavigationService();
+            // Instansiera
+            Members = new ObservableCollection<Member>();
+            Result = new ObservableCollection<Member>();
 
-            // Ladda alla medlemmar
-            Members = new ObservableCollection<Member>(_memberController.GetAllMembers());
+            // Service
+            _dataLoaderService = new DataLoaderService();
 
-
-            
-            PropertyChanged += (s, e) =>
-            {
-                //Kontrollerar om den egenskap som ändrades är SelectedMember
-                if (e.PropertyName == nameof(SelectedMember))
-                {
-                    //Om Selected member ändras, laddas ny member
-                    LoadMemberData();
-                }
-            };
-
-
-
+            // Metod
             LoadMemberData();
-
         }
         #endregion
+
 
         #region "Helper Methods"
         private void LoadMemberData()
         {
-            if (SelectedMember != null)
+            Members.Clear();
+            Result.Clear();
+            IEnumerable<Member> allMembers = _dataLoaderService._memberController.GetAllMembers();
+            foreach (Member member in allMembers)
             {
-                LoadMemberImage();
-                Points = SelectedMember.Points;
-                IsMemberSelected = true;
-
+                Members.Add(member);
             }
-            else
+            var result = from x in Members
+                         orderby x.Points descending
+                         select x;
+            foreach (Member sortedMember in result)
             {
-                MemberImageSource = null;
-                IsMemberSelected = false;
-            }
-        }
-
-        private void LoadMemberImage()
-        {
-            if (SelectedMember.UserPicture != null)
-            {
-                MemberImageSource = new BitmapImage(new Uri(SelectedMember.UserPicture));
+                Result.Add(sortedMember);
             }
         }
         #endregion

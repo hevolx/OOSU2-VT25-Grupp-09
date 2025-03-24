@@ -11,10 +11,5 @@ namespace MemberPresentation.View
         {
             InitializeComponent();
         }
-
-        private void GoBackButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
     }
 }

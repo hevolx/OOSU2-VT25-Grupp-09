@@ -1,72 +1,27 @@
 using Businesslayer;
 using Entities.Model;
-using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls;
 
 namespace MemberPresentation.Services
 {
-    public class DataLoaderService
+    public partial class DataLoaderService
     {
-        private readonly EquipmentController _equipmentController;
-        private readonly MemberController _memberController;
-        private readonly EquipmentLoanController _equipmentLoanController;
-        private readonly CoachController _coachController;
-        private readonly TrainingSessionController _trainingSessionController;
-        private readonly ParticipationController _participationController;
-
-        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController, TrainingSessionController trainingSessionController, ParticipationController participationController)
+        public readonly EquipmentController _equipmentController;
+        public readonly MemberController _memberController;
+        public readonly EquipmentLoanController _equipmentLoanController;
+        public readonly CoachController _coachController;
+        public readonly TrainingSessionController _trainingSessionController;
+        public readonly ParticipationController _participationController;
+        public readonly LogInController _logInController;
+        public DataLoaderService()
         {
-            _equipmentController = equipmentController;
-            _memberController = memberController;
-            _equipmentLoanController = equipmentLoanController;
-            _coachController = coachController;
-            _trainingSessionController = trainingSessionController;
-            _participationController = participationController;
-        }
-
-        public ObservableCollection<T> LoadData<T>(Func<IEnumerable<T>> getData)
-        {
-            return new ObservableCollection<T>(getData());
-        }
-
-        public ObservableCollection<T> LoadData<T>(Func<int, IEnumerable<T>> getData, int Id)
-        {
-            return new ObservableCollection<T>(getData(Id));
-        }
-
-        /// <summary>
-        /// Operation för att ladda in data i datagriden
-        /// </summary>
-        /// <typeparam name="T">Typen av data som ska laddas</typeparam>
-        /// <param name="getData">Funktion som hämtar data</param>
-        /// <param name="dataGrid">DataGrid där data ska visas</param>
-        public void LoadData<T>(Func<IEnumerable<T>> getData, DataGrid dataGrid)
-        {
-            var data = getData();
-            dataGrid.ItemsSource = data.ToList();
-        }
-        /// <summary>
-        /// Operation för att ladda in data i datagriden
-        /// </summary>
-        /// <param name="Id">Id för att specificera vad för data</param>
-
-        public void LoadData<T>(Func<int, IEnumerable<T>> getData, int Id, DataGrid dataGrid)
-        {
-            var data = getData(Id);
-            dataGrid.ItemsSource = data.ToList();
-        }
-
-        /// <summary>
-        /// Operation för att ladda in data i combobox
-        /// </summary>
-        /// <typeparam name="T">Typen av data som ska laddas</typeparam>
-        /// <param name="getData">Funktion som hämtar data</param>
-        /// <param name="comboBox">ComboBox där data ska visas</param>
-        public void LoadData<T>(Func<IEnumerable<T>> getData, ComboBox comboBox)
-        {
-            var data = getData();
-            comboBox.ItemsSource = data.ToList();
+            _equipmentController = ControllerLoaderService._equipmentController;
+            _memberController = ControllerLoaderService._memberController;
+            _equipmentLoanController = ControllerLoaderService._equipmentLoanController;
+            _coachController = ControllerLoaderService._coachController;
+            _trainingSessionController = ControllerLoaderService._trainingSessionController;
+            _participationController = ControllerLoaderService._participationController;
+            _logInController = ControllerLoaderService._logInController;
         }
 
         /// <summary>
