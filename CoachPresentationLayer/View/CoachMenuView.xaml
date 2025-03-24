@@ -22,12 +22,14 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
 
-        <Rectangle Fill="DarkOliveGreen" Grid.Row="0"/>
-        <TextBlock Text="Coach Menu" Foreground="White" FontSize="28"
+        <Image Source="/ImagesCoach/EquipmentBackground.png" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.RowSpan="2" />
+
+        <Rectangle Fill="Transparent" Grid.Row="0"/>
+        <TextBlock Text="Coach Menu" Foreground="White" FontSize="35"
                   FontWeight="Bold" HorizontalAlignment="Center"
                   VerticalAlignment="Center" Grid.Row="0"/>
 
-        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Transparent" >
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -42,6 +44,7 @@
                     Grid.Row="0" Grid.Column="0"
                     Width="250" Height="60" FontSize="16"
                     Background="DarkOliveGreen" Foreground="White"
+                    BorderBrush="Black" BorderThickness="2"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
                     Command="{Binding NavigateToEquipmentCommand}"/>
@@ -49,7 +52,8 @@
             <Button Content="Manage Members"
                     Grid.Row="0" Grid.Column="1"
                     Width="250" Height="60" FontSize="16"
-                    Background="SteelBlue" Foreground="White"
+                    Background="DarkOliveGreen" Foreground="White"
+                    BorderBrush="Black" BorderThickness="2"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
                     Command="{Binding NavigateToMembersCommand}"/>
@@ -57,30 +61,34 @@
             <Button Content="Manage Training Sessions"
                     Grid.Row="1" Grid.Column="0"
                     Width="250" Height="60" FontSize="16"
-                    Background="DarkSlateGray" Foreground="White"
+                    Background="DarkOliveGreen" Foreground="White"
+                    BorderBrush="Black" BorderThickness="2"
                     FontWeight="Bold" Cursor="Hand"
-                    Margin="10"
-                    Command="{Binding NavigateToTrainingSessionsCommand}"/>
+                    Margin="145,10,145,10"
+                    Command="{Binding NavigateToTrainingSessionsCommand}" Grid.ColumnSpan="2"/>
 
             <Button Content="Add Random Coach"
-                    Grid.Row="1" Grid.Column="1"
+                    Grid.Row="2" Grid.Column="1"
                     Width="250" Height="60" FontSize="16"
                     Background="DarkGoldenrod" Foreground="White"
+                    BorderBrush="Black" BorderThickness="2"
                     FontWeight="Bold" Cursor="Hand"
-                    Margin="10"
+                    Margin="20,10,0,10"
                     Command="{Binding AddRandomCoachAsyncCommand}"/>
 
             <Button Content="Add Random Member"
                     Grid.Row="2" Grid.Column="0"
                     Width="250" Height="60" FontSize="16"
-                    Background="DarkCyan" Foreground="White"
+                    Background="DarkGoldenrod" Foreground="White"
+                    BorderBrush="Black" BorderThickness="2"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
                     Command="{Binding AddRandomMemberAsyncCommand}"/>
 
-            <Button Content="Log Out" Width="250" Height="60" Margin="10,10,10,10"
-                     Background="Red" Foreground="White" FontSize="16" FontWeight="Bold"
-                     BorderThickness="0" Cursor="Hand"
+            <Button Content="Log Out" Margin="382,102,-212,-57"
+                     Width="100" Height="35"
+                     Background="#D32F2F" Foreground="White" FontSize="16" FontWeight="Bold"
+                     BorderThickness="2" BorderBrush="Black" Cursor="Hand"
                      Name="GoBackButton" 
                      Command="{Binding GoBackCommand}" Grid.Column="1" Grid.Row="2"/>
 
