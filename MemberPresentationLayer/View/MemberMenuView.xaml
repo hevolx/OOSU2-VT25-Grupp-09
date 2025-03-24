@@ -78,7 +78,10 @@
             <!-- Past training sessions -->
             <StackPanel Orientation="Vertical" VerticalAlignment="Top">
                 <Label Content="Training history" Margin="0,-8,0,0" FontSize="24" Foreground="FloralWhite" HorizontalAlignment="Center" FontWeight="Bold"/>
-                <ListView Background="#2a2f37" Height="215" ItemsSource="{Binding PastTrainingSessions}" ItemTemplate="{StaticResource TrainingHistoryTemplate}"/>
+                <ListView Background="#2a2f37" Height="215"
+                          BorderThickness="0"
+                          ItemsSource="{Binding PastTrainingSessions}"
+                          ItemTemplate="{StaticResource TrainingHistoryTemplate}"/>
             </StackPanel>
         </Border>
 

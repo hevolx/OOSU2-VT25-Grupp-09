@@ -15,10 +15,16 @@ namespace MemberPresentation.ViewModel
         #region "Controllers"
         private readonly INavigationService _navigationService;
         private readonly TrainingSessionController _trainingSessionController;
-        private Member currentMember;
+
         #endregion
 
         #region "Properties"
+        [ObservableProperty]
+        private Member currentMember;
+
+        [ObservableProperty]
+        private string windowTitle = "TRAINING SESSIONS";
+
         /// <summary>
         /// Collection of training sessions.
         /// </summary>
@@ -46,18 +52,18 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService = new NavigationService();
             _trainingSessionController = new TrainingSessionController();
-            TrainingSessions = new ObservableCollection<TrainingSession>(); // Initialize empty
-            currentMember = SessionManagerService.Instance.CurrentUser as Member;
+            TrainingSessions = new ObservableCollection<TrainingSession>();
+            CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             SelectedFilter = "All training sessions";
-
         }
         #endregion
 
-        #region "Helper properties"
+        #region "Helper methods"
         partial void OnSelectedFilterChanged(string value)
         {
             FilterByAvailableOrBookedTrainingSession();
         }
+
         /// <summary>
         /// Denna metod används för comboboxen för att filtrera mellan alla, mina och bookningsbara träningssessioner
         /// </summary>
@@ -75,18 +81,13 @@ namespace MemberPresentation.ViewModel
                     break;
 
                 case "My bookings":
-                    trainingSessions = _trainingSessionController.GetTrainingSessionsByMemberId(currentMember.MemberId);
+                    trainingSessions = _trainingSessionController.GetTrainingSessionsByMemberId(CurrentMember.MemberId);
                     break;
 
                 case "Available bookings":
                     // Satte denna till max 3 participants för testing purposes. Men jag tänker att 20 participants är mer rimligt.
                     trainingSessions = _trainingSessionController.GetAvailableTrainingSessions(3);
                     break;
-            }
-
-            foreach (TrainingSession session in trainingSessions)
-            {
-                TrainingSessions.Add(session);
             }
         }
         #endregion

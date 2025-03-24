@@ -5,13 +5,13 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:PresentationLayer.View.UserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="60" d:DesignWidth="245">
+             d:DesignHeight="60" d:DesignWidth="270">
     <Grid>
-        <Rectangle RadiusY="8" RadiusX="8" Width="245" Fill="#1c2227"/>
+        <Rectangle RadiusY="8" RadiusX="8" Width="270" Fill="#1c2227"/>
         <StackPanel Orientation="Horizontal">
-            <Ellipse Width="30" Height="30" Margin="10,0,0,0">
+            <Ellipse Width="50" Height="50" Margin="10,0,0,0">
                 <Ellipse.Fill>
-                    <ImageBrush ImageSource="{Binding Coach}" Stretch="UniformToFill"/>
+                    <ImageBrush ImageSource="{Binding CoachImageSource}" Stretch="UniformToFill"/>
                 </Ellipse.Fill>
             </Ellipse>
             <StackPanel Margin="5,0,0,0" Width="180" Orientation="Vertical">
