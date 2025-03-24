@@ -16,7 +16,6 @@ namespace MemberPresentation.ViewModel
         #region "Controllers"
         private readonly ParticipationController _participationController;
         private readonly MemberController _memberController;
-        private readonly INavigationService _navigationService;
         private readonly IFileDialogService _fileDialogService;
         private readonly IMessageService _messageService;
         #endregion
@@ -78,7 +77,6 @@ namespace MemberPresentation.ViewModel
             };
 
             _participationController = new ParticipationController();
-            _navigationService = new NavigationService();
             _memberController = new MemberController();
             _messageService = new MessageService();
 
@@ -208,7 +206,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
 
         #endregion

@@ -18,7 +18,6 @@ namespace MemberPresentation.ViewModel
     {
         #region "Controller"
         private readonly LogInController _logInController;
-        private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
         private readonly MemberController _memberController;
         private readonly IFileDialogService _fileDialogService;
@@ -55,7 +54,6 @@ namespace MemberPresentation.ViewModel
         {
             _logInController = new LogInController();
             _memberController = new MemberController();
-            _navigationService = new NavigationService();
             _messageService = new MessageService();
             _fileDialogService = new FileDialogService();
             RegisterMember = new Member

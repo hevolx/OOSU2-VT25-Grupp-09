@@ -18,8 +18,8 @@
     </Window.DataContext>
     
     <Window.Resources>
-        <DataTemplate x:Key="MemberItemTemplate">
-            <usercontrols:MemberTemplate/>
+        <DataTemplate x:Key="ParticipantItemTemplate">
+            <usercontrols:ParticipantTemplate/>
         </DataTemplate>
     </Window.Resources>
     
@@ -106,9 +106,7 @@
                 <ListView Background="Transparent" 
                           BorderThickness="0"
                           ItemsSource="{Binding Participations}" 
-                          ItemTemplate="{StaticResource MemberItemTemplate}"
-                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                          HorizontalContentAlignment="Stretch"
+                          ItemTemplate="{StaticResource ParticipantItemTemplate}"
                           Margin="0,0,0,5">
                 </ListView>
             </StackPanel>
@@ -123,7 +121,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Book Button -->
-            <Border Grid.Column="0" Background="#D0DC2C" Width="100" CornerRadius="20" Margin="5">
+            <Border Grid.Column="0" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="BOOK" 
                         FontSize="14" 
                         FontWeight="Bold" 
@@ -135,7 +133,7 @@
 
             <!-- Unbook/Back Buttons -->
 
-            <Border Grid.Column="1" Background="#D0DC2C" CornerRadius="20" Margin="5,5,5,2.5">
+            <Border Grid.Column="1" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="UNBOOK" 
                             FontSize="14" 
                             FontWeight="Bold"
@@ -145,7 +143,7 @@
                             Command="{Binding RemoveCurrentMemberFromParticipationCommand}"/>
             </Border>
 
-            <Border Grid.Column="2" Background="#D0DC2C" CornerRadius="20" Margin="5,2.5,5,5">
+            <Border Grid.Column="2" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
                 <Button Content="BACK" 
                             FontSize="14" 
                             FontWeight="Bold"

@@ -109,7 +109,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToMemberMeny();
         }
         #endregion
     }

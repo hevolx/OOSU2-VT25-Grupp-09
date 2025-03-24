@@ -5,99 +5,137 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewmodels="clr-namespace:MemberPresentation.ViewModel"
         xmlns:local="clr-namespace:MemberPresentation.View"
+        xmlns:usercontrols="clr-namespace:PresentationLayer.View.UserControls"
         mc:Ignorable="d"
-        Title="Equipment Loan"
-        Height="450"
-        Width="1000"
+        Height="600" 
+        Width="350"
+        Background="#1c2227"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen"
-        Background="#F5F5F5">
+        WindowStartupLocation="CenterScreen">
 
     <Window.DataContext>
         <viewmodels:EquipmentLoanViewModel/>
     </Window.DataContext>
+    
+    <Window.Resources>
+        <DataTemplate x:Key="EquipmentLoanTemplate">
+            <usercontrols:EquipmentLoanTemplate/>
+        </DataTemplate>
+    </Window.Resources>
+    
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Menu Bar -->
-        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
-        <Label Grid.Row="0" Content="Equipment Loan Management" Foreground="White" FontSize="28" FontWeight="Bold"
-               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,20,0,10">
+            <Label Content="SPORTCLUB - EQUIPMENT LOAN" FontSize="10" HorizontalAlignment="Center" Foreground="LightGray"/>
+            <TextBlock Text="Equipment Loan Management" FontSize="24" FontWeight="Bold" TextAlignment="Center" Foreground="FloralWhite"/>
+        </StackPanel>
 
-        <!-- Back button in the top left corner -->
-        <Button Grid.Row="0"
-         Name="Back" 
-         Content="⬅ Back" 
-         HorizontalAlignment="Left"
-         VerticalAlignment="Top"
-         Background="White"
-         FontSize="15px"
-         Margin="5,8,0,0" Width="auto" Height="auto"
-         BorderThickness="0"
-         Command="{Binding GoBackCommand}"/>
+        <!-- Equipment Selection Panel -->
+        <Border Grid.Row="1" Background="#2a2f37" Margin="10,5,10,5" CornerRadius="10" Padding="15">
+            <StackPanel>
+                <TextBlock Text="SELECT EQUIPMENT" Foreground="FloralWhite" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Center"/>
 
-        <!-- Main Content -->
-        <Grid Grid.Row="1" Margin="20">
+                <TextBlock Text="Equipment Type" Foreground="LightGray" FontSize="14" Margin="0,5,0,2"/>
+                <ComboBox Name="EquipmentComboBox" 
+                          Margin="0,0,0,15"
+                          Height="30"
+                          Background="#1c2227"
+                          Foreground="Black"
+                          DisplayMemberPath="EquipmentName" 
+                          SelectedValuePath="EquipmentID"
+                          SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
+                          ItemsSource="{Binding Equipments}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Start Date -->
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="Start Date" Foreground="LightGray" FontSize="14" Margin="0,5,0,2"/>
+                        <DatePicker Name="StartTimeDatePicker" 
+                                    Height="30"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    SelectedDate="{Binding StartTime, Mode=TwoWay}"/>
+                    </StackPanel>
+
+                    <!-- End Date -->
+                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                        <TextBlock Text="End Date" Foreground="LightGray" FontSize="14" Margin="0,5,0,2"/>
+                        <DatePicker Name="EndTimeDatePicker" 
+                                    Height="30"
+                                    BorderThickness="0"
+                                    Foreground="White"
+                                    SelectedDate="{Binding EndTime, Mode=TwoWay}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Equipment Loans List -->
+        <Border Grid.Row="2" Background="#2a2f37" Margin="10,5,10,5" Padding="15" CornerRadius="10">
+            <StackPanel>
+                <TextBlock Text="MY LOANS" Foreground="FloralWhite" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                <ListView Background="Transparent" 
+                          BorderThickness="0"
+                          Height="290"
+                          ItemsSource="{Binding EquipmentLoans}" 
+                          SelectedItem="{Binding SelectedEquipmentLoan}"
+                          ItemTemplate="{StaticResource EquipmentLoanTemplate}"
+                          Margin="0,0,0,5">
+                </ListView>
+            </StackPanel>
+        </Border>
+
+        <!-- Button Section -->
+        <Grid Grid.Row="3" Margin="10,5,10,10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2.5*"/>
-                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-                
 
-            <!-- DataGrid (Left Side) -->
-            <Border Grid.Column="0" Background="White" Padding="10"
-                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
-                <DataGrid x:Name="EquipmentLoanDataGrid" ItemsSource="{Binding EquipmentLoans}" AutoGenerateColumns="False" Height="Auto" 
-                          SelectedItem="{Binding SelectedEquipmentLoan, Mode=TwoWay}">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Loan ID" Binding="{Binding EquipmentLoanId}" Width="*"/>
-                        <DataGridTextColumn Header="Start Date" Binding="{Binding StartTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
-                        <DataGridTextColumn Header="End Date" Binding="{Binding EndTime, StringFormat='yyyy-MM-dd'}" Width="*"/>
-                        <DataGridTextColumn Header="Equipment ID" Binding="{Binding EquipmentId}" Width="*"/>
-                        <DataGridTextColumn Header="Member Name" Binding="{Binding Member.FirstName}" Width="*"/>
-                        <DataGridTextColumn Header="Member ID" Binding="{Binding MemberId}" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+            <!-- Loan Button -->
+            <Border Grid.Column="0" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+                <Button Content="LOAN" 
+                        FontSize="14" 
+                        FontWeight="Bold" 
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Command="{Binding AddEquipmentLoanCommand}"/>
             </Border>
 
-            <!-- Loan Management (Right Side) -->
-            <Border Grid.Column="1" Background="White" Padding="20"
-                    BorderBrush="Gray" BorderThickness="2" CornerRadius="10"
-                    HorizontalAlignment="Center" VerticalAlignment="Center">
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+            <!-- Return Button -->
+            <Border Grid.Column="1" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+                <Button Content="RETURN" 
+                        FontSize="14" 
+                        FontWeight="Bold"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Command="{Binding RemoveEquipmentLoanCommand}"/>
+            </Border>
 
-                    <!-- Labels & Inputs -->
-                    <Label Content="Start Date*" FontWeight="Bold"/>
-                    <DatePicker Name="StartTimeDatePicker" Width="180"
-                                SelectedDate="{Binding StartTime, Mode=TwoWay}"/>
-
-                    <Label Content="End Date*" FontWeight="Bold"/>
-                    <DatePicker Name="EndTimeDatePicker" Width="180"
-                                SelectedDate="{Binding EndTime, Mode=TwoWay}"/>
-
-                    <Label Content="Equipment*" FontWeight="Bold"/>
-                    <ComboBox Name="EquipmentComboBox" Width="180"
-                              DisplayMemberPath="EquipmentName" SelectedValuePath="EquipmentID"
-                              SelectedItem="{Binding SelectedEquipment, Mode=TwoWay}"
-                              ItemsSource="{Binding Equipments}"/>
-
-                    
-                    <!-- Action Buttons -->
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-                        <Button Name="AddEquipmentLoan" Content="Check In" Margin="0,0,2,0"
-                                Width="100" Height="35" Background="DarkOliveGreen" Foreground="White"
-                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                                Command="{Binding AddEquipmentLoanCommand}"/>
-
-                        <Button Name="RemoveEquipmentLoan" Content="Check Out" Margin="2,0,0,0"
-                                Width="100" Height="35" Background="Gray" Foreground="White"
-                                FontWeight="Bold" BorderThickness="0" Cursor="Hand"
-                                Command="{Binding RemoveEquipmentLoanCommand}"/>
-                    </StackPanel>
-                </StackPanel>
+            <!-- Back Button -->
+            <Border Grid.Column="2" Background="#D0DC2C" Width="100" Height="40" CornerRadius="20" Margin="5,2,5,2">
+                <Button Content="BACK" 
+                        FontSize="14" 
+                        FontWeight="Bold"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Command="{Binding GoBackCommand}"/>
             </Border>
         </Grid>
     </Grid>

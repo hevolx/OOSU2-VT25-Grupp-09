@@ -10,7 +10,6 @@ namespace MemberPresentation.Services
         void NavigateToMemberProfile();
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
         void NavigateToViewMembers();
-        void GoBack();
         void LogOut();
 
     }
