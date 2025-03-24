@@ -89,6 +89,10 @@ namespace MemberPresentation.ViewModel
                     trainingSessions = _trainingSessionController.GetAvailableTrainingSessions(3);
                     break;
             }
+            foreach (TrainingSession session in trainingSessions)
+            {
+                TrainingSessions.Add(session);
+            }
         }
         #endregion
 
