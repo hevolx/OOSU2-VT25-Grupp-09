@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -9,9 +8,8 @@ namespace MemberPresentation.ViewModel
 {
     public partial class TrainingHistoryViewModel : NavigationViewModel
     {
-        #region "Controllers and Services"
-        private readonly ParticipationController _participationController;
-        private bool _isClosing;
+        #region "Services"
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
@@ -26,9 +24,14 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public TrainingHistoryViewModel()
         {
-            _participationController = new ParticipationController();
+            // Instansiera
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member; // Hämta Singleton-instansen
-            _pastTrainingSessions = new ObservableCollection<TrainingSession>();
+            PastTrainingSessions = new ObservableCollection<TrainingSession>();
+
+            // Service
+            _dataLoaderService = new DataLoaderService();
+
+            // Metod
             LoadPastTrainingSessions();
         }
         #endregion
@@ -37,7 +40,7 @@ namespace MemberPresentation.ViewModel
         private void LoadPastTrainingSessions()
         {
             PastTrainingSessions.Clear(); // Rensa befintliga objekt
-            IEnumerable<Participation> pastParticipations = _participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
+            IEnumerable<Participation> pastParticipations = _dataLoaderService._participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
             foreach (Participation participation in pastParticipations)
             {
                 if (participation.TrainingSession != null)

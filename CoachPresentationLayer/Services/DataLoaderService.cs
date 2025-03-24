@@ -4,24 +4,26 @@ using System.Windows;
 
 namespace CoachPresentation.Services
 {
-    public class DataLoaderService
+    public partial class DataLoaderService
     {
-        private readonly EquipmentController _equipmentController;
-        private readonly MemberController _memberController;
-        private readonly EquipmentLoanController _equipmentLoanController;
-        private readonly CoachController _coachController;
-        private readonly TrainingSessionController _trainingSessionController;
-        private readonly ParticipationController _participationController;
-
-        public DataLoaderService(EquipmentController equipmentController, MemberController memberController, EquipmentLoanController equipmentLoanController, CoachController coachController, TrainingSessionController trainingSessionController, ParticipationController participationController)
+        public readonly EquipmentController _equipmentController;
+        public readonly MemberController _memberController;
+        public readonly EquipmentLoanController _equipmentLoanController;
+        public readonly CoachController _coachController;
+        public readonly TrainingSessionController _trainingSessionController;
+        public readonly ParticipationController _participationController;
+        public readonly LogInController _logInController;
+        public DataLoaderService()
         {
-            _equipmentController = equipmentController;
-            _memberController = memberController;
-            _equipmentLoanController = equipmentLoanController;
-            _coachController = coachController;
-            _trainingSessionController = trainingSessionController;
-            _participationController = participationController;
+            _equipmentController = ControllerLoaderService._equipmentController;
+            _memberController = ControllerLoaderService._memberController;
+            _equipmentLoanController = ControllerLoaderService._equipmentLoanController;
+            _coachController = ControllerLoaderService._coachController;
+            _trainingSessionController = ControllerLoaderService._trainingSessionController;
+            _participationController = ControllerLoaderService._participationController;
+            _logInController = ControllerLoaderService._logInController;
         }
+
 
         /// <summary>
         /// Lägger till, uppdaterar eller tar bort en entitet i databasen.

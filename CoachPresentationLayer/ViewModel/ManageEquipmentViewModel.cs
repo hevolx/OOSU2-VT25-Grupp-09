@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
@@ -8,16 +7,14 @@ using System.Collections.ObjectModel;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class ManageEquipmentViewModel : ViewModelBase
+    public partial class ManageEquipmentViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
+        #region "Services"
         // Controller
-        private readonly EquipmentController _equipmentController;
 
         // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
-        private readonly INavigationService _navigationService;
         #endregion
 
         #region "Properties"
@@ -53,15 +50,9 @@ namespace CoachPresentation.ViewModel
         #region "Constructor"
         public ManageEquipmentViewModel()
         {
-            // Controller
-            _equipmentController = new EquipmentController();
-
             // Services
             _messageService = new MessageService();
-            _navigationService = new NavigationService();
-
-            // Instansiera collections
-            _dataLoaderService = new DataLoaderService(_equipmentController, null, null, null, null, null);
+            _dataLoaderService = new DataLoaderService();
 
 
             // Sätter filtret till att ladda all utrustning vid start (vilket gör att vi inte behöver implementera en "LoadEquipment" metod)
@@ -90,23 +81,24 @@ namespace CoachPresentation.ViewModel
                 IEnumerable<Equipment> equipment;
                 switch (SelectedFilter)
                 {
+
                     case "Alla":
-                        equipment = _equipmentController.GetAllEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetAllEquipment();
                         break;
                     case "Trasig":
-                        equipment = _equipmentController.GetBrokenEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetBrokenEquipment();
                         break;
                     case "Saknad":
-                        equipment = _equipmentController.GetUnavailableEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetUnavailableEquipment();
                         break;
                     case "Ny":
-                        equipment = _equipmentController.GetNewEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetNewEquipment();
                         break;
                     case "Använd":
-                        equipment = _equipmentController.GetUsedEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetUsedEquipment();
                         break;
                     default:
-                        equipment = _equipmentController.GetAllEquipment();
+                        equipment = _dataLoaderService._equipmentController.GetAllEquipment();
                         break;
                 }
                 EquipmentList = new ObservableCollection<Equipment>(equipment);
@@ -180,12 +172,12 @@ namespace CoachPresentation.ViewModel
             if (!ValidateInput()) return;
 
             int quantity = int.Parse(Quantity);
-            Equipment existingEquipment = _equipmentController.GetEquipmentByNameAndCategory(EquipmentName, SelectedCategory, SelectedCondition);
+            Equipment existingEquipment = _dataLoaderService._equipmentController.GetEquipmentByNameAndCategory(EquipmentName, SelectedCategory, SelectedCondition);
 
             if (existingEquipment != null)
             {
                 existingEquipment.Quantity += quantity;
-                _equipmentController.UpdateEquipmentWhenAdding(existingEquipment);
+                _dataLoaderService._equipmentController.UpdateEquipmentWhenAdding(existingEquipment);
             }
             else
             {
@@ -245,7 +237,7 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToCoachMenu();
         }
         #endregion
     }

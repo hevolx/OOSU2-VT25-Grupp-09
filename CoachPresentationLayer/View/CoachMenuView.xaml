@@ -44,7 +44,7 @@
                     Background="DarkOliveGreen" Foreground="White"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
-                    Command="{Binding NavigateToEquipmentCommand}"/>
+                    Command="{Binding NavigateToEquipmentViewCommand}"/>
 
             <Button Content="Manage Members"
                     Grid.Row="0" Grid.Column="1"
@@ -52,7 +52,7 @@
                     Background="SteelBlue" Foreground="White"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
-                    Command="{Binding NavigateToMembersCommand}"/>
+                    Command="{Binding NavigateToMembersViewCommand}"/>
 
             <Button Content="Manage Training Sessions"
                     Grid.Row="1" Grid.Column="0"
@@ -68,7 +68,7 @@
                     Background="DarkGoldenrod" Foreground="White"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
-                    Command="{Binding AddRandomCoachAsyncCommand}"/>
+                    Command="{Binding AddRandomCoachCommand}"/>
 
             <Button Content="Add Random Member"
                     Grid.Row="2" Grid.Column="0"
@@ -76,13 +76,13 @@
                     Background="DarkCyan" Foreground="White"
                     FontWeight="Bold" Cursor="Hand"
                     Margin="10"
-                    Command="{Binding AddRandomMemberAsyncCommand}"/>
+                    Command="{Binding AddRandomMemberCommand}"/>
 
             <Button Content="Log Out" Width="250" Height="60" Margin="10,10,10,10"
                      Background="Red" Foreground="White" FontSize="16" FontWeight="Bold"
                      BorderThickness="0" Cursor="Hand"
                      Name="GoBackButton" 
-                     Command="{Binding GoBackCommand}" Grid.Column="1" Grid.Row="2"/>
+                     Command="{Binding LogOutViewCommand}" Grid.Column="1" Grid.Row="2"/>
 
         </Grid>
     </Grid>

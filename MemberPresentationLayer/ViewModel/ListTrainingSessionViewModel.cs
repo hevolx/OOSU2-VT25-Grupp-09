@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -12,35 +11,34 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class ListTrainingSessionViewModel : NavigationViewModel
     {
-        #region "Controllers"
-        private readonly TrainingSessionController _trainingSessionController;
-
+        #region "Services"
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
         [ObservableProperty]
-        private Member currentMember;
+        private Member _currentMember;
 
         [ObservableProperty]
-        private string windowTitle = "TRAINING SESSIONS";
+        private string _windowTitle = "TRAINING SESSIONS";
 
         /// <summary>
         /// Collection of training sessions.
         /// </summary>
         [ObservableProperty]
-        private ObservableCollection<TrainingSession> trainingSessions;
+        private ObservableCollection<TrainingSession> _trainingSessions;
 
         /// <summary>
         /// The selected training session.
         /// </summary>
         [ObservableProperty]
-        private TrainingSession selectedTrainingSession;
+        private TrainingSession _selectedTrainingSession;
 
         /// <summary>
         /// The selected filter "All training sessions", "My bookings", "Available bookings".
         /// </summary>
         [ObservableProperty]
-        private string selectedFilter;
+        private string _selectedFilter;
         #endregion
 
         #region "Constructor"
@@ -49,7 +47,10 @@ namespace MemberPresentation.ViewModel
         /// </summary>
         public ListTrainingSessionViewModel()
         {
-            _trainingSessionController = new TrainingSessionController();
+            // Service
+            _dataLoaderService = new DataLoaderService();
+
+            // Initialiera
             TrainingSessions = new ObservableCollection<TrainingSession>();
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
             SelectedFilter = "All training sessions";
@@ -75,16 +76,16 @@ namespace MemberPresentation.ViewModel
             switch (SelectedFilter)
             {
                 case "All training sessions":
-                    trainingSessions = _trainingSessionController.GetAllTrainingSessions();
+                    trainingSessions = _dataLoaderService._trainingSessionController.GetAllTrainingSessions();
                     break;
 
                 case "My bookings":
-                    trainingSessions = _trainingSessionController.GetTrainingSessionsByMemberId(CurrentMember.MemberId);
+                    trainingSessions = _dataLoaderService._trainingSessionController.GetTrainingSessionsByMemberId(CurrentMember.MemberId);
                     break;
 
                 case "Available bookings":
                     // Satte denna till max 3 participants för testing purposes. Men jag tänker att 20 participants är mer rimligt.
-                    trainingSessions = _trainingSessionController.GetAvailableTrainingSessions(3);
+                    trainingSessions = _dataLoaderService._trainingSessionController.GetAvailableTrainingSessions(3);
                     break;
             }
             foreach (TrainingSession session in trainingSessions)

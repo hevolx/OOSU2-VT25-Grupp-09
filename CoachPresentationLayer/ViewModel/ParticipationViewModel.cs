@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
@@ -7,17 +6,12 @@ using System.Collections.ObjectModel;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class ParticipationViewModel : ViewModelBase
+    public partial class ParticipationViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
-        // Controller
-        private readonly ParticipationController _participationController;
-        private readonly MemberController _memberController;
-
+        #region "Services"
         // Services
         private readonly DataLoaderService _dataLoaderService;
         private readonly IMessageService _messageService;
-        private readonly INavigationService _navigationService;
         #endregion
 
         #region "Properties"
@@ -42,19 +36,14 @@ namespace CoachPresentation.ViewModel
         #region "Constructor"
         public ParticipationViewModel()
         {
-            // Controller
-            _participationController = new ParticipationController();
-            _memberController = new MemberController();
-
             // Services
             _messageService = new MessageService();
-            _navigationService = new NavigationService();
+            _dataLoaderService = new DataLoaderService();
 
             // Instansiera collections
             Participations = new ObservableCollection<Participation>();
             AvailableMembers = new ObservableCollection<Member>();
             TrainingSession = CurrentTrainingSession;
-            _dataLoaderService = new DataLoaderService(null, _memberController, null, null, null, _participationController);
 
             // Metod för att ladda in data vid start
             LoadAvailableMembers();
@@ -66,7 +55,7 @@ namespace CoachPresentation.ViewModel
         private void LoadAvailableMembers()
         {
             AvailableMembers.Clear();
-            IEnumerable<Member> availableMembers = _memberController.GetAllMembers();
+            IEnumerable<Member> availableMembers = _dataLoaderService._memberController.GetAllMembers();
             foreach (Member member in availableMembers)
             {
                 AvailableMembers.Add(member);
@@ -76,7 +65,7 @@ namespace CoachPresentation.ViewModel
         public void LoadParticipations()
         {
             Participations.Clear();
-            IEnumerable<Participation> participations = _participationController.GetParticipationsByTrainingSessionId(TrainingSession.TrainingSessionId);
+            IEnumerable<Participation> participations = _dataLoaderService._participationController.GetParticipationsByTrainingSessionId(TrainingSession.TrainingSessionId);
             foreach (Participation participation in participations)
             {
                 Participations.Add(participation);
@@ -88,8 +77,6 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void AddParticipant()
         {
-
-
             if (SelectedMember == null)
             {
                 _messageService.ShowErrorMessage("Please select a participant to add.");
@@ -101,7 +88,7 @@ namespace CoachPresentation.ViewModel
                 return;
             }
 
-            if (_participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, TrainingSession.TrainingSessionId))
+            if (_dataLoaderService._participationController.IsMemberAlreadyInSession(SelectedMember.MemberId, TrainingSession.TrainingSessionId))
             {
                 _messageService.ShowErrorMessage($"Member {SelectedMember.FullName} is already added to this session!");
                 return;
@@ -149,7 +136,7 @@ namespace CoachPresentation.ViewModel
 
             try
             {
-                _participationController.MarkAttendance(participation.ParticipationId, !participation.HasAttended);
+                _dataLoaderService._participationController.MarkAttendance(participation.ParticipationId, !participation.HasAttended);
                 LoadParticipations(); // Reload to refresh the view
                 _messageService.ShowSuccessMessage($"Attendance updated for {participation.Member?.FullName}");
             }
@@ -162,7 +149,7 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void GoBack()
         {
-            _navigationService.GoBack();
+            _navigationService.NavigateToTrainingSessions();
         }
         #endregion
     }

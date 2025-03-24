@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using MemberPresentation.Services;
@@ -12,10 +11,8 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class EquipmentLoanViewModel : NavigationViewModel
     {
-        #region "Controllers"
+        #region "Services"
         private readonly IMessageService _messageService;
-        private readonly EquipmentLoanController _equipmentLoanController;
-        private readonly EquipmentController _equipmentController;
         private readonly DataLoaderService _dataLoaderService;
         #endregion
 
@@ -54,14 +51,16 @@ namespace MemberPresentation.ViewModel
         /// </summary>
         public EquipmentLoanViewModel()
         {
+            // Services
             _messageService = new MessageService();
-            _equipmentLoanController = new EquipmentLoanController();
-            _equipmentController = new EquipmentController();
-            _dataLoaderService = new DataLoaderService(_equipmentController, null, _equipmentLoanController, null, null, null);
-            EquipmentLoans = new ObservableCollection<EquipmentLoan>(); // Initialize empty
-            Equipments = new ObservableCollection<Equipment>(); // Initialize empty
+            _dataLoaderService = new DataLoaderService();
+
+            // Initialisera
+            EquipmentLoans = new ObservableCollection<EquipmentLoan>();
+            Equipments = new ObservableCollection<Equipment>();
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
 
+            // Metoder
             LoadEquipments();
             LoadEquipmentLoans();
         }
@@ -75,7 +74,7 @@ namespace MemberPresentation.ViewModel
         private void LoadEquipments()
         {
             Equipments.Clear();
-            IEnumerable<Equipment> equipments = _equipmentController.GetAllEquipment();
+            IEnumerable<Equipment> equipments = _dataLoaderService._equipmentController.GetAllEquipment();
             foreach (Equipment equipment in equipments)
             {
                 Equipments.Add(equipment);
@@ -88,7 +87,7 @@ namespace MemberPresentation.ViewModel
         private void LoadEquipmentLoans()
         {
             EquipmentLoans.Clear();
-            IEnumerable<EquipmentLoan> equipmentLoans = _equipmentLoanController.GetAllEquipmentLoan(CurrentMember);
+            IEnumerable<EquipmentLoan> equipmentLoans = _dataLoaderService._equipmentLoanController.GetAllEquipmentLoan(CurrentMember);
             foreach (EquipmentLoan equipmentloan in equipmentLoans)
             {
                 EquipmentLoans.Add(equipmentloan);
@@ -103,8 +102,6 @@ namespace MemberPresentation.ViewModel
         {
             _navigationService.NavigateToMemberMeny();
         }
-
-        #region "Add equipment loan"
 
         /// <summary>
         /// Metod som körs när det finns datum ifyllt och användare har valt en utrustning.
@@ -127,7 +124,7 @@ namespace MemberPresentation.ViewModel
                     StartTime = StartTime.Value,
                     EndTime = EndTime.Value,
                     EquipmentId = SelectedEquipment.EquipmentId,
-                    MemberId = _currentMember.MemberId,
+                    MemberId = CurrentMember.MemberId,
                 };
 
                 _dataLoaderService.AddOrUpdateOrRemove(equipmentLoan);
@@ -138,10 +135,7 @@ namespace MemberPresentation.ViewModel
             }
             LoadEquipmentLoans();
         }
-        #endregion
 
-
-        #region "Remove equipment loan"
         [RelayCommand]
         private void RemoveEquipmentLoan()
         {
@@ -155,7 +149,6 @@ namespace MemberPresentation.ViewModel
             }
             LoadEquipmentLoans();
         }
-        #endregion
         #endregion
     }
 }

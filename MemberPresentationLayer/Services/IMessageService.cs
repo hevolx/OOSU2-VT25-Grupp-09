@@ -5,7 +5,6 @@
         void ShowSuccessMessage(string message);
         void ShowErrorMessage(string message);
         void MemberAlreadyBookedMessage(string message);
-
         void MemberNotBookedMessage(string message);
     }
 }

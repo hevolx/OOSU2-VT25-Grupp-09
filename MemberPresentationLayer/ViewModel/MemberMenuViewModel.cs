@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Entities.Model;
 using MemberPresentation.Services;
 using System.Collections.ObjectModel;
@@ -12,9 +11,11 @@ namespace MemberPresentation.ViewModel
     /// </summary>
     public partial class MemberMenuViewModel : NavigationViewModel
     {
-        #region "Controllers and Service"
-        private readonly ParticipationController _participationController;
+        #region "Services"
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
+
+        #region "Properties"
         [ObservableProperty]
         private ObservableCollection<TrainingSession> _pastTrainingSessions;
 
@@ -32,19 +33,24 @@ namespace MemberPresentation.ViewModel
 
         [ObservableProperty]
         private int monthlyCalories;
-
+        #endregion
 
         #region "Constructor"
         public MemberMenuViewModel()
         {
+            // Initialiera
             CurrentMember = SessionManagerService.Instance.CurrentUser as Member;
-            _participationController = new ParticipationController();
             PastTrainingSessions = new ObservableCollection<TrainingSession>();
 
+            // Service
+            _dataLoaderService = new DataLoaderService();
 
+            // Metoder
             LoadCalorieData();
             LoadMemberImage();
             LoadPastTrainingSessions();
+
+            // Initialiera CurrentMember efter laddning av 'LoadPastTrainingSessions'
             FullName = CurrentMember.FullName;
             Points = CurrentMember.Points;
         }
@@ -54,7 +60,7 @@ namespace MemberPresentation.ViewModel
         private void LoadPastTrainingSessions()
         {
             PastTrainingSessions.Clear(); // Rensa befintliga objekt
-            IEnumerable<Participation> pastParticipations = _participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
+            IEnumerable<Participation> pastParticipations = _dataLoaderService._participationController.GetPastParticipationsByMemberId(CurrentMember.MemberId);
             foreach (Participation participation in pastParticipations)
             {
                 if (participation.TrainingSession != null)
@@ -71,9 +77,9 @@ namespace MemberPresentation.ViewModel
         private void LoadCalorieData()
         {
             // IEnumerable<Participation>
-            IEnumerable<Participation> allParticipations = _participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
+            IEnumerable<Participation> allParticipations = _dataLoaderService._participationController.GetParticipationsByMemberId(CurrentMember.MemberId);
 
-            // Calculate monthly calories
+            // Kalkulera månadens kalorier
             DateOnly startOfMonth = new DateOnly(DateTime.Today.Year, DateTime.Today.Month, 1);
             MonthlyCalories = allParticipations
                 .Where(p => p.TrainingSession.StartDate >= startOfMonth)
@@ -88,9 +94,5 @@ namespace MemberPresentation.ViewModel
             }
         }
         #endregion
-
-        #region "Commands"
-        #endregion
-
     }
 }

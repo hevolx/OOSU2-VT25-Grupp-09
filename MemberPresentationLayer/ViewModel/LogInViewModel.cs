@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
 using Entities.Model.Entities.Model;
@@ -17,10 +16,9 @@ namespace MemberPresentation.ViewModel
     public partial class LogInViewModel : NavigationViewModel
     {
         #region "Controller"
-        private readonly LogInController _logInController;
         private readonly IMessageService _messageService;
-        private readonly MemberController _memberController;
         private readonly IFileDialogService _fileDialogService;
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
@@ -52,10 +50,12 @@ namespace MemberPresentation.ViewModel
         #region "Constructor"
         public LogInViewModel()
         {
-            _logInController = new LogInController();
-            _memberController = new MemberController();
+            // Services
             _messageService = new MessageService();
             _fileDialogService = new FileDialogService();
+            _dataLoaderService = new DataLoaderService();
+
+            // Initialisera
             RegisterMember = new Member
             {
                 FirstName = string.Empty,
@@ -75,7 +75,7 @@ namespace MemberPresentation.ViewModel
         [RelayCommand]
         private void LogIn()
         {
-            User authenticatedUser = _logInController.AuthenticateUser(UserName, Password);
+            User authenticatedUser = _dataLoaderService._logInController.AuthenticateUser(UserName, Password);
 
             if (authenticatedUser != null && authenticatedUser is Member member)
             {
@@ -171,7 +171,7 @@ namespace MemberPresentation.ViewModel
                 UserPicture = RegisterMember.UserPicture
             };
 
-            _memberController.AddMember(RegisterMember);
+            _dataLoaderService._memberController.AddMember(RegisterMember);
             _messageService.ShowSuccessMessage("Member registered successfully");
 
             // After successful registration, go back to welcome screen

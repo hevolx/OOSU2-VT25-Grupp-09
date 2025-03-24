@@ -1,5 +1,4 @@
-﻿using Businesslayer;
-using CoachPresentation.Services;
+﻿using CoachPresentation.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Entities.Model;
@@ -7,15 +6,12 @@ using Entities.Model.Entities.Model;
 
 namespace CoachPresentation.ViewModel
 {
-    public partial class LogInViewModel : ViewModelBase
+    public partial class LogInViewModel : NavigationViewModel
     {
-        #region "Controller and Services"
-        // LogInController används för att hantera inloggning.
-        private readonly LogInController _logInController;
-
+        #region "Services"
         // se CoachMenuViewModel för beskrivning av dessa services.
-        private readonly INavigationService _navigationService;
         private readonly IMessageService _messageService;
+        private readonly DataLoaderService _dataLoaderService;
         #endregion
 
         #region "Properties"
@@ -34,12 +30,9 @@ namespace CoachPresentation.ViewModel
         #region "Constructor"
         public LogInViewModel()
         {
-            // Controller
-            _logInController = new LogInController();
-
             // Services
-            _navigationService = new NavigationService();
             _messageService = new MessageService();
+            _dataLoaderService = new DataLoaderService();
         }
         #endregion
 
@@ -47,7 +40,7 @@ namespace CoachPresentation.ViewModel
         [RelayCommand]
         private void LogIn()
         {
-            User authenticatedUser = _logInController.AuthenticateUser(UserName, Password);
+            User authenticatedUser = _dataLoaderService._logInController.AuthenticateUser(UserName, Password);
 
             if (authenticatedUser != null && authenticatedUser is Coach coach)
             {

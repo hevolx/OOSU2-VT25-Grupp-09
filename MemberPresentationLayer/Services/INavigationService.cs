@@ -11,6 +11,5 @@ namespace MemberPresentation.Services
         void NavigateToSpecificTrainingSession(TrainingSession trainingSession);
         void NavigateToViewMembers();
         void LogOut();
-
     }
 }
