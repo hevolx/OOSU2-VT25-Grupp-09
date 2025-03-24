@@ -77,12 +77,12 @@
                 <!-- Buttons -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                     <Button x:Name="LogInButton" Content="Login" Width="100" Height="35" 
-                            Background="DarkOliveGreen" Foreground="White" FontWeight="Bold"
+                            Background="Green" Foreground="White" FontWeight="Bold"
                             BorderThickness="2" BorderBrush="Black" Cursor="Hand" Command="{Binding LogInCommand}"
                             CommandParameter="{Binding UserName}"/>
                     <Button x:Name="RegisterButton" Content="Register" Width="100" Height="35" 
-                            Background="Gray" BorderBrush="Black" Foreground="White" FontWeight="Bold"
-                            BorderThickness="2" Cursor="Hand" Margin="2,0,0,0"/>
+                            Background="DarkGoldenrod" BorderBrush="Black" Foreground="White" FontWeight="Bold"
+                            BorderThickness="2" Cursor="Hand" Margin="2,0,0,0" Click="RegisterButton_Click"/>
                 </StackPanel>
             </StackPanel>
         </Border>
