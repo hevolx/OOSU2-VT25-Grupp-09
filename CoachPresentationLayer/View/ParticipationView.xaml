@@ -71,13 +71,15 @@
                         VerticalAlignment="Center" 
                         Grid.Row="1" Height="129">
                 <Button Content="Add" Command="{Binding AddParticipantCommand}" 
-                        Margin="5" Width="100" Height="30"/>
+                        Margin="5" Width="100" Height="30"
+                        Background="Green" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
                 <Button Content="Remove" Command="{Binding RemoveParticipantCommand}" 
-                        Margin="5" Width="100" Height="30"/>
-                <Button Content="Back" Command="{Binding GoBackCommand}" 
-                        VerticalAlignment="Bottom" Margin="5" Width="100" Height="30"
-                        Background="Red"/>
+                        Margin="5" Width="100" Height="30"
+                        Background="#D32F2F" Foreground="White" BorderBrush="Black" BorderThickness="2"/>
             </StackPanel>
+            <Button Content="⬅ Back" Command="{Binding GoBackCommand}" 
+                    Width="100" Height="30"
+                    Background="Transparent" BorderBrush="Transparent" Margin="110,378,-19,0" Grid.Row="1"/>
         </Grid>
     </Grid>
 </Window>

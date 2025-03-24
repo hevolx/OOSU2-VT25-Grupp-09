@@ -137,6 +137,7 @@
                     <Button Content="CANCEL" FontSize="16" FontWeight="Black" 
                             Command="{Binding BackToWelcomeCommand}" Background="Transparent" Cursor="Hand"/>
                 </Border>
+
             </StackPanel>
 
             <!-- Register mode buttons -->

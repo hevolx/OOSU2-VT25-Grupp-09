@@ -49,6 +49,7 @@
                     <!-- Instructor Image -->
                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="5,0,10,0">
                         <Ellipse Width="50" Height="50">
+
                             <Ellipse.Fill>
                                 <ImageBrush ImageSource="{Binding CoachImageSource}" Stretch="UniformToFill"/>
                             </Ellipse.Fill>

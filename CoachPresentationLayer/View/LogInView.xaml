@@ -15,24 +15,28 @@
     <Window.DataContext>
         <viewmodels:LogInViewModel/>
     </Window.DataContext>
-    
+
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Background Image -->
+        <Image Source="/ImagesCoach/MemberMenuBackground.png" Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.RowSpan="2" />
+
         <!-- Menu bar -->
-        <Rectangle Grid.Row="0" Fill="DarkOliveGreen" Height="50"/>
-        <Label Grid.Row="0" Content="Sportmanaging System" Foreground="White" FontSize="28" FontWeight="Bold"
+        <Rectangle Grid.Row="0" Fill="Transparent" Height="50"/>
+        <Label Grid.Row="0" Content="Sportmanaging System" Foreground="White" FontSize="35" FontWeight="Bold"
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
         <!-- Login Info Box (Upper Left) -->
-        <Border Grid.Row="1" Grid.Column="0" 
+        <Border Grid.Column="0" 
                 Background="White" Padding="10" 
-                BorderBrush="Black" BorderThickness="2"
-                Margin="20,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
-                CornerRadius="8" Width="244">
+                BorderBrush="Gray" BorderThickness="3"
+                Margin="76,74,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                CornerRadius="8" Width="244" Grid.Row="1">
             <StackPanel>
                 <TextBlock FontSize="16" FontWeight="Bold" Text="Inloggning:"/>
                 <TextBlock FontSize="14" FontWeight="SemiBold" Text="Username   | Password"/>
@@ -44,12 +48,12 @@
         <!-- Login Form -->
         <Border Grid.Row="1" Background="White" Padding="20"
                 Width="350" HorizontalAlignment="Center" VerticalAlignment="Center"
-                BorderBrush="Gray" BorderThickness="2" CornerRadius="10">
+                BorderBrush="Gray" BorderThickness="3" CornerRadius="10">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
 
                 <!-- Username -->
                 <StackPanel Orientation="Vertical">
-                    <Label Content="Username" FontSize="14" FontWeight="Bold"/>
+                    <Label Content="Username" FontSize="14" FontWeight="Bold" Width="257"/>
                     <TextBox Name="UserNameTextBox"
                              Width="250" Height="35"
                              VerticalContentAlignment="Center"
@@ -61,7 +65,7 @@
 
                 <!-- Password -->
                 <StackPanel Orientation="Vertical">
-                    <Label Content="Password" FontSize="14" FontWeight="Bold"/>
+                    <Label Content="Password" FontSize="14" FontWeight="Bold" Width="256"/>
                     <TextBox Name="PasswordTextBox"
                                  Width="250" Height="35"
                                  FontSize="14"
@@ -73,12 +77,12 @@
                 <!-- Buttons -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
                     <Button x:Name="LogInButton" Content="Login" Width="100" Height="35" 
-                            Background="DarkOliveGreen" Foreground="White" FontWeight="Bold"
-                            BorderThickness="0" Cursor="Hand" Command="{Binding LogInCommand}"
+                            Background="Green" Foreground="White" FontWeight="Bold"
+                            BorderThickness="2" BorderBrush="Black" Cursor="Hand" Command="{Binding LogInCommand}"
                             CommandParameter="{Binding UserName}"/>
                     <Button x:Name="RegisterButton" Content="Register" Width="100" Height="35" 
-                            Background="Gray" Foreground="White" FontWeight="Bold"
-                            BorderThickness="0" Cursor="Hand" Margin="2,0,0,0"/>
+                            Background="DarkGoldenrod" BorderBrush="Black" Foreground="White" FontWeight="Bold"
+                            BorderThickness="2" Cursor="Hand" Margin="2,0,0,0" Click="RegisterButton_Click"/>
                 </StackPanel>
             </StackPanel>
         </Border>

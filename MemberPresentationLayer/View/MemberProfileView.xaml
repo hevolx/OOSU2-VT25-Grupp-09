@@ -42,15 +42,17 @@
         <!-- Profile Section -->
         <StackPanel Grid.Row="0" Margin="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20">
-                <Ellipse Width="80" Height="80">
-                    <Ellipse.Fill>
-                        <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
-                    </Ellipse.Fill>
-                </Ellipse>
+
                 <StackPanel Margin="10,0,0,0">
                     <TextBlock Text="PROFILE" FontSize="12" Foreground="Gray" FontWeight="Bold" HorizontalAlignment="Left"/>
                     <TextBlock Text="{Binding FullName}" Foreground="White" Margin="0,5,0,0" FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
                 </StackPanel>
+                <Ellipse Width="120" Height="120" Stroke="Black">
+                    <Ellipse.Fill>
+                        <ImageBrush ImageSource="{Binding MemberImageSource}" Stretch="UniformToFill"/>
+                    </Ellipse.Fill>
+                    <Ellipse.StrokeThickness>2</Ellipse.StrokeThickness>
+                </Ellipse>
             </StackPanel>
         </StackPanel>
 

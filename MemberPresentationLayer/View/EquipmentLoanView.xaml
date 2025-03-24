@@ -13,6 +13,7 @@
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
 
+
     <Window.DataContext>
         <viewmodels:EquipmentLoanViewModel/>
     </Window.DataContext>
