@@ -1,0 +1,37 @@
+@* Ett WPF-fönster: titelrad och klientyta. Width/Height anges som i XAML
+   (hela fönstret), klientytan blir 16 px smalare och 39 px lägre som i Windows 10. *@
+
+<PageTitle>@(string.IsNullOrEmpty(Title) ? "Sportsystem" : Title)</PageTitle>
+
+<div class="window">
+    <div class="titlebar">
+        <span class="appicon"></span>
+        <span class="title">@Title</span>
+        <button class="close" title="Stäng" @onclick="Close">✕</button>
+    </div>
+    <div class="client @Class" style="width:@(Width - 16)px;height:@(Height - 39)px;@(Background != null ? $"background:{Background};" : "")">
+        @if (Visible)
+        {
+            @ChildContent
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public int Width { get; set; }
+    [Parameter] public int Height { get; set; }
+    [Parameter] public string? Background { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>Innehållet renderas inte förrän ViewModel finns (se WpfView).</summary>
+    [Parameter] public bool Visible { get; set; } = true;
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    // Att stänga fönstret avslutar programmet i WPF; här kommer man tillbaka till startsidan
+    private void Close()
+    {
+        Nav.NavigateTo("");
+    }
+}

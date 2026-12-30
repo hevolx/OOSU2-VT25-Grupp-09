@@ -13,12 +13,35 @@ namespace Datalayer
         public DbSet<Participation> Participations { get; set; }
         public DbSet<TrainingSession> TrainingSessions { get; set; }
 
+        /// <summary>
+        /// Gör det möjligt att välja databas utifrån, t.ex. SQLite i webbversionen.
+        /// Om den inte är satt används SQL Server via miljövariabeln
+        /// SPORTSYSTEM_CONNECTIONSTRING.
+        /// </summary>
+        public static Action<DbContextOptionsBuilder>? Configure { get; set; }
+
         // Skapar en connection till databasen
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder
-               .UseSqlServer(@"Server=sqlutb2-db.hb.se,56077;Database=oosu2509;User Id=oosu2509;Password=YWC571;TrustServerCertificate=True;");
+            if (Configure != null)
+            {
+                Configure(optionsBuilder);
+            }
+            else
+            {
+                UseSqlServer(optionsBuilder);
+            }
             base.OnConfiguring(optionsBuilder);
+        }
+
+        // Egen metod så att SqlServer-providern bara laddas när den faktiskt används
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void UseSqlServer(DbContextOptionsBuilder optionsBuilder)
+        {
+            string connectionString = Environment.GetEnvironmentVariable("SPORTSYSTEM_CONNECTIONSTRING")
+                ?? throw new InvalidOperationException(
+                    "Miljövariabeln SPORTSYSTEM_CONNECTIONSTRING saknas. Se README.");
+            optionsBuilder.UseSqlServer(connectionString);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -1,0 +1,26 @@
+@* Knapp som öppnar webbläsarens filväljare i stället för WPF:s OpenFileDialog.
+   Den valda bilden läggs i FileDialogService.PendingFile och sedan körs ViewModelns UploadImageCommand. *@
+@inject IJSRuntime JS
+
+<label class="@Class" style="@Style">
+    <InputFile OnChange="OnChange" accept=".png,.jpg,.jpeg" style="display:none" />
+    @ChildContent
+</label>
+
+@code {
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnSelected { get; set; }
+
+    private async Task OnChange(InputFileChangeEventArgs e)
+    {
+        IBrowserFile file = e.File;
+        await using Stream stream = file.OpenReadStream(maxAllowedSize: 20 * 1024 * 1024);
+        using DotNetStreamReference streamRef = new DotNetStreamReference(stream);
+        string url = await JS.InvokeAsync<string>("sportsystem.createObjectUrl", streamRef, file.ContentType);
+
+        MemberPresentation.Services.FileDialogService.PendingFile = url;
+        await OnSelected.InvokeAsync();
+    }
+}

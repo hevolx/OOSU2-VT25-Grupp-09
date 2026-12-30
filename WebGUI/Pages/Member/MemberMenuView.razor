@@ -1,0 +1,47 @@
+@page "/member/menu"
+@* MemberPresentationLayer/View/MemberMenuView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.MemberMenuViewModel>
+
+<Window Title="MemberMenuView" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto auto auto minmax(0,1fr) auto">
+
+        <!-- Profile Section -->
+        <div class="hstack" style="grid-row:1;justify-self:start;margin:20px">
+            <Ellipse Source="@Vm.MemberImageSource?.ToString()" Size="50" Style="align-self:center" />
+            <div class="vstack" style="margin-left:10px;justify-content:center">
+                <div class="tb" style="font-size:12px;color:#808080;font-weight:bold">WELCOME BACK,</div>
+                <div class="tb" style="color:#fff;font-size:20px;font-weight:bold">@Vm.FullName</div>
+            </div>
+        </div>
+
+        <!-- Kalorier, Movergy poäng -->
+        <div class="hstack" style="grid-row:2;justify-self:center;align-self:end">
+            <div style="@Card">
+                <div class="tb" style="font-size:24px;color:#FFFAF0;text-align:center;margin-top:25px">@Vm.MonthlyCalories</div>
+                <div class="tb" style="font-size:14px;color:#D3D3D3;text-align:center">Calories</div>
+            </div>
+            <div style="@Card">
+                <div class="tb" style="font-size:24px;color:#FFFAF0;text-align:center;margin-top:25px">@Vm.Points</div>
+                <div class="tb" style="font-size:14px;color:#D3D3D3;text-align:center">Movergy</div>
+            </div>
+        </div>
+
+        <div style="grid-row:4;justify-self:center;align-self:start;background:#2a2f37;padding:10px;width:300px;height:270px;margin-top:5px;border-radius:10px">
+            <!-- Past training sessions -->
+            <div class="vstack">
+                <div class="lbl" style="align-self:center;margin-top:-8px;font-size:24px;color:#FFFAF0;font-weight:bold">Training history</div>
+                <ListView TItem="TrainingSession" Style="height:215px;background:#2a2f37" Items="Vm.PastTrainingSessions">
+                    <ItemTemplate Context="session"><TrainingHistoryTemplate Item="session" /></ItemTemplate>
+                </ListView>
+            </div>
+        </div>
+
+        <MemberNavBar Row="5" Active="diagram" Vm="Vm" />
+    </div>
+</Window>
+
+@code {
+    private const string Card = "background:#2a2f37;margin:5px;height:100px;width:145px;border-radius:10px";
+
+    protected override string? RedirectIfNotReady => MemberSession.RequireMember();
+}

@@ -1,0 +1,22 @@
+@page "/"
+@* Startsida som bara finns i webbversionen: väljer vilket av de två WPF-programmen som ska startas *@
+
+<Window Title="Sportsystem" Width="520" Height="330">
+    <div class="launcher">
+        <h1>Sportmanaging System</h1>
+        <p>Projektet består av två skrivbordsprogram. Välj vilket du vill starta.</p>
+
+        <div class="apps">
+            <a class="coach" href="coach">Coach</a>
+            <a class="member" href="member">Member</a>
+        </div>
+
+        <table>
+            <tr><th>Program</th><th>Username</th><th>Password</th></tr>
+            <tr><td>Coach</td><td>johndoe</td><td>test</td></tr>
+            <tr><td>Member</td><td>alicej</td><td>password123</td></tr>
+            <tr><td>Member</td><td>eriks</td><td>test</td></tr>
+        </table>
+        <p style="margin-top:10px;font-size:11px">Data sparas i webbläsaren och nollställs när sidan laddas om.</p>
+    </div>
+</Window>

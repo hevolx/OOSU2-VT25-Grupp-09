@@ -1,0 +1,72 @@
+@* WPF DataGrid (IsReadOnly, AutoGenerateColumns=False) med standardutseendet *@
+@typeparam TItem
+@implements IDisposable
+
+<div class="datagrid" style="@Style">
+    <table>
+        <colgroup>
+            <col style="width:6px" />
+            @foreach (DataGridColumn<TItem> column in Columns)
+            {
+                <col style="@(column.Width != null ? $"width:{column.Width}" : "")" />
+            }
+        </colgroup>
+        <thead>
+            <tr>
+                <th class="rowheader"></th>
+                @foreach (DataGridColumn<TItem> column in Columns)
+                {
+                    <th>@column.Header</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Items != null)
+            {
+                @foreach (TItem item in Items.ToList())
+                {
+                    <tr class="@(IsSelected(item) ? "selected" : "")" @onclick="() => Select(item)">
+                        <td class="rowheader"></td>
+                        @foreach (DataGridColumn<TItem> column in Columns)
+                        {
+                            <td class="@column.CellClass">@column.Cell(item)</td>
+                        }
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem>? Items { get; set; }
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
+    [Parameter] public List<DataGridColumn<TItem>> Columns { get; set; } = new();
+    [Parameter] public string? Style { get; set; }
+
+    private readonly SelectionTracker _tracker = new();
+
+    protected override void OnParametersSet()
+    {
+        _tracker.Track(Items, () => SelectedItem, () => _ = SelectedItemChanged.InvokeAsync(default));
+    }
+
+    private bool IsSelected(TItem item)
+    {
+        return SelectedItem != null && ReferenceEquals(item, SelectedItem);
+    }
+
+    private async Task Select(TItem item)
+    {
+        if (!IsSelected(item))
+        {
+            await SelectedItemChanged.InvokeAsync(item);
+        }
+    }
+
+    public void Dispose()
+    {
+        _tracker.Unsubscribe();
+    }
+}

@@ -1,0 +1,116 @@
+@page "/member"
+@* MemberPresentationLayer/View/LogInView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.LogInViewModel>
+
+<Window Title="@Vm?.WindowTitle" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
+
+        <!-- Header always visible -->
+        <div class="vstack" style="grid-row:1;margin:20px 0 10px">
+            <div class="lbl" style="align-self:center;font-size:10px;color:#D3D3D3">SPORTCLUB - WORKOUT PLANNER</div>
+            <div class="tb wrap" style="font-size:30px;font-weight:900;text-align:center;color:#FFFAF0">@Vm.WindowTitle</div>
+        </div>
+
+        <!-- Welcome section - visible only in welcome mode -->
+        @if (Vm.IsWelcomeMode)
+        {
+            <div class="grid" style="grid-row:2;grid-column:1">
+                <div style="width:250px;height:300px;justify-self:center;align-self:center;border-radius:20px;background:url('Images/Gym.png') center / cover no-repeat"></div>
+            </div>
+        }
+
+        <!-- Login section - visible only in login mode -->
+        @if (Vm.IsLoginMode)
+        {
+            <div class="vstack" style="grid-row:2;grid-column:1;margin:10px 20px">
+                <Ellipse Source="@Vm.MemberImageSource?.ToString()" Size="80" Style="align-self:center;margin:10px 0 20px" />
+
+                <!-- Username -->
+                <div class="tb" style="margin-top:5px;font-weight:bold;color:#fff">User Name</div>
+                <input class="wtext" style="margin:5px 0 10px;padding:5px" @bind="Vm.UserName" @bind:event="oninput" />
+
+                <!-- Password -->
+                <div class="tb" style="margin-top:5px;font-weight:bold;color:#fff">Password</div>
+                <input class="wtext" style="margin:5px 0 20px;padding:5px" @bind="Vm.Password" @bind:event="oninput" />
+            </div>
+        }
+
+        <!-- Register section - visible only in register mode -->
+        @if (Vm.IsRegisterMode)
+        {
+            <div class="vstack" style="grid-row:2;grid-column:1;margin:0 20px">
+                <div class="tb" style="font-weight:bold;color:#fff">Firstname:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.FirstName" />
+
+                <div class="tb" style="font-weight:bold;color:#fff">Lastname:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.LastName" />
+
+                <div class="tb" style="font-weight:bold;color:#fff">Username:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.UserName" />
+
+                <div class="tb" style="font-weight:bold;color:#fff">Password:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.Password" />
+
+                <!-- User picture -->
+                <div class="hstack">
+                    <div class="tb" style="font-weight:bold;color:#fff">Profile picture:</div>
+                    <ImageUploadButton Class="mbtn hand" Style="margin:0 0 10px 10px;padding:5px;color:#fff;font-weight:bold"
+                                       OnSelected="() => Vm.UploadImageCommand.Execute(null)">Upload</ImageUploadButton>
+                </div>
+
+                <div class="tb" style="font-weight:bold;color:#fff">Phonenumber:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.PhoneNumber" />
+
+                <div class="tb" style="font-weight:bold;color:#fff">Email:</div>
+                <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterMember.Email" />
+
+                <div class="tb" style="font-weight:bold;color:#fff">Weight (Kg):</div>
+                <input class="wtext" style="margin-bottom:20px;padding:5px" @bind="Vm.RegisterMember.Weight" />
+            </div>
+        }
+
+        <!-- Footer buttons section - different content based on mode -->
+        <div class="grid" style="grid-row:3;margin-bottom:20px">
+            @if (Vm.IsWelcomeMode)
+            {
+                <div class="vstack" style="grid-area:1/1">
+                    <div class="pill" style="background:#D0DC2C;border-radius:20px;width:300px;height:55px;margin-bottom:10px;align-self:center">
+                        <button class="mbtn hand" style="font-size:16px;font-weight:900" @onclick="() => Vm.ShowLoginCommand.Execute(null)">START BUILDING YOUR BODY</button>
+                    </div>
+                    <div class="hstack" style="justify-content:center">
+                        <div class="lbl" style="font-size:10px;color:#D3D3D3">DONT HAVE ANY ACOOUNT?</div>
+                        <button class="mbtn hand" style="font-size:10px;font-weight:500;color:#FFFAF0" @onclick="() => Vm.RegisterCommand.Execute(null)">REGISTER</button>
+                    </div>
+                </div>
+            }
+
+            @if (Vm.IsLoginMode)
+            {
+                <div class="hstack" style="grid-area:1/1;justify-content:center">
+                    <div class="pill" style="@Pill;margin-right:10px">
+                        <button class="mbtn hand" style="font-size:16px;font-weight:900" @onclick="() => Vm.LogInCommand.Execute(null)">LOGIN</button>
+                    </div>
+                    <div class="pill" style="@Pill">
+                        <button class="mbtn hand" style="font-size:16px;font-weight:900" @onclick="() => Vm.BackToWelcomeCommand.Execute(null)">CANCEL</button>
+                    </div>
+                </div>
+            }
+
+            @if (Vm.IsRegisterMode)
+            {
+                <div class="hstack" style="grid-area:1/1;justify-content:center">
+                    <div class="pill" style="@Pill;margin-right:10px">
+                        <button class="mbtn hand" style="font-size:16px;font-weight:900" @onclick="() => Vm.SaveRegisterCommand.Execute(null)">REGISTER</button>
+                    </div>
+                    <div class="pill" style="@Pill">
+                        <button class="mbtn hand" style="font-size:16px;font-weight:900" @onclick="() => Vm.CancelRegisterCommand.Execute(null)">CANCEL</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Pill = "background:#D0DC2C;border-radius:20px;width:120px;height:50px";
+}

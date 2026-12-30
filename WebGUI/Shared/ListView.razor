@@ -1,0 +1,65 @@
+@* WPF ListView med ItemTemplate (Aero2 ListViewItem) *@
+@typeparam TItem
+@implements IDisposable
+
+<div class="listview" style="@Style">
+    @if (Items != null)
+    {
+        @foreach (TItem item in Items.ToList())
+        {
+            <div class="item @(IsSelected(item) ? "selected" : "")" @onclick="() => Select(item)">
+                @ItemTemplate(item)
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem>? Items { get; set; }
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
+    [Parameter, EditorRequired] public RenderFragment<TItem> ItemTemplate { get; set; } = default!;
+    [Parameter] public string? Style { get; set; }
+
+    private readonly SelectionTracker _tracker = new();
+    private TItem? _localSelection;
+
+    // Listor utan SelectedItem-bindning kan ändå markera rader i WPF
+    private TItem? Current => SelectedItemChanged.HasDelegate ? SelectedItem : _localSelection;
+
+    protected override void OnParametersSet()
+    {
+        _tracker.Track(Items, () => Current, () =>
+        {
+            _localSelection = default;
+            if (SelectedItemChanged.HasDelegate)
+            {
+                _ = SelectedItemChanged.InvokeAsync(default);
+            }
+        });
+    }
+
+    private bool IsSelected(TItem item)
+    {
+        return Current != null && ReferenceEquals(item, Current);
+    }
+
+    private async Task Select(TItem item)
+    {
+        _localSelection = item;
+        if (SelectedItemChanged.HasDelegate && !IsSelectedBinding(item))
+        {
+            await SelectedItemChanged.InvokeAsync(item);
+        }
+    }
+
+    private bool IsSelectedBinding(TItem item)
+    {
+        return SelectedItem != null && ReferenceEquals(item, SelectedItem);
+    }
+
+    public void Dispose()
+    {
+        _tracker.Unsubscribe();
+    }
+}

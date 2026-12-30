@@ -1,0 +1,78 @@
+@page "/coach/members"
+@* CoachPresentationLayer/View/ManageMemberView.xaml *@
+@inherits WpfView<CoachPresentation.ViewModel.ManageMemberViewModel>
+
+<Window Title="Manage Member" Width="1000" Height="450" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-columns:minmax(0,1fr) auto">
+
+        <!-- DataGrid to display the members -->
+        <DataGrid TItem="Member" Style="grid-column:1;height:435px"
+                  Items="Vm.Members" SelectedItem="Vm.SelectedMember"
+                  SelectedItemChanged="item => Vm.SelectedMember = item" Columns="_columns" />
+
+        <div class="grid" style="grid-column:2;grid-template-rows:auto minmax(0,1fr)">
+            <div class="grid" style="grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+
+                <div class="vstack" style="grid-row:1;grid-column:2;justify-self:center">
+                    <div class="lbl">First name*</div>
+                    <div class="lbl">Last name*</div>
+                    <div class="lbl">Username*</div>
+                    <div class="lbl">Password*</div>
+                    <div class="lbl">Birthday*</div>
+                    <div class="lbl">Phonenumber*</div>
+                    <div class="lbl">Email*</div>
+                    <div class="lbl">Weight*</div>
+                    <div class="lbl">Paying member</div>
+                </div>
+
+                <div class="vstack" style="grid-row:1;grid-column:1;justify-self:end">
+                    <input class="wtext" style="width:120px;height:25px" @bind="Vm.FirstName" @bind:event="oninput" />
+                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.LastName" @bind:event="oninput" />
+                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.UserName" @bind:event="oninput" />
+                    <!-- PasswordBox: inte bunden, uppdaterar ViewModel via PasswordChanged som i code-behind -->
+                    <input class="wtext" type="password" style="width:120px;height:25px;margin-top:1px"
+                           @oninput="e => Vm.Password = e.Value?.ToString()" />
+                    <input class="wdate" type="date" style="width:120px;height:25px;margin-top:1px"
+                           @bind="Vm.DateOfBirth" @bind:format="yyyy-MM-dd" />
+                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.PhoneNumber" @bind:event="oninput" />
+                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.Email" @bind:event="oninput" />
+                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.Weight" @bind:event="oninput" />
+                    <div class="grid" style="width:120px">
+                        <div style="grid-area:1/1;width:120px;height:25px;margin-top:1px;border:1px solid #abadb3;background:#fff"></div>
+                        <input class="wcheck" type="checkbox" style="grid-area:1/1;justify-self:center;align-self:start;margin-top:6px"
+                               checked="@Vm.PaymentStatus" @onchange="e => Vm.PaymentStatus = (bool)e.Value!" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="vstack" style="grid-row:2;justify-self:center;align-self:center;height:180px;width:193px">
+                <button class="wbtn" style="width:100px;height:30px;margin:5px;align-self:center;color:#fff;background:#008000;border:2px solid #000"
+                        @onclick="() => Vm.AddMemberCommand.Execute(null)">Add</button>
+                <button class="wbtn" style="width:100px;height:30px;margin:5px;align-self:center;color:#fff;background:#D32F2F;border:2px solid #000"
+                        @onclick="() => Vm.RemoveMemberCommand.Execute(null)">Remove</button>
+                <button class="wbtn" style="width:100px;height:30px;margin:5px;align-self:center;color:#fff;background:#4682B4;border-color:#000"
+                        @onclick="() => Vm.UpdateMemberCommand.Execute(null)">Update</button>
+                <ComboBox TItem="string" Style="width:100px;height:30px;align-self:center"
+                          Items="_filterOptions" SelectedItem="Vm.SelectedFilterOption" SelectedItemChanged="v => Vm.SelectedFilterOption = v" />
+                <button class="wbtn" style="width:80px;height:30px;align-self:center;background:transparent;border-color:#fff"
+                        @onclick="() => Vm.GoBackCommand.Execute(null)">⬅ Back</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private static readonly string[] _filterOptions = { "All", "Active", "Not active" };
+
+    private readonly List<DataGridColumn<Member>> _columns = new()
+    {
+        new("First name", m => @<text>@m.FirstName</text>),
+        new("Last name", m => @<text>@m.LastName</text>),
+        new("Username", m => @<text>@m.UserName</text>),
+        new("Password", m => @<text>@m.Password</text>),
+        new("Birthday", m => @<text>@m.DateOfBirth.ToString("yyyy-MM-dd")</text>),
+        new("Phonenumber", m => @<text>@m.PhoneNumber</text>),
+        new("Email", m => @<text>@m.Email</text>),
+        new("Payment status", m => @<input class="wcheck" type="checkbox" checked="@m.PaymentStatus" tabindex="-1" style="pointer-events:none" />, CellClass: "check"),
+    };
+}

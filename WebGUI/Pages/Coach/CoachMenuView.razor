@@ -1,0 +1,40 @@
+@page "/coach/menu"
+@* CoachPresentationLayer/View/CoachMenuView.xaml *@
+@inherits WpfView<CoachPresentation.ViewModel.CoachMenuViewModel>
+
+<Window Title="Coach Menu" Width="1000" Height="450" Background="#F5F5F5" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:60px minmax(0,1fr);background:url('ImagesCoach/EquipmentBackground.png') center / cover no-repeat">
+
+        <div class="tb" style="grid-row:1;grid-column:1;justify-self:center;align-self:center;color:#fff;font-size:35px;font-weight:bold">Coach Menu</div>
+
+        <div class="grid" style="grid-row:2;grid-column:1;justify-self:center;align-self:center;grid-template-columns:auto auto;grid-template-rows:auto auto auto">
+            <button class="wbtn hand" style="@Green;grid-row:1;grid-column:1;margin:10px"
+                    @onclick="() => Vm.NavigateToEquipmentViewCommand.Execute(null)">Manage Equipment</button>
+
+            <button class="wbtn hand" style="@Green;grid-row:1;grid-column:2;margin:10px"
+                    @onclick="() => Vm.NavigateToMembersViewCommand.Execute(null)">Manage Members</button>
+
+            <button class="wbtn hand" style="@Green;grid-row:2;grid-column:1 / span 2;margin:10px 145px"
+                    @onclick="() => Vm.NavigateToTrainingSessionsCommand.Execute(null)">Manage Training Sessions</button>
+
+            <button class="wbtn hand" style="@Gold;grid-row:3;grid-column:2;margin:10px 0 10px 20px"
+                    disabled="@Vm.AddRandomCoachCommand.IsRunning"
+                    @onclick="() => Vm.AddRandomCoachCommand.ExecuteAsync(null)">Add Random Coach</button>
+
+            <button class="wbtn hand" style="@Gold;grid-row:3;grid-column:1;margin:10px"
+                    disabled="@Vm.AddRandomMemberCommand.IsRunning"
+                    @onclick="() => Vm.AddRandomMemberCommand.ExecuteAsync(null)">Add Random Member</button>
+
+            <!-- Log Out: Margin="382,102,-212,-57" i samma cell som Add Random Coach -->
+            <div style="grid-row:3;grid-column:2;position:relative;pointer-events:none">
+                <button class="wbtn hand" style="position:absolute;left:382px;top:102px;width:100px;height:35px;background:#D32F2F;color:#fff;font-size:16px;font-weight:bold;border:2px solid #000;pointer-events:auto"
+                        @onclick="() => Vm.LogOutViewCommand.Execute(null)">Log Out</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Green = "width:250px;height:60px;font-size:16px;background:#556B2F;color:#fff;border:2px solid #000;font-weight:bold";
+    private const string Gold = "width:250px;height:60px;font-size:16px;background:#B8860B;color:#fff;border:2px solid #000;font-weight:bold";
+}

@@ -1,0 +1,17 @@
+@* MemberPresentationLayer/View/UserControls/MemberTemplate.xaml (Width="225")
+   och ParticipantTemplate.xaml (Width="260") har samma layout *@
+<div class="template" style="width:@(Width)px;height:48px">
+    <div class="bg" style="left:0;width:@(Width)px"></div>
+    <div class="hstack" style="position:absolute;left:0;top:0;height:48px;align-items:center">
+        <Ellipse Source="@Member?.UserPicture" Size="30" Style="margin-left:10px" />
+        <div style="margin-left:5px">
+            <div class="lbl" style="width:155px;height:30px;font-size:14px;color:#FFFAF0;overflow:hidden">@Member?.FullName</div>
+            <div class="lbl" style="width:155px;height:30px;margin-top:-12px;font-size:10px;color:#D3D3D3">@Member?.Points</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Member? Member { get; set; }
+    [Parameter] public int Width { get; set; } = 225;
+}

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- ViewModels från WPF-projekten länkas in oförändrade och ger nullability-varningar -->
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS0108;CS0114;CS0067;MVVMTK0034</NoWarn>
+    <!-- SQLite körs som native WebAssembly i webbläsaren -->
+    <WasmBuildNative>true</WasmBuildNative>
+    <!-- EF Core använder reflection; trimma bara ramverkets egna assemblies -->
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.11" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Businesslayer\Businesslayer.csproj" />
+    <ProjectReference Include="..\Entities\Entities.csproj" />
+  </ItemGroup>
+
+  <!--
+    ViewModels och tjänster från WPF-projekten länkas in som de är, så att
+    webbversionen kör exakt samma logik. Endast NavigationService och
+    FileDialogService (som är bundna till WPF-fönster) har webbversioner i WebGUI/Services.
+  -->
+  <ItemGroup>
+    <Compile Include="..\CoachPresentationLayer\ViewModel\*.cs" Link="Linked\Coach\ViewModel\%(Filename)%(Extension)" />
+    <Compile Include="..\CoachPresentationLayer\Services\*.cs" Exclude="..\CoachPresentationLayer\Services\NavigationService.cs" Link="Linked\Coach\Services\%(Filename)%(Extension)" />
+    <Compile Include="..\MemberPresentationLayer\ViewModel\*.cs" Link="Linked\Member\ViewModel\%(Filename)%(Extension)" />
+    <Compile Include="..\MemberPresentationLayer\Services\*.cs" Exclude="..\MemberPresentationLayer\Services\NavigationService.cs;..\MemberPresentationLayer\Services\FileDialogService.cs" Link="Linked\Member\Services\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,54 @@
+@page "/coach/participation"
+@* CoachPresentationLayer/View/ParticipationView.xaml *@
+@inherits WpfView<CoachPresentation.ViewModel.ParticipationViewModel>
+
+<Window Title="" Width="1000" Height="450" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-columns:minmax(0,1fr) auto">
+
+        <!-- DataGrid to display the participants -->
+        <DataGrid TItem="Participation" Style="grid-column:1;height:435px"
+                  Items="Vm.Participations" SelectedItem="Vm.SelectedParticipation"
+                  SelectedItemChanged="item => Vm.SelectedParticipation = item" Columns="_columns" />
+
+        <div class="grid" style="grid-column:2;grid-template-rows:auto minmax(0,1fr)">
+            <div class="grid" style="grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+                <div class="vstack" style="grid-row:1;grid-column:2;justify-self:center">
+                    <div class="lbl">Participant*</div>
+                </div>
+                <div class="vstack" style="grid-row:1;grid-column:1;justify-self:end">
+                    <ComboBox TItem="Member" Style="width:120px;height:25px;margin-top:1px" DisplayMember="m => m.FullName"
+                              Items="Vm.AvailableMembers" SelectedItem="Vm.SelectedMember" SelectedItemChanged="v => Vm.SelectedMember = v" />
+                </div>
+            </div>
+            <div class="vstack" style="grid-row:2;justify-self:center;align-self:center;height:129px">
+                <button class="wbtn" style="@Btn;background:#008000" @onclick="() => Vm.AddParticipantCommand.Execute(null)">Add</button>
+                <button class="wbtn" style="@Btn;background:#D32F2F" @onclick="() => Vm.RemoveParticipantCommand.Execute(null)">Remove</button>
+                <button class="wbtn" style="width:100px;height:30px;align-self:center;background:transparent;border-color:transparent"
+                        @onclick="() => Vm.GoBackCommand.Execute(null)">⬅ Back</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Btn = "width:100px;height:30px;margin:5px;align-self:center;color:#fff;border:2px solid #000";
+
+    protected override string? RedirectIfNotReady =>
+        CoachPresentation.ViewModel.ParticipationViewModel.CurrentTrainingSession == null ? "coach/trainingsessions" : null;
+
+    private List<DataGridColumn<Participation>> _columns = default!;
+
+    protected override void OnInitialized()
+    {
+        _columns = new()
+        {
+            new("Member Name", p => @<text>@p.Member?.FullName</text>),
+            new("Email", p => @<text>@p.Member?.Email</text>),
+            new("Phonenumber", p => @<text>@p.Member?.PhoneNumber</text>),
+            new("Attendance", p => @<input class="wcheck" type="checkbox" checked="@p.HasAttended"
+                                           @onclick="() => Vm.ToggleAttendanceCommand.Execute(p)" @onclick:preventDefault="true" />,
+                Width: "72px", CellClass: "check-left"),
+        };
+        base.OnInitialized();
+    }
+}

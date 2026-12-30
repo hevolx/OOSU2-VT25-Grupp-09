@@ -1,0 +1,15 @@
+@* <Ellipse> fylld med en ImageBrush (Stretch="UniformToFill") *@
+@if (string.IsNullOrEmpty(Source))
+{
+    <span class="ellipse empty" style="width:@(Size)px;height:@(Size)px;@Style"></span>
+}
+else
+{
+    <img class="ellipse" src="@Source" alt="" style="width:@(Size)px;height:@(Size)px;@Style" />
+}
+
+@code {
+    [Parameter] public string? Source { get; set; }
+    [Parameter] public int Size { get; set; }
+    [Parameter] public string? Style { get; set; }
+}

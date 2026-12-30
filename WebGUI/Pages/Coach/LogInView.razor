@@ -1,0 +1,39 @@
+@page "/coach"
+@* CoachPresentationLayer/View/LogInView.xaml *@
+@inherits WpfView<CoachPresentation.ViewModel.LogInViewModel>
+
+<Window Title="LogInView" Width="1000" Height="450" Background="#F5F5F5" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr);background:url('ImagesCoach/MemberMenuBackground.png') center / cover no-repeat">
+
+        <!-- Menu bar -->
+        <div style="grid-row:1;grid-column:1;height:50px"></div>
+        <div class="lbl" style="grid-row:1;grid-column:1;justify-self:center;align-self:center;color:#fff;font-size:35px;font-weight:bold">Sportmanaging System</div>
+
+        <!-- Login Info Box (Upper Left) -->
+        <div style="grid-row:2;grid-column:1;justify-self:start;align-self:start;margin:74px 0 0 76px;width:244px;background:#fff;padding:10px;border:3px solid #808080;border-radius:8px">
+            <div class="tb" style="font-size:16px;font-weight:bold">Inloggning:</div>
+            <div class="tb" style="font-size:14px;font-weight:600;white-space:pre">Username   | Password</div>
+            <div style="height:1px;background:#000;margin:2px 0 3px"></div>
+            <div class="tb" style="font-size:13px;white-space:pre">Coach:  johndoe  | test</div>
+        </div>
+
+        <!-- Login Form -->
+        <div style="grid-row:2;grid-column:1;justify-self:center;align-self:center;width:350px;background:#fff;padding:20px;border:3px solid #808080;border-radius:10px">
+            <div class="vstack">
+                <div class="lbl" style="width:257px;align-self:center;font-size:14px;font-weight:bold">Username</div>
+                <input class="wtext" style="width:250px;height:35px;align-self:center;font-size:14px;border-color:#808080"
+                       @bind="Vm.UserName" @bind:event="oninput" />
+
+                <div class="lbl" style="width:256px;align-self:center;font-size:14px;font-weight:bold">Password</div>
+                <input class="wtext" style="width:250px;height:35px;align-self:center;font-size:14px;border-color:#808080;padding-bottom:14px"
+                       @bind="Vm.Password" @bind:event="oninput" />
+
+                <div class="hstack" style="justify-content:center;margin:10px">
+                    <button class="wbtn hand" style="width:100px;height:35px;background:#008000;color:#fff;font-weight:bold;border:2px solid #000"
+                            @onclick="() => Vm.LogInCommand.Execute(Vm.UserName)">Login</button>
+                    <button class="wbtn hand" style="width:100px;height:35px;background:#B8860B;color:#fff;font-weight:bold;border:2px solid #000;margin-left:2px">Register</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</Window>

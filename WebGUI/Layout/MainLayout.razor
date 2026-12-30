@@ -1,0 +1,45 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+
+<div class="desktop">
+    @Body
+</div>
+
+@if (MessageBoxService.Instance.Current is { } message)
+{
+    <div class="modal">
+        <div class="messagebox">
+            <div class="titlebar">
+                <span class="title">@message.Caption</span>
+                <button class="close" title="Stäng" @onclick="MessageBoxService.Instance.Close">✕</button>
+            </div>
+            <div class="body">
+                @if (message.Icon != System.Windows.MessageBoxImage.None)
+                {
+                    <span class="icon @message.Icon.ToString().ToLowerInvariant()"></span>
+                }
+                <div class="text">@message.Text</div>
+            </div>
+            <div class="buttons">
+                <button class="mbbtn" @onclick="MessageBoxService.Instance.Close" autofocus>OK</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        MessageBoxService.Instance.Changed += OnChanged;
+    }
+
+    private void OnChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        MessageBoxService.Instance.Changed -= OnChanged;
+    }
+}

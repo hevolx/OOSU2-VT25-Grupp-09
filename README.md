@@ -17,6 +17,14 @@ The system will consist of two parts: a staff application and a visitor applicat
 The visitor application is not included in this lab but will be introduced in later labs.
 
 ## Installation
+The WPF applications (`CoachPresentation` and `MemberPresentation`) run on Windows and connect to SQL Server. The connection string is read from the environment variable `SPORTSYSTEM_CONNECTIONSTRING`, for example:
+
+```powershell
+setx SPORTSYSTEM_CONNECTIONSTRING "Server=(localdb)\MSSQLLocalDB;Database=Sportsystem;Trusted_Connection=True;TrustServerCertificate=True;"
+```
+
+Restart Visual Studio after setting the variable.
+
 We have used migrations to create entities that are represented in the database. Therefore, it may be necessary to enter this command in the NuGet Package Console
 
 ```csharp
@@ -32,3 +40,28 @@ Update-Database
 > [!TIP]
 > NuGet Packages that needs to be installed on the Presentationlayer.proj:
 > 1. Microsoft.EntityFramework.Design
+
+## Web version (WebGUI)
+The project was built as the two WPF applications above. Afterwards, AI was used to translate them into **WebGUI**, a Blazor WebAssembly version that runs in the browser so that the project can be shown in a portfolio. WebGUI was therefore **not** part of the assignment.
+
+- `Entities`, `Datalayer` and `Businesslayer` are reused without changes. The WPF ViewModels and services are compiled into WebGUI as linked files, so the web version runs the same presentation logic. Only `NavigationService` and `FileDialogService`, which open WPF windows and dialogs, have web versions in `WebGUI/Services`. Small stand-ins for `MessageBox` and `BitmapImage` live in `WebGUI/Shims`.
+- Each WPF window is a Razor page that recreates the XAML layout, sizes, colours and images. There is one new page, a start page where you choose Coach or Member.
+- Instead of SQL Server, the database is SQLite running inside the browser (`WebGUI/Data/WebDatabase.cs`). It is created from the same `SportsystemContext` and filled with demo data each time the page loads. Changes are kept until the page is reloaded.
+
+| Application | Username | Password |
+|---|---|---|
+| Coach | `johndoe` | `test` |
+| Member | `alicej` | `password123` |
+| Member | `eriks` | `test` |
+
+### Running locally
+Requires the .NET 8 SDK (or newer) and the `wasm-tools` workload, because SQLite is compiled to WebAssembly:
+
+```bash
+dotnet workload install wasm-tools      # with the .NET 10 SDK: wasm-tools-net8
+dotnet run --project WebGUI
+```
+
+### Deploying
+`netlify.toml` builds the site with `netlify-build.sh` and publishes `out/wwwroot`. The web version lives on the `main` branch; the original lab is on `master`.
+

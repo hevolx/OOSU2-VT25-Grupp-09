@@ -1,0 +1,53 @@
+@page "/member/trainingsessions"
+@* MemberPresentationLayer/View/ListTrainingSessionView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.ListTrainingSessionViewModel>
+
+<Window Title="@Vm?.WindowTitle" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto auto minmax(0,1fr) auto">
+
+        <!-- Header -->
+        <div class="vstack" style="grid-row:1;margin:20px 0 10px">
+            <div class="lbl" style="align-self:center;font-size:10px;color:#D3D3D3">SPORTCLUB - WORKOUT PLANNER</div>
+            <div class="tb" style="font-size:24px;font-weight:bold;text-align:center;color:#FFFAF0">@Vm.WindowTitle</div>
+        </div>
+
+        <!-- Filter section -->
+        <div style="grid-row:2;background:#2a2f37;margin:5px 10px;border-radius:10px;padding:10px">
+            <div class="hstack" style="justify-content:center">
+                <div class="tb" style="align-self:center;color:#fff;margin-right:10px">Filter:</div>
+                <ComboBox TItem="string" Style="width:180px;height:30px;color:#1c2227"
+                          Items="_filters" SelectedItem="Vm.SelectedFilter" SelectedItemChanged="v => Vm.SelectedFilter = v" />
+            </div>
+        </div>
+
+        <!-- Training Sessions List -->
+        <div style="grid-row:3;background:#2a2f37;margin:5px 10px;padding:10px;border-radius:10px">
+            <div class="vstack">
+                <div class="tb" style="color:#FFFAF0;font-size:18px;font-weight:bold;margin-bottom:10px;align-self:center">Available Sessions</div>
+                <ListView TItem="TrainingSession" Style="height:290px;margin-bottom:5px"
+                          Items="Vm.TrainingSessions" SelectedItem="Vm.SelectedTrainingSession"
+                          SelectedItemChanged="v => Vm.SelectedTrainingSession = v">
+                    <ItemTemplate Context="session"><TrainingHistoryTemplate Item="session" /></ItemTemplate>
+                </ListView>
+            </div>
+        </div>
+
+        <!-- Button Section -->
+        <div class="grid" style="grid-row:4;margin:0 5px 5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+            <div class="pill" style="grid-column:1;background:#D0DC2C;border-radius:20px;margin:5px">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.NavigateToSpecificTrainingSessionCommand.Execute(null)">VIEW DETAILS</button>
+            </div>
+            <div class="pill" style="grid-column:2;background:#D0DC2C;border-radius:20px;height:50px;margin:5px">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.GoBackCommand.Execute(null)">BACK</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private static readonly string[] _filters = { "All training sessions", "My bookings", "Available bookings" };
+
+    protected override string? RedirectIfNotReady => MemberSession.RequireMember();
+}

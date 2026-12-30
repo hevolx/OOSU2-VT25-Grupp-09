@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sportsystem</title>
+    <base href="/" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+
+<body>
+    <div id="app">
+        <p class="loading">Laddar…</p>
+    </div>
+
+    <div id="blazor-error-ui">
+        Ett oväntat fel inträffade.
+        <a href="." class="reload">Ladda om</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script>
+        // Gör en vald bildfil till en adress som kan visas i <img>, motsvarande
+        // filsökvägen som OpenFileDialog gav i WPF
+        window.sportsystem = {
+            createObjectUrl: async function (streamRef, contentType) {
+                const buffer = await streamRef.arrayBuffer();
+                return URL.createObjectURL(new Blob([buffer], { type: contentType }));
+            }
+        };
+    </script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>

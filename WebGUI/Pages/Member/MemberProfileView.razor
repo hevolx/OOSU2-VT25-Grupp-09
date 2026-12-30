@@ -1,0 +1,119 @@
+@page "/member/profile"
+@* MemberPresentationLayer/View/MemberProfileView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.MemberProfileViewModel>
+
+<Window Title="Member Profile" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
+
+        <!-- Back button in the top left corner -->
+        <button class="mbtn" style="grid-row:1;grid-column:1;justify-self:start;align-self:start;margin:8px 0 0 5px;color:#fff;font-size:15px"
+                @onclick="() => Vm.GoBackCommand.Execute(null)">⬅ Back</button>
+
+        <!-- Profile Section -->
+        <div class="vstack" style="grid-row:1;grid-column:1;margin:10px;pointer-events:none">
+            <div class="hstack" style="justify-self:start;margin:20px">
+                <Ellipse Source="@Vm.MemberImageSource?.ToString()" Size="80" />
+                <div class="vstack" style="margin-left:10px;justify-content:center">
+                    <div class="tb" style="font-size:12px;color:#808080;font-weight:bold">PROFILE</div>
+                    <div class="tb" style="color:#fff;margin-top:5px;font-size:20px;font-weight:bold">@Vm.FullName</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="grid" style="grid-row:2;grid-column:1">
+            @if (!Vm.IsEditMode)
+            {
+                <!-- Profile Info Panel - Visible when not in edit mode -->
+                <div style="grid-area:1/1;justify-self:center;align-self:start;background:#2a2f37;padding:15px;width:300px;margin-top:5px;border-radius:10px">
+                    <div class="tb" style="font-size:20px;color:#FFFAF0;text-align:center;font-weight:bold;margin-bottom:15px">Profile Information</div>
+                    <div class="grid" style="margin:5px 0;grid-template-columns:120px minmax(0,1fr)">
+                        <div class="tb" style="@Key">Username:</div>
+                        <div class="tb" style="color:#fff">@Vm.EditMember.UserName</div>
+
+                        <div class="tb" style="@Key;margin-top:10px">Full Name:</div>
+                        <div class="tb" style="color:#fff;margin-top:10px">@Vm.FullName</div>
+
+                        <div class="tb" style="@Key;margin-top:10px">Phone:</div>
+                        <div class="tb" style="color:#fff;margin-top:10px">@Vm.EditMember.PhoneNumber</div>
+
+                        <div class="tb" style="@Key;margin-top:10px">Email:</div>
+                        <div class="tb" style="color:#fff;margin-top:10px">@Vm.EditMember.Email</div>
+
+                        <div class="tb" style="@Key;margin-top:10px">Weight:</div>
+                        <div class="tb" style="color:#fff;margin-top:10px">@Vm.EditMember.Weight kg</div>
+
+                        <div class="tb" style="@Key;margin-top:10px">Movergy Points:</div>
+                        <div class="tb" style="color:#fff;margin-top:10px">@Vm.Points</div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Edit Profile Panel - Visible when in edit mode -->
+                <div style="grid-area:1/1;justify-self:center;align-self:start;background:#2a2f37;padding:15px;width:300px;height:350px;margin-top:-20px;border-radius:10px">
+                    <div class="tb" style="font-size:20px;color:#FFFAF0;text-align:center;font-weight:bold;margin-bottom:5px">Edit Profile</div>
+                    <div class="grid" style="grid-template-columns:120px minmax(0,1fr)">
+                        <div class="tb" style="@Key">Firstname:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.FirstName" />
+
+                        <div class="tb" style="@Key">Lastname:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.LastName" />
+
+                        <div class="tb" style="@Key">Username:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.UserName" />
+
+                        <div class="tb" style="@Key">Password:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.Password" />
+
+                        <div class="tb" style="@Key">Profile picture:</div>
+                        <ImageUploadButton Class="mbtn hand" Style="height:25px;margin:2px 0 5px;background:#1c2227;color:#fff"
+                                           OnSelected="() => Vm.UploadImageCommand.Execute(null)">Upload</ImageUploadButton>
+
+                        <div class="tb" style="@Key">Phone number:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.PhoneNumber" />
+
+                        <div class="tb" style="@Key">Email:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.Email" />
+
+                        <div class="tb" style="@Key">Weight:</div>
+                        <input class="wtext" style="@Input" @bind="Vm.EditMember.Weight" />
+                    </div>
+
+                    <div class="hstack" style="justify-content:center;margin-top:5px">
+                        <button class="mbtn hand" style="background:#1c2227;color:#fff;width:80px;height:30px;margin-right:10px"
+                                @onclick="() => Vm.SaveCommand.Execute(null)">Save</button>
+                        <button class="mbtn hand" style="background:#1c2227;color:#fff;width:80px;height:30px"
+                                @onclick="() => Vm.CancelCommand.Execute(null)">Cancel</button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Navigation Bar at bottom -->
+        <div style="grid-row:3;grid-column:1;position:relative;height:70px">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:#2a2f37"></div>
+            <div class="grid" style="position:absolute;inset:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+                <div class="pill" style="grid-column:1;justify-self:end;align-self:center;background:#1c2227;padding:5px;width:120px;height:60px;margin:5px;border-radius:10px">
+                    <button class="mbtn hand" @onclick="() => Vm.EditCommand.Execute(null)">
+                        <img src="Images/settings-white.png" alt="" style="width:24px;height:24px" />
+                        <span class="tb" style="color:#fff;margin-top:5px">Edit Profile</span>
+                    </button>
+                </div>
+                <div class="pill" style="grid-column:2;justify-self:start;align-self:center;background:#1c2227;padding:5px;width:120px;height:60px;margin:5px;border-radius:10px">
+                    <button class="mbtn hand" @onclick="() => Vm.LogoutCommand.Execute(null)">
+                        <img src="Images/logout-white.png" alt="" style="width:24px;height:24px" />
+                        <span class="tb" style="color:#fff;margin-top:5px">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Key = "color:#D3D3D3;font-weight:bold";
+    private const string Input = "background:#1c2227;color:#fff;border-color:#555;height:25px;margin:2px 0 5px";
+
+    protected override string? RedirectIfNotReady => MemberSession.RequireMember();
+}

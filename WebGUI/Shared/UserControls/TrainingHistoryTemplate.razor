@@ -1,0 +1,21 @@
+@* MemberPresentationLayer/View/UserControls/TrainingHistoryTemplate.xaml *@
+<div class="template" style="width:245px;height:60px">
+    <div class="bg" style="left:0;width:245px"></div>
+    <div style="position:absolute;left:7.5px;top:0;width:180px">
+        <div class="lbl" style="height:30px;font-size:12px;color:#FFFAF0">@Item.ActivityName</div>
+        <div class="lbl" style="height:30px;margin-top:-14px;font-size:10px;color:#D3D3D3">@Item.Location</div>
+        <div class="hstack" style="margin-top:-16px;height:30px">
+            <div class="lbl" style="height:30px;font-size:10px;color:#D3D3D3">@Item.StartDate.ToString("yyyy-MM-dd")</div>
+            <div class="lbl" style="height:30px;width:0;padding:5px 0;margin-left:-0.5px;overflow:visible;font-size:10px;color:#D3D3D3">|</div>
+            <div class="hstack">
+                <div class="lbl" style="height:30px;font-size:10px;color:#D3D3D3">@Item.StartTime.ToString("HH:mm")</div>
+                <div class="lbl" style="height:30px;margin-left:-5px;font-size:10px;color:#D3D3D3">-</div>
+                <div class="lbl" style="height:30px;margin-left:-5px;font-size:10px;color:#D3D3D3">@Item.EndTime.ToString("HH:mm")</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public TrainingSession Item { get; set; } = default!;
+}

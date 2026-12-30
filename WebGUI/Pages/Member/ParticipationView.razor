@@ -1,0 +1,82 @@
+@page "/member/participation"
+@* MemberPresentationLayer/View/ParticipationView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.ParticipationViewModel>
+
+<Window Title="" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto auto minmax(0,1fr) auto">
+
+        <!-- Header -->
+        <div class="vstack" style="grid-row:1;margin:20px 0 10px">
+            <div class="lbl" style="align-self:center;font-size:10px;color:#D3D3D3">SPORTCLUB - SESSION DETAILS</div>
+            <div class="tb" style="font-size:24px;font-weight:bold;text-align:center;color:#FFFAF0">@Vm.ActivityName</div>
+        </div>
+
+        <!-- Session Info Panel -->
+        <div style="grid-row:2;background:#2a2f37;margin:5px 10px;border-radius:10px;padding:10px">
+            <div class="grid" style="grid-template-columns:auto minmax(0,1fr)">
+
+                <!-- Instructor Image -->
+                <div class="vstack" style="grid-column:1;align-self:center;margin:0 10px 0 5px">
+                    <Ellipse Source="@Vm.CoachImageSource?.ToString()" Size="50" Style="align-self:center" />
+                    <div class="tb" style="text-align:center;color:#FFFAF0;font-size:12px;margin-top:5px">@Vm.CoachFullName</div>
+                </div>
+
+                <!-- Session Details -->
+                <div class="grid" style="grid-column:2;grid-template-columns:auto minmax(0,1fr);align-content:start">
+                    <div class="tb" style="@Key">DATE:</div>
+                    <div class="tb" style="@Value;margin-bottom:5px">@Vm.StartDate</div>
+
+                    <div class="tb" style="@Key">TIME:</div>
+                    <div class="hstack" style="margin-bottom:5px">
+                        <span class="tb" style="@Value">@Vm.StartTime</span>
+                        <span class="tb" style="@Value;white-space:pre"> - </span>
+                        <span class="tb" style="@Value">@Vm.EndTime</span>
+                    </div>
+
+                    <div class="tb" style="@Key">LOCATION:</div>
+                    <div class="tb" style="@Value;margin-bottom:5px">@Vm.Location</div>
+
+                    <div class="tb" style="@Key">CALORIES:</div>
+                    <div class="tb" style="@Value">@Vm.Calories</div>
+
+                    <div class="tb" style="@Key">DESCRIPTION</div>
+                    <div class="tb wrap" style="@Value">@Vm.Description</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Participants List -->
+        <div style="grid-row:3;background:#2a2f37;margin:5px 10px;padding:10px;border-radius:10px;overflow:hidden">
+            <div class="vstack">
+                <div class="tb" style="color:#FFFAF0;font-size:18px;font-weight:bold;margin-bottom:10px;align-self:center">PARTICIPANTS</div>
+                <ListView TItem="Participation" Style="margin-bottom:5px;overflow:visible" Items="Vm.Participations">
+                    <ItemTemplate Context="participation"><MemberTemplate Member="participation.Member" Width="260" /></ItemTemplate>
+                </ListView>
+            </div>
+        </div>
+
+        <!-- Button Section -->
+        <div class="grid" style="grid-row:4;margin:5px 10px 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">
+            <div class="pill" style="@Pill;grid-column:1">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.AddCurrentMemberToParticipationCommand.Execute(null)">BOOK</button>
+            </div>
+            <div class="pill" style="@Pill;grid-column:2">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.RemoveCurrentMemberFromParticipationCommand.Execute(null)">UNBOOK</button>
+            </div>
+            <div class="pill" style="@Pill;grid-column:3">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.NavigateToTrainingSessionCommand.Execute(null)">BACK</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Key = "color:#D3D3D3;font-size:12px;margin:0 5px 5px 0";
+    private const string Value = "color:#FFFAF0;font-size:12px";
+    private const string Pill = "justify-self:center;background:#D0DC2C;width:90px;height:40px;border-radius:20px;margin:2px 5px";
+
+    protected override string? RedirectIfNotReady => MemberSession.RequireTrainingSession();
+}

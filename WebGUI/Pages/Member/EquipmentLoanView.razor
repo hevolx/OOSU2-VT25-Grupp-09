@@ -1,0 +1,75 @@
+@page "/member/equipmentloan"
+@* MemberPresentationLayer/View/EquipmentLoanView.xaml *@
+@inherits WpfView<MemberPresentation.ViewModel.EquipmentLoanViewModel>
+
+<Window Title="" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto auto minmax(0,1fr) auto">
+
+        <!-- Header -->
+        <div class="vstack" style="grid-row:1;margin:20px 0 10px">
+            <div class="lbl" style="align-self:center;font-size:10px;color:#D3D3D3">SPORTCLUB - EQUIPMENT LOAN</div>
+            <div class="tb wrap" style="font-size:26px;font-weight:bold;text-align:center;color:#FFFAF0">Equipment Loan Management</div>
+        </div>
+
+        <!-- Equipment Selection Panel -->
+        <div style="grid-row:2;background:#2a2f37;margin:5px 10px;border-radius:10px;padding:15px">
+            <div class="vstack">
+                <div class="tb" style="color:#FFFAF0;font-size:16px;font-weight:bold;align-self:center">SELECT EQUIPMENT</div>
+
+                <div class="tb" style="color:#D3D3D3;font-size:14px;margin:5px 0 2px">Equipment Type</div>
+                <ComboBox TItem="Equipment" Style="margin-bottom:15px;height:30px" DisplayMember="e => e.EquipmentName"
+                          Items="Vm.Equipments" SelectedItem="Vm.SelectedEquipment" SelectedItemChanged="v => Vm.SelectedEquipment = v" />
+
+                <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+                    <!-- Start Date -->
+                    <div class="vstack" style="grid-column:1;margin:0 5px -5px 0">
+                        <div class="tb" style="color:#D3D3D3;font-size:14px;margin-top:5px">Start Date</div>
+                        <input class="wdate" type="date" style="height:30px;border-width:0;color:#808080"
+                               @bind="Vm.StartTime" @bind:format="yyyy-MM-dd" />
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="vstack" style="grid-column:2;margin:0 5px -5px 0">
+                        <div class="tb" style="color:#D3D3D3;font-size:14px;margin-top:5px">End Date</div>
+                        <input class="wdate" type="date" style="height:30px;border-width:0;color:#808080"
+                               @bind="Vm.EndTime" @bind:format="yyyy-MM-dd" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment Loans List -->
+        <div style="grid-row:3;background:#2a2f37;margin:5px 10px;padding:15px;border-radius:10px">
+            <div class="vstack">
+                <div class="tb" style="color:#FFFAF0;font-size:16px;font-weight:bold;margin-bottom:10px;align-self:center">MY LOANS</div>
+                <ListView TItem="EquipmentLoan" Style="height:140px;margin-bottom:5px"
+                          Items="Vm.EquipmentLoans" SelectedItem="Vm.SelectedEquipmentLoan"
+                          SelectedItemChanged="v => Vm.SelectedEquipmentLoan = v">
+                    <ItemTemplate Context="loan"><EquipmentLoanTemplate Item="loan" /></ItemTemplate>
+                </ListView>
+            </div>
+        </div>
+
+        <!-- Button Section -->
+        <div class="grid" style="grid-row:4;margin:5px 10px 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">
+            <div class="pill" style="@Pill;grid-column:1">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.AddEquipmentLoanCommand.Execute(null)">LOAN</button>
+            </div>
+            <div class="pill" style="@Pill;grid-column:2">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.RemoveEquipmentLoanCommand.Execute(null)">RETURN</button>
+            </div>
+            <div class="pill" style="@Pill;grid-column:3">
+                <button class="mbtn hand" style="font-size:14px;font-weight:bold"
+                        @onclick="() => Vm.GoBackCommand.Execute(null)">BACK</button>
+            </div>
+        </div>
+    </div>
+</Window>
+
+@code {
+    private const string Pill = "justify-self:center;background:#D0DC2C;width:90px;height:40px;border-radius:20px;margin:2px 5px";
+
+    protected override string? RedirectIfNotReady => MemberSession.RequireMember();
+}
