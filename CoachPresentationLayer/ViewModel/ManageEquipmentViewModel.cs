@@ -42,9 +42,9 @@ namespace CoachPresentation.ViewModel
         #endregion
 
         #region "Fördefinierade listor"
-        public ObservableCollection<string> Categories { get; } = new ObservableCollection<string> { "Fotboll", "Handboll", "Ishockey" };
-        public ObservableCollection<string> EquipmentConditions { get; } = new ObservableCollection<string> { "Ny", "Använd", "Trasig", "Saknad" };
-        public ObservableCollection<string> ViewReports { get; } = new ObservableCollection<string> { "Alla", "Trasig", "Saknad", "Använd", "Ny" };
+        public ObservableCollection<string> Categories { get; } = new ObservableCollection<string> { "Football", "Handball", "Ice hockey", "Cardio" };
+        public ObservableCollection<string> EquipmentConditions { get; } = new ObservableCollection<string> { "New", "Used", "Broken", "Missing" };
+        public ObservableCollection<string> ViewReports { get; } = new ObservableCollection<string> { "All", "Broken", "Missing", "Used", "New" };
         #endregion
 
         #region "Constructor"
@@ -56,7 +56,7 @@ namespace CoachPresentation.ViewModel
 
 
             // Sätter filtret till att ladda all utrustning vid start (vilket gör att vi inte behöver implementera en "LoadEquipment" metod)
-            SelectedFilter = "Alla";
+            SelectedFilter = "All";
         }
         #endregion
 
@@ -82,19 +82,19 @@ namespace CoachPresentation.ViewModel
                 switch (SelectedFilter)
                 {
 
-                    case "Alla":
+                    case "All":
                         equipment = _dataLoaderService._equipmentController.GetAllEquipment();
                         break;
-                    case "Trasig":
+                    case "Broken":
                         equipment = _dataLoaderService._equipmentController.GetBrokenEquipment();
                         break;
-                    case "Saknad":
+                    case "Missing":
                         equipment = _dataLoaderService._equipmentController.GetUnavailableEquipment();
                         break;
-                    case "Ny":
+                    case "New":
                         equipment = _dataLoaderService._equipmentController.GetNewEquipment();
                         break;
-                    case "Använd":
+                    case "Used":
                         equipment = _dataLoaderService._equipmentController.GetUsedEquipment();
                         break;
                     default:
@@ -146,10 +146,6 @@ namespace CoachPresentation.ViewModel
                 SelectedCategory = value.Category;
                 SelectedCondition = value.EquipmentCondition;
                 Quantity = value.Quantity.ToString();
-            }
-            else
-            {
-                _messageService.ShowErrorMessage("Please select an equipment to update.");
             }
         }
 

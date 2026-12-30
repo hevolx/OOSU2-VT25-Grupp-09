@@ -11,7 +11,7 @@
         <div class="messagebox">
             <div class="titlebar">
                 <span class="title">@message.Caption</span>
-                <button class="close" title="Stäng" @onclick="MessageBoxService.Instance.Close">✕</button>
+                <button class="close" title="Close" @onclick="MessageBoxService.Instance.Close">✕</button>
             </div>
             <div class="body">
                 @if (message.Icon != System.Windows.MessageBoxImage.None)

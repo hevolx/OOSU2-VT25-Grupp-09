@@ -1,0 +1,14 @@
+@* Medlem i Coach-listan. Lösenordet visas inte. *@
+<div class="coach-card">
+    <Ellipse Source="@Item.UserPicture" Size="32" />
+    <div class="main">
+        <div class="name">@Item.FullName</div>
+        <div class="sub">@Item.Email</div>
+        <div class="sub">@Item.PhoneNumber · @Item.DateOfBirth.ToString("yyyy-MM-dd")</div>
+    </div>
+    <div class="side" style="@(Item.PaymentStatus ? "" : "color:#808080")">@(Item.PaymentStatus ? "Paid" : "Unpaid")</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Member Item { get; set; } = default!;
+}

@@ -1,65 +1,52 @@
 @page "/coach/equipment"
-@* CoachPresentationLayer/View/ManageEquipmentView.xaml *@
+@* Webbversion av CoachPresentationLayer/View/ManageEquipmentView.xaml i Member-appens stil *@
 @inherits WpfView<CoachPresentation.ViewModel.ManageEquipmentViewModel>
 
-<Window Title="Manage Equipment" Width="1000" Height="450" Visible="HasViewModel">
-    <div class="grid fill" style="grid-template-columns:minmax(0,1fr) auto">
+<Window Title="Manage Equipment" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
+        <PhoneHeader Caption="SPORTCLUB - EQUIPMENT" Title="Manage Equipment" Style="grid-row:1" />
 
-        <!-- DataGrid for Equipment -->
-        <DataGrid TItem="Equipment" Style="grid-column:1;height:435px"
-                  Items="Vm.EquipmentList" SelectedItem="Vm.SelectedEquipment"
-                  SelectedItemChanged="item => Vm.SelectedEquipment = item" Columns="_columns" />
-
-        <!-- Form Section -->
-        <div class="grid" style="grid-column:2;grid-template-rows:auto minmax(0,1fr)">
-
-            <!-- Input Fields -->
-            <div class="grid" style="grid-row:1;grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(4, auto)">
-                <div class="lbl" style="grid-row:1;grid-column:1;font-weight:bold">Equipment Name</div>
-                <div class="lbl" style="grid-row:2;grid-column:1;font-weight:bold">Category*</div>
-                <div class="lbl" style="grid-row:3;grid-column:1;font-weight:bold">Condition*</div>
-                <div class="lbl" style="grid-row:4;grid-column:1;font-weight:bold">Quantity*</div>
-
-                <input class="wtext" style="grid-row:1;grid-column:2;width:200px;height:25px;justify-self:center;align-self:center"
-                       @bind="Vm.EquipmentName" @bind:event="oninput" />
-                <ComboBox TItem="string" Style="grid-row:2;grid-column:2;width:200px;height:25px;justify-self:center;align-self:center"
-                          Items="Vm.Categories" SelectedItem="Vm.SelectedCategory" SelectedItemChanged="v => Vm.SelectedCategory = v" />
-                <ComboBox TItem="string" Style="grid-row:3;grid-column:2;width:200px;height:25px;justify-self:center;align-self:center"
-                          Items="Vm.EquipmentConditions" SelectedItem="Vm.SelectedCondition" SelectedItemChanged="v => Vm.SelectedCondition = v" />
-                <input class="wtext" style="grid-row:4;grid-column:2;width:200px;height:25px;justify-self:center;align-self:center"
-                       @bind="Vm.Quantity" @bind:event="oninput" />
-            </div>
-
-            <!-- Buttons in 2x2 Layout -->
-            <div class="grid" style="grid-row:2;justify-self:center;align-content:start;margin:26px 0 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-                <div class="vstack" style="grid-row:1;grid-column:1;margin-bottom:27px">
-                    <div class="lbl" style="width:79px;align-self:center;overflow:hidden">Filter reports</div>
-                </div>
-
-                <div class="vstack" style="grid-column:2">
-                    <ComboBox TItem="string" Style="width:120px;height:35px;align-self:center"
+        <div class="scroll" style="grid-row:2">
+            <div class="phone-card">
+                <div class="hstack" style="justify-content:center;align-items:center">
+                    <div class="tb" style="color:#fff;margin-right:10px">Filter:</div>
+                    <ComboBox TItem="string" Class="dark-input" Style="width:180px;height:30px"
                               Items="Vm.ViewReports" SelectedItem="Vm.SelectedFilter" SelectedItemChanged="v => Vm.SelectedFilter = v" />
-                    <button class="wbtn hand" style="width:120px;height:35px;margin:5px;align-self:center;background:#008000;color:#fff;font-weight:bold;border:2px solid #000"
-                            @onclick="() => Vm.AddEquipmentCommand.Execute(null)">Add</button>
-                    <button class="wbtn hand" style="width:120px;height:35px;margin:5px;align-self:center;background:#D32F2F;color:#fff;font-weight:bold;border:2px solid #000"
-                            @onclick="() => Vm.RemoveEquipmentCommand.Execute(null)">Remove</button>
-                    <button class="wbtn hand" style="width:120px;height:35px;margin:5px;align-self:center;background:#4682B4;color:#fff;font-weight:bold;border:2px solid #000"
-                            @onclick="() => Vm.UpdateEquipmentCommand.Execute(null)">Update</button>
-                    <!-- Back button -->
-                    <button class="wbtn" style="align-self:center;background:transparent;font-size:20px;border-width:0"
-                            @onclick="() => Vm.GoBackCommand.Execute(null)">⬅ Back</button>
                 </div>
             </div>
+
+            <div class="phone-card">
+                <div class="heading">EQUIPMENT</div>
+                <ListView TItem="Equipment" Class="dark" Style="height:190px"
+                          Items="Vm.EquipmentList" SelectedItem="Vm.SelectedEquipment" SelectedItemChanged="v => Vm.SelectedEquipment = v">
+                    <ItemTemplate Context="item"><EquipmentCard Item="item" /></ItemTemplate>
+                </ListView>
+            </div>
+
+            <div class="phone-card">
+                <div class="heading">@(Vm.SelectedEquipment == null ? "NEW EQUIPMENT" : "EDIT EQUIPMENT")</div>
+                <div class="form-grid">
+                    <span class="key">Name</span>
+                    <input class="dark-input" @bind="Vm.EquipmentName" @bind:event="oninput" />
+                    <span class="key">Category</span>
+                    <ComboBox TItem="string" Class="dark-input" Items="Vm.Categories" SelectedItem="Vm.SelectedCategory" SelectedItemChanged="v => Vm.SelectedCategory = v" />
+                    <span class="key">Condition</span>
+                    <ComboBox TItem="string" Class="dark-input" Items="Vm.EquipmentConditions" SelectedItem="Vm.SelectedCondition" SelectedItemChanged="v => Vm.SelectedCondition = v" />
+                    <span class="key">Quantity</span>
+                    <input class="dark-input" inputmode="numeric" @bind="Vm.Quantity" @bind:event="oninput" />
+                </div>
+            </div>
+        </div>
+
+        <div class="pill-row" style="grid-row:3;grid-template-columns:repeat(4, 1fr)">
+            <button class="pillbtn" @onclick="() => Vm.AddEquipmentCommand.Execute(null)">ADD</button>
+            <button class="pillbtn" @onclick="() => Vm.UpdateEquipmentCommand.Execute(null)">UPDATE</button>
+            <button class="pillbtn" @onclick="() => Vm.RemoveEquipmentCommand.Execute(null)">REMOVE</button>
+            <button class="pillbtn" @onclick="() => Vm.GoBackCommand.Execute(null)">BACK</button>
         </div>
     </div>
 </Window>
 
 @code {
-    private readonly List<DataGridColumn<Equipment>> _columns = new()
-    {
-        new("Equipment Name", e => @<text>@e.EquipmentName</text>),
-        new("Category", e => @<text>@e.Category</text>),
-        new("Condition", e => @<text>@e.EquipmentCondition</text>),
-        new("Quantity", e => @<text>@e.Quantity</text>),
-    };
+    protected override string? RedirectIfNotReady => CoachSession.RequireCoach();
 }

@@ -31,9 +31,9 @@
   -->
   <ItemGroup>
     <Compile Include="..\CoachPresentationLayer\ViewModel\*.cs" Link="Linked\Coach\ViewModel\%(Filename)%(Extension)" />
-    <Compile Include="..\CoachPresentationLayer\Services\*.cs" Exclude="..\CoachPresentationLayer\Services\NavigationService.cs" Link="Linked\Coach\Services\%(Filename)%(Extension)" />
+    <Compile Include="..\CoachPresentationLayer\Services\*.cs" Exclude="..\CoachPresentationLayer\Services\NavigationService.cs;..\CoachPresentationLayer\Services\MessageService.cs;..\CoachPresentationLayer\Services\DataLoaderService.cs" Link="Linked\Coach\Services\%(Filename)%(Extension)" />
     <Compile Include="..\MemberPresentationLayer\ViewModel\*.cs" Link="Linked\Member\ViewModel\%(Filename)%(Extension)" />
-    <Compile Include="..\MemberPresentationLayer\Services\*.cs" Exclude="..\MemberPresentationLayer\Services\NavigationService.cs;..\MemberPresentationLayer\Services\FileDialogService.cs" Link="Linked\Member\Services\%(Filename)%(Extension)" />
+    <Compile Include="..\MemberPresentationLayer\Services\*.cs" Exclude="..\MemberPresentationLayer\Services\NavigationService.cs;..\MemberPresentationLayer\Services\FileDialogService.cs;..\MemberPresentationLayer\Services\MessageService.cs;..\MemberPresentationLayer\Services\DataLoaderService.cs" Link="Linked\Member\Services\%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

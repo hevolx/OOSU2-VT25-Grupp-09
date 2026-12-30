@@ -23,80 +23,109 @@ namespace WebGUI.Data
             SportsystemContext.Configure = options => options.UseSqlite(_connection);
 
             using SportsystemContext context = new SportsystemContext();
-            context.Database.EnsureCreated(); // Skapar tabellerna och HasData (John Doe, Treadmill, Morning Yoga)
+            context.Database.EnsureCreated(); // Skapar tabellerna och HasData (en coach, ett redskap, ett pass)
             Seed(context);
         }
 
         /// <summary>
         /// Demodata så att alla vyer har något att visa. Datumen räknas från dagens
         /// datum, så att filtren Daily/Weekly/Monthly och träningshistoriken fungerar.
+        /// Testkonton: coach dcarter / coach123 och medlem ebrooks / member123.
         /// </summary>
         private static void Seed(SportsystemContext context)
         {
             DateOnly today = DateOnly.FromDateTime(DateTime.Today);
 
-            Coach emma = new Coach
-            {
-                FirstName = "Emma",
-                LastName = "Berg",
-                UserName = "emmab",
-                Password = "test",
-                Specialization = "Yoga",
-                UserPicture = "https://randomuser.me/api/portraits/women/44.jpg"
-            };
-            context.Coaches.Add(emma);
+            // Raderna från HasData i SportsystemContext görs om till verklighetstrogen testdata
+            Coach daniel = context.Coaches.Single(c => c.UserName == "johndoe");
+            daniel.FirstName = "Daniel";
+            daniel.LastName = "Carter";
+            daniel.UserName = "dcarter";
+            daniel.Password = "coach123";
+            daniel.Specialization = "Strength & Conditioning";
+            daniel.UserPicture = "https://randomuser.me/api/portraits/men/32.jpg";
 
-            Member alice = NewMember("Alice", "Johnson", "alicej", "password123", "alice@example.com", "0701234567", new DateTime(1990, 1, 1), 70.5, true, 40, "women/40");
-            Member erik = NewMember("Erik", "Svensson", "eriks", "test", "erik@example.com", "0702345678", new DateTime(1985, 6, 12), 82, true, 30, "men/32");
-            Member maja = NewMember("Maja", "Holm", "majah", "test", "maja@example.com", "0703456789", new DateTime(1998, 3, 24), 64, false, 10, "women/65");
-            Member omar = NewMember("Omar", "Ali", "omara", "test", "omar@example.com", "0704567890", new DateTime(1993, 11, 2), 77, true, 10, "men/75");
-            context.Members.AddRange(alice, erik, maja, omar);
+            Equipment treadmill = context.Equipments.Single(e => e.EquipmentName == "Treadmill");
+            treadmill.Category = "Cardio";
+            treadmill.EquipmentCondition = "New";
+            treadmill.Quantity = 4;
 
-            Equipment ball = NewEquipment("Fotboll", "Fotboll", "Ny", 10);
+            TrainingSession morningYoga = context.TrainingSessions.Single(t => t.ActivityName == "Morning Yoga");
+            morningYoga.StartDate = today.AddDays(-21);
+            morningYoga.StartTime = new TimeOnly(6, 30);
+            morningYoga.EndTime = new TimeOnly(7, 30);
+            morningYoga.Location = "Studio 1";
+            morningYoga.Description = "Gentle vinyasa to wake up the body before work";
+
+            Coach sophie = NewCoach("Sophie", "Turner", "sturner", "Yoga & Mobility", "women/44");
+            Coach marcus = NewCoach("Marcus", "Reed", "mreed", "Boxing", "men/52");
+            context.Coaches.AddRange(sophie, marcus);
+
+            Member emily = NewMember("Emily", "Brooks", "ebrooks", "member123", "emily.brooks@example.com", "0731842265", new DateTime(1994, 4, 17), 63.5, true, 40, "women/68");
+            Member james = NewMember("James", "Whitfield", "jwhitfield", "member123", "james.whitfield@example.com", "0709218834", new DateTime(1988, 9, 3), 84, true, 30, "men/75");
+            Member olivia = NewMember("Olivia", "Hart", "ohart", "member123", "olivia.hart@example.com", "0762450917", new DateTime(2000, 1, 28), 58, false, 10, "women/21");
+            Member noah = NewMember("Noah", "Bennett", "nbennett", "member123", "noah.bennett@example.com", "0725573108", new DateTime(1991, 11, 12), 79, true, 20, "men/11");
+            Member grace = NewMember("Grace", "Patel", "gpatel", "member123", "grace.patel@example.com", "0738864021", new DateTime(1997, 6, 5), 66, false, 0, "women/90");
+            context.Members.AddRange(emily, james, olivia, noah, grace);
+
+            Equipment football = NewEquipment("Football", "Football", "New", 12);
+            Equipment kettlebell = NewEquipment("Kettlebell 16 kg", "Cardio", "Used", 8);
             context.Equipments.AddRange(
-                ball,
-                NewEquipment("Handboll", "Handboll", "Använd", 6),
-                NewEquipment("Hockeyklubba", "Ishockey", "Trasig", 3),
-                NewEquipment("Målvaktshandskar", "Fotboll", "Saknad", 2),
-                NewEquipment("Puck", "Ishockey", "Ny", 25));
+                football,
+                kettlebell,
+                NewEquipment("Handball", "Handball", "Used", 6),
+                NewEquipment("Hockey stick", "Ice hockey", "Broken", 3),
+                NewEquipment("Goalkeeper gloves", "Football", "Missing", 2),
+                NewEquipment("Puck", "Ice hockey", "New", 25),
+                NewEquipment("Jump rope", "Cardio", "New", 15));
 
             context.SaveChanges();
 
-            Coach john = context.Coaches.Single(c => c.UserName == "johndoe");
-            Equipment treadmill = context.Equipments.Single(e => e.EquipmentName == "Treadmill");
-            TrainingSession morningYoga = context.TrainingSessions.Single(t => t.ActivityName == "Morning Yoga");
-
-            TrainingSession spinning = NewSession("Spinning", METValue.Intense, today.AddDays(-14), new TimeOnly(18, 0), new TimeOnly(19, 0), "Room B", "High tempo cycling to energizing music", john);
-            TrainingSession pilates = NewSession("Pilates", METValue.Moderate, today.AddDays(-7), new TimeOnly(17, 0), new TimeOnly(18, 0), "Room A", "Core strength and posture", emma);
-            TrainingSession hiit = NewSession("HIIT", METValue.Intense, today.AddDays(-2), new TimeOnly(7, 0), new TimeOnly(7, 45), "Gym hall", "Short intervals with maximum effort", john);
-            TrainingSession yogaFlow = NewSession("Yoga Flow", METValue.Light, today, new TimeOnly(12, 0), new TimeOnly(13, 0), "Room A", "Calm flow for all levels", emma);
-            TrainingSession crossfit = NewSession("Crossfit", METValue.Intense, today.AddDays(2), new TimeOnly(18, 0), new TimeOnly(19, 0), "Gym hall", "Functional strength training", john);
-            TrainingSession boxing = NewSession("Boxing", METValue.Moderate, today.AddDays(5), new TimeOnly(19, 0), new TimeOnly(20, 0), "Room C", "Technique and conditioning", john);
-            TrainingSession stretch = NewSession("Stretch & Relax", METValue.Light, today.AddDays(9), new TimeOnly(8, 0), new TimeOnly(9, 0), "Room A", "Mobility and stretching", emma);
-            context.TrainingSessions.AddRange(spinning, pilates, hiit, yogaFlow, crossfit, boxing, stretch);
+            TrainingSession spinning = NewSession("Spinning", METValue.Intense, today.AddDays(-14), new TimeOnly(18, 0), new TimeOnly(19, 0), "Cycle studio", "High-tempo indoor cycling with interval climbs", daniel);
+            TrainingSession pilates = NewSession("Pilates", METValue.Moderate, today.AddDays(-7), new TimeOnly(17, 30), new TimeOnly(18, 30), "Studio 1", "Core strength, posture and controlled breathing", sophie);
+            TrainingSession hiit = NewSession("HIIT", METValue.Intense, today.AddDays(-2), new TimeOnly(7, 0), new TimeOnly(7, 45), "Main gym", "Short all-out intervals with bodyweight and kettlebells", daniel);
+            TrainingSession yogaFlow = NewSession("Yoga Flow", METValue.Light, today, new TimeOnly(12, 0), new TimeOnly(13, 0), "Studio 1", "A calm lunchtime flow for all levels", sophie);
+            TrainingSession strength = NewSession("Strength Basics", METValue.Moderate, today.AddDays(2), new TimeOnly(18, 0), new TimeOnly(19, 0), "Main gym", "Squat, deadlift and press technique for beginners", daniel);
+            TrainingSession boxing = NewSession("Boxing Fundamentals", METValue.Intense, today.AddDays(5), new TimeOnly(19, 0), new TimeOnly(20, 0), "Studio 2", "Footwork, combinations and pad work", marcus);
+            TrainingSession mobility = NewSession("Mobility & Stretch", METValue.Light, today.AddDays(9), new TimeOnly(8, 0), new TimeOnly(9, 0), "Studio 1", "Joint mobility and deep stretching", sophie);
+            context.TrainingSessions.AddRange(spinning, pilates, hiit, yogaFlow, strength, boxing, mobility);
             context.SaveChanges();
 
             context.Participations.AddRange(
-                NewParticipation(alice, morningYoga, true),
-                NewParticipation(alice, spinning, true),
-                NewParticipation(alice, pilates, true),
-                NewParticipation(alice, hiit, true),
-                NewParticipation(alice, crossfit, false),
-                NewParticipation(erik, spinning, true),
-                NewParticipation(erik, hiit, true),
-                NewParticipation(erik, yogaFlow, true),
-                NewParticipation(erik, crossfit, false),
-                NewParticipation(maja, pilates, true),
-                NewParticipation(maja, boxing, false),
-                NewParticipation(omar, hiit, true),
-                NewParticipation(omar, stretch, false));
+                NewParticipation(emily, morningYoga, true),
+                NewParticipation(emily, spinning, true),
+                NewParticipation(emily, pilates, true),
+                NewParticipation(emily, hiit, true),
+                NewParticipation(emily, strength, false),
+                NewParticipation(james, spinning, true),
+                NewParticipation(james, hiit, true),
+                NewParticipation(james, yogaFlow, true),
+                NewParticipation(james, boxing, false),
+                NewParticipation(olivia, pilates, true),
+                NewParticipation(olivia, mobility, false),
+                NewParticipation(noah, hiit, true),
+                NewParticipation(noah, spinning, true),
+                NewParticipation(noah, strength, false));
 
             context.EquipmentLoans.AddRange(
-                new EquipmentLoan { Member = alice, Equipment = ball, StartTime = DateTime.Today.AddDays(-3), EndTime = DateTime.Today.AddDays(4) },
-                new EquipmentLoan { Member = alice, Equipment = treadmill, StartTime = DateTime.Today.AddDays(1), EndTime = DateTime.Today.AddDays(2) },
-                new EquipmentLoan { Member = erik, Equipment = ball, StartTime = DateTime.Today, EndTime = DateTime.Today.AddDays(7) });
+                new EquipmentLoan { Member = emily, Equipment = kettlebell, StartTime = DateTime.Today.AddDays(-3), EndTime = DateTime.Today.AddDays(4) },
+                new EquipmentLoan { Member = emily, Equipment = treadmill, StartTime = DateTime.Today.AddDays(1), EndTime = DateTime.Today.AddDays(2) },
+                new EquipmentLoan { Member = james, Equipment = football, StartTime = DateTime.Today, EndTime = DateTime.Today.AddDays(7) });
 
             context.SaveChanges();
+        }
+
+        private static Coach NewCoach(string firstName, string lastName, string userName, string specialization, string picture)
+        {
+            return new Coach
+            {
+                FirstName = firstName,
+                LastName = lastName,
+                UserName = userName,
+                Password = "coach123",
+                Specialization = specialization,
+                UserPicture = $"https://randomuser.me/api/portraits/{picture}.jpg"
+            };
         }
 
         private static Member NewMember(string firstName, string lastName, string userName, string password, string email,

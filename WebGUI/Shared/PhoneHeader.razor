@@ -1,0 +1,12 @@
+@* Rubrik i Member-stil: liten grå rad och stor titel *@
+<div class="vstack" style="margin:20px 0 10px;@Style">
+    <div class="lbl" style="align-self:center;font-size:10px;color:#D3D3D3">@Caption</div>
+    <div class="tb wrap" style="font-size:@(FontSize)px;font-weight:bold;text-align:center;color:#FFFAF0;padding:0 10px">@Title</div>
+</div>
+
+@code {
+    [Parameter] public string? Caption { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public int FontSize { get; set; } = 24;
+    [Parameter] public string? Style { get; set; }
+}

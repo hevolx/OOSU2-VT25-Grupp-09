@@ -1,40 +1,70 @@
 @page "/coach/menu"
-@* CoachPresentationLayer/View/CoachMenuView.xaml *@
+@* Webbversion av CoachPresentationLayer/View/CoachMenuView.xaml i Member-appens stil *@
 @inherits WpfView<CoachPresentation.ViewModel.CoachMenuViewModel>
 
-<Window Title="Coach Menu" Width="1000" Height="450" Background="#F5F5F5" Visible="HasViewModel">
-    <div class="grid fill" style="grid-template-rows:60px minmax(0,1fr);background:url('ImagesCoach/EquipmentBackground.png') center / cover no-repeat">
+<Window Title="Coach Menu" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto auto auto minmax(0,1fr) auto">
 
-        <div class="tb" style="grid-row:1;grid-column:1;justify-self:center;align-self:center;color:#fff;font-size:35px;font-weight:bold">Coach Menu</div>
-
-        <div class="grid" style="grid-row:2;grid-column:1;justify-self:center;align-self:center;grid-template-columns:auto auto;grid-template-rows:auto auto auto">
-            <button class="wbtn hand" style="@Green;grid-row:1;grid-column:1;margin:10px"
-                    @onclick="() => Vm.NavigateToEquipmentViewCommand.Execute(null)">Manage Equipment</button>
-
-            <button class="wbtn hand" style="@Green;grid-row:1;grid-column:2;margin:10px"
-                    @onclick="() => Vm.NavigateToMembersViewCommand.Execute(null)">Manage Members</button>
-
-            <button class="wbtn hand" style="@Green;grid-row:2;grid-column:1 / span 2;margin:10px 145px"
-                    @onclick="() => Vm.NavigateToTrainingSessionsCommand.Execute(null)">Manage Training Sessions</button>
-
-            <button class="wbtn hand" style="@Gold;grid-row:3;grid-column:2;margin:10px 0 10px 20px"
-                    disabled="@Vm.AddRandomCoachCommand.IsRunning"
-                    @onclick="() => Vm.AddRandomCoachCommand.ExecuteAsync(null)">Add Random Coach</button>
-
-            <button class="wbtn hand" style="@Gold;grid-row:3;grid-column:1;margin:10px"
-                    disabled="@Vm.AddRandomMemberCommand.IsRunning"
-                    @onclick="() => Vm.AddRandomMemberCommand.ExecuteAsync(null)">Add Random Member</button>
-
-            <!-- Log Out: Margin="382,102,-212,-57" i samma cell som Add Random Coach -->
-            <div style="grid-row:3;grid-column:2;position:relative;pointer-events:none">
-                <button class="wbtn hand" style="position:absolute;left:382px;top:102px;width:100px;height:35px;background:#D32F2F;color:#fff;font-size:16px;font-weight:bold;border:2px solid #000;pointer-events:auto"
-                        @onclick="() => Vm.LogOutViewCommand.Execute(null)">Log Out</button>
+        <!-- Profile Section -->
+        <div class="hstack" style="grid-row:1;justify-self:start;margin:20px">
+            <Ellipse Source="@Coach?.UserPicture" Size="50" Style="align-self:center" />
+            <div class="vstack" style="margin-left:10px;justify-content:center">
+                <div class="tb" style="font-size:12px;color:#808080;font-weight:bold">WELCOME BACK,</div>
+                <div class="tb" style="color:#fff;font-size:20px;font-weight:bold">@Coach?.FullName</div>
+                <div class="tb" style="color:#D3D3D3;font-size:11px">@Coach?.Specialization</div>
             </div>
+        </div>
+
+        <!-- Members / Coaches -->
+        <div class="hstack" style="grid-row:2;justify-self:center">
+            <div style="@Card">
+                <div class="tb" style="font-size:24px;color:#FFFAF0;text-align:center;margin-top:25px">@MemberCount</div>
+                <div class="tb" style="font-size:14px;color:#D3D3D3;text-align:center">Members</div>
+            </div>
+            <div style="@Card">
+                <div class="tb" style="font-size:24px;color:#FFFAF0;text-align:center;margin-top:25px">@CoachCount</div>
+                <div class="tb" style="font-size:14px;color:#D3D3D3;text-align:center">Coaches</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="grid" style="grid-row:3;grid-template-columns:145px 145px;gap:10px;justify-content:center;margin-top:10px">
+            <button class="tile" @onclick="() => Vm.NavigateToEquipmentViewCommand.Execute(null)">
+                <img src="Images/sport-equipment-white.png" alt="" />Equipment
+            </button>
+            <button class="tile" @onclick="() => Vm.NavigateToMembersViewCommand.Execute(null)">
+                <img src="Images/friends-white.png" alt="" />Members
+            </button>
+            <button class="tile" @onclick="() => Vm.NavigateToTrainingSessionsCommand.Execute(null)">
+                <img src="Images/weightlift-white.png" alt="" />Training sessions
+            </button>
+            <button class="tile" @onclick="() => Vm.LogOutViewCommand.Execute(null)">
+                <img src="Images/logout-white.png" alt="" />Log out
+            </button>
+        </div>
+
+        <!-- Random users from the API -->
+        <div class="pill-row" style="grid-row:5;grid-template-columns:1fr 1fr;margin:5px 15px 20px">
+            <button class="pillbtn wrap" style="height:50px" disabled="@Vm.AddRandomMemberCommand.IsRunning"
+                    @onclick="() => Vm.AddRandomMemberCommand.ExecuteAsync(null)">
+                @(Vm.AddRandomMemberCommand.IsRunning ? "ADDING…" : "ADD RANDOM MEMBER")
+            </button>
+            <button class="pillbtn wrap" style="height:50px" disabled="@Vm.AddRandomCoachCommand.IsRunning"
+                    @onclick="() => Vm.AddRandomCoachCommand.ExecuteAsync(null)">
+                @(Vm.AddRandomCoachCommand.IsRunning ? "ADDING…" : "ADD RANDOM COACH")
+            </button>
         </div>
     </div>
 </Window>
 
 @code {
-    private const string Green = "width:250px;height:60px;font-size:16px;background:#556B2F;color:#fff;border:2px solid #000;font-weight:bold";
-    private const string Gold = "width:250px;height:60px;font-size:16px;background:#B8860B;color:#fff;border:2px solid #000;font-weight:bold";
+    private const string Card = "background:#2a2f37;margin:5px;height:100px;width:145px;border-radius:10px";
+
+    private static readonly CoachPresentation.Services.DataLoaderService _data = new();
+
+    private Coach? Coach => CoachSession.Current;
+    private int MemberCount => _data._memberController.GetAllMembers().Count();
+    private int CoachCount => _data._coachController.GetAllCoaches().Count();
+
+    protected override string? RedirectIfNotReady => CoachSession.RequireCoach();
 }

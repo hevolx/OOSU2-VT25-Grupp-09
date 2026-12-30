@@ -2,13 +2,13 @@
 @* MemberPresentationLayer/View/ViewMembersView.xaml *@
 @inherits WpfView<MemberPresentation.ViewModel.ViewMembersViewModel>
 
-<Window Title="ViewMembersView" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+<Window Title="ViewMembersView" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
     <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
         <div style="grid-row:1;margin-left:10px">
             <div class="tb" style="color:#fff;font-size:20px;font-weight:bold;margin:20px 0 0 10px">Scoreboard</div>
         </div>
 
-        <div style="grid-row:2;justify-self:center;align-self:start;background:#2a2f37;padding:20px;width:300px;height:400px;margin-top:5px;border-radius:10px">
+        <div style="grid-row:2;justify-self:center;align-self:start;background:#2a2f37;padding:20px;width:300px;height:500px;margin-top:5px;border-radius:10px">
             <ListView TItem="Member" Style="height:100%;background:#2a2f37" Items="Vm.Members">
                 <ItemTemplate Context="member"><MemberTemplate Member="member" Width="225" /></ItemTemplate>
             </ListView>

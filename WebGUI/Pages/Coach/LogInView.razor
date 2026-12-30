@@ -1,39 +1,67 @@
 @page "/coach"
-@* CoachPresentationLayer/View/LogInView.xaml *@
+@* Webbversion av CoachPresentationLayer/View/LogInView.xaml i Member-appens stil.
+   Registreringen finns bara i webbversionen (ViewModel/CoachLogInViewModel.Register.cs). *@
 @inherits WpfView<CoachPresentation.ViewModel.LogInViewModel>
 
-<Window Title="LogInView" Width="1000" Height="450" Background="#F5F5F5" Visible="HasViewModel">
-    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr);background:url('ImagesCoach/MemberMenuBackground.png') center / cover no-repeat">
+<Window Title="@(Vm?.IsRegisterMode == true ? "REGISTER COACH" : "COACH LOGIN")" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
+        <PhoneHeader Caption="SPORTCLUB - COACH PORTAL" Title="@(Vm.IsRegisterMode ? "REGISTER COACH" : "COACH LOGIN")" FontSize="30" Style="grid-row:1" />
 
-        <!-- Menu bar -->
-        <div style="grid-row:1;grid-column:1;height:50px"></div>
-        <div class="lbl" style="grid-row:1;grid-column:1;justify-self:center;align-self:center;color:#fff;font-size:35px;font-weight:bold">Sportmanaging System</div>
+        @if (!Vm.IsRegisterMode)
+        {
+            <div class="vstack" style="grid-row:2;margin:10px 20px">
+                <div style="align-self:center;width:250px;height:230px;margin-bottom:20px;border-radius:20px;background:url('ImagesCoach/Gym.png') center / cover no-repeat"></div>
 
-        <!-- Login Info Box (Upper Left) -->
-        <div style="grid-row:2;grid-column:1;justify-self:start;align-self:start;margin:74px 0 0 76px;width:244px;background:#fff;padding:10px;border:3px solid #808080;border-radius:8px">
-            <div class="tb" style="font-size:16px;font-weight:bold">Inloggning:</div>
-            <div class="tb" style="font-size:14px;font-weight:600;white-space:pre">Username   | Password</div>
-            <div style="height:1px;background:#000;margin:2px 0 3px"></div>
-            <div class="tb" style="font-size:13px;white-space:pre">Coach:  johndoe  | test</div>
-        </div>
+                <div class="tb" style="margin-top:5px;font-weight:bold;color:#fff">User Name</div>
+                <input class="wtext" style="margin:5px 0 10px;padding:5px" @bind="Vm.UserName" @bind:event="oninput" />
 
-        <!-- Login Form -->
-        <div style="grid-row:2;grid-column:1;justify-self:center;align-self:center;width:350px;background:#fff;padding:20px;border:3px solid #808080;border-radius:10px">
-            <div class="vstack">
-                <div class="lbl" style="width:257px;align-self:center;font-size:14px;font-weight:bold">Username</div>
-                <input class="wtext" style="width:250px;height:35px;align-self:center;font-size:14px;border-color:#808080"
-                       @bind="Vm.UserName" @bind:event="oninput" />
+                <div class="tb" style="margin-top:5px;font-weight:bold;color:#fff">Password</div>
+                <input class="wtext" type="password" style="margin:5px 0 10px;padding:5px" @bind="Vm.Password" @bind:event="oninput"
+                       @onkeydown='e => { if (e.Key == "Enter") Vm.LogInCommand.Execute(null); }' />
+            </div>
 
-                <div class="lbl" style="width:256px;align-self:center;font-size:14px;font-weight:bold">Password</div>
-                <input class="wtext" style="width:250px;height:35px;align-self:center;font-size:14px;border-color:#808080;padding-bottom:14px"
-                       @bind="Vm.Password" @bind:event="oninput" />
-
-                <div class="hstack" style="justify-content:center;margin:10px">
-                    <button class="wbtn hand" style="width:100px;height:35px;background:#008000;color:#fff;font-weight:bold;border:2px solid #000"
-                            @onclick="() => Vm.LogInCommand.Execute(Vm.UserName)">Login</button>
-                    <button class="wbtn hand" style="width:100px;height:35px;background:#B8860B;color:#fff;font-weight:bold;border:2px solid #000;margin-left:2px">Register</button>
+            <div class="vstack" style="grid-row:3;margin-bottom:20px">
+                <button class="pillbtn" style="width:300px;height:55px;align-self:center;font-size:16px;font-weight:900;margin-bottom:10px"
+                        @onclick="() => Vm.LogInCommand.Execute(null)">LOGIN</button>
+                <div class="hstack" style="justify-content:center;align-items:center">
+                    <div class="lbl" style="font-size:10px;color:#D3D3D3">DON'T HAVE AN ACCOUNT?</div>
+                    <button class="link" style="font-size:10px;font-weight:500" @onclick="() => Vm.RegisterCommand.Execute(null)">REGISTER</button>
                 </div>
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="scroll" style="grid-row:2">
+                <div class="vstack" style="margin:0 20px">
+                    <Ellipse Source="@Vm.RegisterCoach.UserPicture" Size="70" Style="align-self:center;margin-bottom:10px;background:#2a2f37" />
+
+                    <div class="tb" style="font-weight:bold;color:#fff">First name:</div>
+                    <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterCoach.FirstName" />
+
+                    <div class="tb" style="font-weight:bold;color:#fff">Last name:</div>
+                    <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterCoach.LastName" />
+
+                    <div class="tb" style="font-weight:bold;color:#fff">Username:</div>
+                    <input class="wtext" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterCoach.UserName" />
+
+                    <div class="tb" style="font-weight:bold;color:#fff">Password:</div>
+                    <input class="wtext" type="password" style="margin-bottom:10px;padding:5px" @bind="Vm.RegisterCoach.Password" />
+
+                    <div class="tb" style="font-weight:bold;color:#fff">Specialization:</div>
+                    <input class="wtext" style="margin-bottom:10px;padding:5px" placeholder="e.g. Yoga, Boxing" @bind="Vm.RegisterCoach.Specialization" />
+
+                    <div class="hstack" style="align-items:center">
+                        <div class="tb" style="font-weight:bold;color:#fff">Profile picture:</div>
+                        <ImageUploadButton Class="mbtn hand" Style="margin-left:10px;padding:5px;color:#fff;font-weight:bold"
+                                           OnSelected="() => Vm.UploadImageCommand.Execute(null)">Upload</ImageUploadButton>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pill-row" style="grid-row:3;grid-template-columns:120px 120px;justify-content:center;gap:10px;margin:15px 0 20px">
+                <button class="pillbtn" style="height:50px;font-size:16px;font-weight:900" @onclick="() => Vm.SaveRegisterCommand.Execute(null)">REGISTER</button>
+                <button class="pillbtn" style="height:50px;font-size:16px;font-weight:900" @onclick="() => Vm.CancelRegisterCommand.Execute(null)">CANCEL</button>
+            </div>
+        }
     </div>
 </Window>

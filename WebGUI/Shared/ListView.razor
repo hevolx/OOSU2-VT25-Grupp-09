@@ -2,7 +2,7 @@
 @typeparam TItem
 @implements IDisposable
 
-<div class="listview" style="@Style">
+<div class="listview @Class" style="@Style">
     @if (Items != null)
     {
         @foreach (TItem item in Items.ToList())
@@ -20,6 +20,7 @@
     [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
     [Parameter, EditorRequired] public RenderFragment<TItem> ItemTemplate { get; set; } = default!;
     [Parameter] public string? Style { get; set; }
+    [Parameter] public string? Class { get; set; }
 
     private readonly SelectionTracker _tracker = new();
     private TItem? _localSelection;

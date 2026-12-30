@@ -1,0 +1,12 @@
+@* Utrustning i Coach-listan *@
+<div class="coach-card">
+    <div class="main">
+        <div class="name">@Item.EquipmentName</div>
+        <div class="sub">@Item.Category · @Item.EquipmentCondition</div>
+    </div>
+    <div class="side">@Item.Quantity pcs</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Equipment Item { get; set; } = default!;
+}

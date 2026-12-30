@@ -32,25 +32,25 @@ namespace Datalayer.Repositories
         public IEnumerable<Equipment> GetUnavailableEquipment()
         {
             return SportsystemContext.Equipments
-                .Where(e => e.EquipmentCondition == "Saknad")
+                .Where(e => e.EquipmentCondition == "Missing")
                 .ToList();
         }
         public IEnumerable<Equipment> GetBrokenEquipment()
         {
             return SportsystemContext.Equipments
-                .Where(e => e.EquipmentCondition == "Trasig")
+                .Where(e => e.EquipmentCondition == "Broken")
                 .ToList();
         }
         public IEnumerable<Equipment> GetNewEquipment()
         {
             return SportsystemContext.Equipments
-                .Where(e => e.EquipmentCondition == "Ny")
+                .Where(e => e.EquipmentCondition == "New")
                 .ToList();
         }
         public IEnumerable<Equipment> GetUsedEquipment()
         {
             return SportsystemContext.Equipments
-                .Where(e => e.EquipmentCondition == "Använd")
+                .Where(e => e.EquipmentCondition == "Used")
                 .ToList();
         }
     }

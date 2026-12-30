@@ -1,72 +1,66 @@
 @page "/coach/trainingsessions"
-@* CoachPresentationLayer/View/ManageTrainingSessionsView.xaml *@
+@* Webbversion av CoachPresentationLayer/View/ManageTrainingSessionsView.xaml i Member-appens stil *@
 @inherits WpfView<CoachPresentation.ViewModel.ManageTrainingSessionsViewModel>
 
-<Window Title="Manage Training Sessions" Width="1000" Height="450" Visible="HasViewModel">
-    <div class="grid fill" style="grid-template-columns:750px auto">
+<Window Title="Training Sessions" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
+    <div class="grid fill" style="grid-template-rows:auto minmax(0,1fr) auto">
+        <PhoneHeader Caption="SPORTCLUB - TRAINING SESSIONS" Title="Training Sessions" Style="grid-row:1" />
 
-        <!-- DataGrid to display the training sessions -->
-        <DataGrid TItem="TrainingSession" Style="grid-column:1;height:435px"
-                  Items="Vm.TrainingSessions" SelectedItem="Vm.SelectedTrainingSession"
-                  SelectedItemChanged="item => Vm.SelectedTrainingSession = item" Columns="_columns" />
-
-        <div class="grid" style="grid-column:2;grid-template-rows:auto minmax(0,1fr)">
-            <div class="grid" style="grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-
-                <div class="vstack" style="grid-row:1;grid-column:2;justify-self:center">
-                    <div class="lbl">Activity Name*</div>
-                    <div class="lbl">Intensity*</div>
-                    <div class="lbl">Date*</div>
-                    <div class="lbl">Start time*</div>
-                    <div class="lbl">End time*</div>
-                    <div class="lbl">Location*</div>
-                    <div class="lbl">Coach*</div>
-                    <div class="lbl">Description</div>
-                </div>
-
-                <div class="vstack" style="grid-row:1;grid-column:1;justify-self:end">
-                    <input class="wtext" style="width:120px;height:25px" @bind="Vm.ActivityName" @bind:event="oninput" />
-                    <ComboBox TItem="METValue" Style="width:120px;height:25px;margin-top:1px"
-                              Items="Vm.IntensityOptions" SelectedItem="Vm.SelectedIntensity" SelectedItemChanged="v => Vm.SelectedIntensity = v" />
-                    <input class="wdate" type="date" style="width:120px;height:25px;margin-top:1px"
-                           @bind="Vm.StartDate" @bind:format="yyyy-MM-dd" />
-                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.StartTime" @bind:event="oninput" />
-                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.EndTime" @bind:event="oninput" />
-                    <input class="wtext" style="width:120px;height:25px;margin-top:1px" @bind="Vm.Location" @bind:event="oninput" />
-                    <ComboBox TItem="Coach" Style="width:120px;height:25px;margin-top:1px" DisplayMember="c => c.FullName"
-                              Items="Vm.Coaches" SelectedItem="Vm.SelectedCoach" SelectedItemChanged="v => Vm.SelectedCoach = v" />
-                    <textarea class="wtext" style="width:120px;height:100px;margin-top:1px" @bind="Vm.Description" @bind:event="oninput"></textarea>
+        <div class="scroll" style="grid-row:2">
+            <div class="phone-card">
+                <div class="hstack" style="justify-content:center;align-items:center">
+                    <div class="tb" style="color:#fff;margin-right:10px">Show:</div>
+                    <ComboBox TItem="string" Class="dark-input" Style="width:180px;height:30px"
+                              Items="_filterOptions" SelectedItem="CurrentFilter" SelectedItemChanged="v => Vm.SelectedFilterOption = v" />
                 </div>
             </div>
 
-            <div class="grid" style="grid-row:2;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-                <div class="vstack" style="grid-row:1;grid-column:1;justify-self:start;align-self:center">
-                    <button class="wbtn" style="@Btn;background:#008000" @onclick="() => Vm.AddTrainingSessionCommand.Execute(null)">Add</button>
-                    <button class="wbtn" style="@Btn;background:#D32F2F" @onclick="() => Vm.RemoveTrainingSessionCommand.Execute(null)">Remove</button>
-                    <button class="wbtn" style="@Btn;background:#4682B4" @onclick="() => Vm.UpdateTrainingSessionCommand.Execute(null)">Update</button>
-                </div>
-                <div class="vstack" style="grid-row:1;grid-column:2;justify-self:center;align-self:center;height:120px">
-                    <ComboBox TItem="string" Style="width:100px;height:30px;margin:5px;align-self:center;border:2px solid #000"
-                              Items="Vm.FilterOptions" SelectedItem="Vm.SelectedFilterOption" SelectedItemChanged="v => Vm.SelectedFilterOption = v" />
-                    <button class="wbtn" style="@Btn;background:#8B4513" @onclick="() => Vm.ViewParticipantsCommand.Execute(null)">View Participants</button>
-                    <!-- Back button -->
-                    <button class="wbtn" style="align-self:center;background:transparent;font-size:15px;border-width:0"
-                            @onclick="() => Vm.GoBackCommand.Execute(null)">⬅ Back</button>
+            <div class="phone-card">
+                <div class="heading">SESSIONS</div>
+                <ListView TItem="TrainingSession" Class="dark" Style="height:190px"
+                          Items="Vm.TrainingSessions" SelectedItem="Vm.SelectedTrainingSession" SelectedItemChanged="v => Vm.SelectedTrainingSession = v">
+                    <ItemTemplate Context="session"><SessionCard Item="session" /></ItemTemplate>
+                </ListView>
+            </div>
+
+            <div class="phone-card">
+                <div class="heading">@(Vm.SelectedTrainingSession == null ? "NEW SESSION" : "EDIT SESSION")</div>
+                <div class="form-grid">
+                    <span class="key">Activity</span>
+                    <input class="dark-input" @bind="Vm.ActivityName" @bind:event="oninput" />
+                    <span class="key">Intensity</span>
+                    <ComboBox TItem="METValue" Class="dark-input" Items="Vm.IntensityOptions" SelectedItem="Vm.SelectedIntensity" SelectedItemChanged="v => Vm.SelectedIntensity = v" />
+                    <span class="key">Date</span>
+                    <input class="dark-input" type="date" @bind="Vm.StartDate" @bind:format="yyyy-MM-dd" />
+                    <span class="key">Start time</span>
+                    <input class="dark-input" placeholder="HH:mm" @bind="Vm.StartTime" @bind:event="oninput" />
+                    <span class="key">End time</span>
+                    <input class="dark-input" placeholder="HH:mm" @bind="Vm.EndTime" @bind:event="oninput" />
+                    <span class="key">Location</span>
+                    <input class="dark-input" @bind="Vm.Location" @bind:event="oninput" />
+                    <span class="key">Coach</span>
+                    <ComboBox TItem="Coach" Class="dark-input" DisplayMember="c => c.FullName" Items="Vm.Coaches" SelectedItem="Vm.SelectedCoach" SelectedItemChanged="v => Vm.SelectedCoach = v" />
+                    <span class="key" style="align-self:start;margin-top:4px">Description</span>
+                    <textarea class="dark-input" @bind="Vm.Description" @bind:event="oninput"></textarea>
                 </div>
             </div>
+        </div>
+
+        <div class="pill-row" style="grid-row:3;grid-template-columns:repeat(3, 1fr)">
+            <button class="pillbtn" @onclick="() => Vm.AddTrainingSessionCommand.Execute(null)">ADD</button>
+            <button class="pillbtn" @onclick="() => Vm.UpdateTrainingSessionCommand.Execute(null)">UPDATE</button>
+            <button class="pillbtn" @onclick="() => Vm.RemoveTrainingSessionCommand.Execute(null)">REMOVE</button>
+            <button class="pillbtn" style="grid-column:span 2" @onclick="() => Vm.ViewParticipantsCommand.Execute(null)">PARTICIPANTS</button>
+            <button class="pillbtn" @onclick="() => Vm.GoBackCommand.Execute(null)">BACK</button>
         </div>
     </div>
 </Window>
 
 @code {
-    private const string Btn = "width:100px;height:30px;margin:5px;align-self:center;color:#fff;border:2px solid #000";
+    private string CurrentFilter => Vm.SelectedFilterOption ?? "All";
 
-    private readonly List<DataGridColumn<TrainingSession>> _columns = new()
-    {
-        new("Activity", t => @<text>@t.ActivityName</text>),
-        new("Date", t => @<text>@t.StartDate</text>),
-        new("Time", t => @<text>@t.StartTime</text>),
-        new("Location", t => @<text>@t.Location</text>),
-        new("Coach Name", t => @<text>@t.Coach?.FullName</text>),
-    };
+    // "All" finns inte i WPF-listan men ger alla pass via ViewModelns default-gren
+    private static readonly string[] _filterOptions = { "All", "Daily", "Weekly", "Monthly" };
+
+    protected override string? RedirectIfNotReady => CoachSession.RequireCoach();
 }

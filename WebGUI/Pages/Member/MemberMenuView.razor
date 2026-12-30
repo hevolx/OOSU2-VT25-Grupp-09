@@ -2,7 +2,7 @@
 @* MemberPresentationLayer/View/MemberMenuView.xaml *@
 @inherits WpfView<MemberPresentation.ViewModel.MemberMenuViewModel>
 
-<Window Title="MemberMenuView" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+<Window Title="MemberMenuView" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
     <div class="grid fill" style="grid-template-rows:auto auto auto minmax(0,1fr) auto">
 
         <!-- Profile Section -->
@@ -26,11 +26,11 @@
             </div>
         </div>
 
-        <div style="grid-row:4;justify-self:center;align-self:start;background:#2a2f37;padding:10px;width:300px;height:270px;margin-top:5px;border-radius:10px">
+        <div style="grid-row:4;justify-self:center;align-self:start;background:#2a2f37;padding:10px;width:300px;height:370px;margin-top:5px;border-radius:10px">
             <!-- Past training sessions -->
             <div class="vstack">
                 <div class="lbl" style="align-self:center;margin-top:-8px;font-size:24px;color:#FFFAF0;font-weight:bold">Training history</div>
-                <ListView TItem="TrainingSession" Style="height:215px;background:#2a2f37" Items="Vm.PastTrainingSessions">
+                <ListView TItem="TrainingSession" Style="height:315px;background:#2a2f37" Items="Vm.PastTrainingSessions">
                     <ItemTemplate Context="session"><TrainingHistoryTemplate Item="session" /></ItemTemplate>
                 </ListView>
             </div>

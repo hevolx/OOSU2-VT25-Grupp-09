@@ -2,7 +2,7 @@
 @* MemberPresentationLayer/View/ListTrainingSessionView.xaml *@
 @inherits WpfView<MemberPresentation.ViewModel.ListTrainingSessionViewModel>
 
-<Window Title="@Vm?.WindowTitle" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+<Window Title="@Vm?.WindowTitle" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
     <div class="grid fill" style="grid-template-rows:auto auto minmax(0,1fr) auto">
 
         <!-- Header -->
@@ -24,7 +24,7 @@
         <div style="grid-row:3;background:#2a2f37;margin:5px 10px;padding:10px;border-radius:10px">
             <div class="vstack">
                 <div class="tb" style="color:#FFFAF0;font-size:18px;font-weight:bold;margin-bottom:10px;align-self:center">Available Sessions</div>
-                <ListView TItem="TrainingSession" Style="height:290px;margin-bottom:5px"
+                <ListView TItem="TrainingSession" Style="height:390px;margin-bottom:5px"
                           Items="Vm.TrainingSessions" SelectedItem="Vm.SelectedTrainingSession"
                           SelectedItemChanged="v => Vm.SelectedTrainingSession = v">
                     <ItemTemplate Context="session"><TrainingHistoryTemplate Item="session" /></ItemTemplate>

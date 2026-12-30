@@ -38,6 +38,7 @@ namespace CoachPresentation.Services
 
         public void LogOut()
         {
+            SessionManager.Instance.CurrentUser = null;
             WebNavigation.Go("coach");
         }
     }

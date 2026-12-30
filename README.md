@@ -45,14 +45,14 @@ Update-Database
 The project was built as the two WPF applications above. Afterwards, AI was used to translate them into **WebGUI**, a Blazor WebAssembly version that runs in the browser so that the project can be shown in a portfolio. WebGUI was therefore **not** part of the assignment.
 
 - `Entities`, `Datalayer` and `Businesslayer` are reused without changes. The WPF ViewModels and services are compiled into WebGUI as linked files, so the web version runs the same presentation logic. Only `NavigationService` and `FileDialogService`, which open WPF windows and dialogs, have web versions in `WebGUI/Services`. Small stand-ins for `MessageBox` and `BitmapImage` live in `WebGUI/Shims`.
-- Each WPF window is a Razor page that recreates the XAML layout, sizes, colours and images. There is one new page, a start page where you choose Coach or Member.
+- Each WPF window is a Razor page. The Member pages recreate the XAML layout, colours and images. The Coach pages and the start page were redesigned in the same mobile style as the Member app.
+- Differences from the WPF version: coach registration works (the WPF button had an empty handler), message boxes only appear for errors, passwords are not shown in Manage Members, and all text and test data is in English.
 - Instead of SQL Server, the database is SQLite running inside the browser (`WebGUI/Data/WebDatabase.cs`). It is created from the same `SportsystemContext` and filled with demo data each time the page loads. Changes are kept until the page is reloaded.
 
 | Application | Username | Password |
 |---|---|---|
-| Coach | `johndoe` | `test` |
-| Member | `alicej` | `password123` |
-| Member | `eriks` | `test` |
+| Coach | `dcarter` | `coach123` |
+| Member | `ebrooks` | `member123` |
 
 ### Running locally
 Requires the .NET 8 SDK (or newer) and the `wasm-tools` workload, because SQLite is compiled to WebAssembly:

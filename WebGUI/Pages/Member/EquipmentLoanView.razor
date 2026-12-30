@@ -2,7 +2,7 @@
 @* MemberPresentationLayer/View/EquipmentLoanView.xaml *@
 @inherits WpfView<MemberPresentation.ViewModel.EquipmentLoanViewModel>
 
-<Window Title="" Width="350" Height="600" Background="#1c2227" Visible="HasViewModel">
+<Window Title="" Width="350" Height="700" Background="#1c2227" Visible="HasViewModel">
     <div class="grid fill" style="grid-template-rows:auto auto minmax(0,1fr) auto">
 
         <!-- Header -->
@@ -42,7 +42,7 @@
         <div style="grid-row:3;background:#2a2f37;margin:5px 10px;padding:15px;border-radius:10px">
             <div class="vstack">
                 <div class="tb" style="color:#FFFAF0;font-size:16px;font-weight:bold;margin-bottom:10px;align-self:center">MY LOANS</div>
-                <ListView TItem="EquipmentLoan" Style="height:140px;margin-bottom:5px"
+                <ListView TItem="EquipmentLoan" Style="height:240px;margin-bottom:5px"
                           Items="Vm.EquipmentLoans" SelectedItem="Vm.SelectedEquipmentLoan"
                           SelectedItemChanged="v => Vm.SelectedEquipmentLoan = v">
                     <ItemTemplate Context="loan"><EquipmentLoanTemplate Item="loan" /></ItemTemplate>

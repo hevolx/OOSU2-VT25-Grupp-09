@@ -7,7 +7,7 @@
     <div class="titlebar">
         <span class="appicon"></span>
         <span class="title">@Title</span>
-        <button class="close" title="Stäng" @onclick="Close">✕</button>
+        <button class="close" title="Close" @onclick="Close">✕</button>
     </div>
     <div class="client @Class" style="width:@(Width - 16)px;height:@(Height - 39)px;@(Background != null ? $"background:{Background};" : "")">
         @if (Visible)
